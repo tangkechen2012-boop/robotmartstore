@@ -38,11 +38,11 @@ const FAQ_GROUPS: { group: string; items: { q: string; a: string }[] }[] = [
     items: [
       {
         q: "How long does shipping take?",
-        a: "In-stock accessories typically ship within 1–2 business days and arrive in 5–10 business days. Robots are 2–6 weeks depending on configuration and customs.",
+        a: "Each unit is re-inspected before shipping; estimated delivery about 30 days.",
       },
       {
         q: "Do you ship internationally?",
-        a: "Yes. We ship worldwide. Duties and import taxes are the buyer's responsibility unless otherwise quoted as DDP.",
+        a: "Yes. We ship to the United States and selected international destinations. Shipping is confirmed at checkout.",
       },
       {
         q: "How are lithium batteries handled?",

@@ -53,7 +53,7 @@ const COLLECTION_GUIDES: Record<string, {
       {
         icon: Truck,
         title: "Procurement reality",
-        text: "Review freight, duties, batteries, and application support requirements before purchase.",
+        text: "Review freight, batteries, and application support requirements before purchase.",
       },
     ],
     faqs: [
@@ -168,8 +168,8 @@ const COLLECTION_GUIDES: Record<string, {
       },
       {
         icon: Truck,
-        title: "Freight and duties",
-        text: "China-direct, DDP US, or US-local stock options are reviewed against freight cost, lead time, and tariff exposure.",
+        title: "Freight and shipping",
+        text: "China-direct, DDP US, or US-local stock options are reviewed against freight cost and delivery timing.",
       },
       {
         icon: BadgeCheck,
@@ -184,7 +184,7 @@ const COLLECTION_GUIDES: Record<string, {
       },
       {
         q: "Can pre-owned units ship DDP to the United States?",
-        a: "Yes. RobotMart can prepare DDP US delivery quotes that include freight, customs clearance, and duties on top of the unit price.",
+        a: "Yes. RobotMart can arrange DDP US delivery; shipping is confirmed at checkout.",
       },
     ],
   },

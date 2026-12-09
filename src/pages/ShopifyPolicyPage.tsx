@@ -6,7 +6,7 @@ const FALLBACK_DESCRIPTIONS: Record<ShopifyPolicyKey, string> = {
   privacyPolicy: "How RobotMart collects, uses, and protects customer data.",
   termsOfService: "RobotMart terms governing website use, purchases, services, and robotics procurement.",
   refundPolicy: "RobotMart return, refund, cancellation, and restocking rules for robotics products.",
-  shippingPolicy: "RobotMart shipping, delivery, freight, customs, and inspection policy.",
+  shippingPolicy: "RobotMart shipping, delivery, freight, and inspection policy.",
 };
 
 const FALLBACK_TITLES: Record<ShopifyPolicyKey, string> = {

@@ -48,8 +48,7 @@ const SupportPage = () => {
           <AccordionItem value="domestic">
             <AccordionTrigger>Where do you ship?</AccordionTrigger>
             <AccordionContent>
-              We ship robotics products to the United States and selected international destinations. Shipping method,
-              duties, customs clearance, delivery timeline, and battery restrictions may vary by product and destination.
+              We ship robotics products to the United States and selected international destinations. Shipping is confirmed at checkout.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="return-process">
@@ -74,7 +73,7 @@ const SupportPage = () => {
         <Card>
           <CardContent className="p-5 text-sm text-muted-foreground space-y-2">
             <p>• Shipping options are shown at checkout or confirmed during quotation</p>
-            <p>• High-ticket robots may require freight, duties, customs, and supplier confirmation</p>
+            <p>• High-ticket robots may require freight and supplier confirmation</p>
             <p>• Delivery timelines depend on destination, battery configuration, inventory, and carrier availability</p>
             <p>• Oversized robots and special-order systems may ship under custom freight terms</p>
             <p>• All orders include tracking information</p>

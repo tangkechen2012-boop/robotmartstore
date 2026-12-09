@@ -41,7 +41,7 @@ export const BUYING_GUIDES: BuyingGuide[] = [
       "Define the research goal first — locomotion, manipulation, HRI, or whole-body control all favor different platforms.",
       "Match SDK and OS support to your team. ROS 2 + Python coverage shortens ramp-up dramatically.",
       "Budget the full system: spare battery, charging dock, safety cage, training, and a service contract.",
-      "Plan logistics early: lithium battery air freight, customs HS codes, and warranty repair turnaround.",
+      "Plan logistics early: lithium battery air freight and warranty repair turnaround.",
     ],
     sections: [
       {
@@ -80,7 +80,7 @@ export const BUYING_GUIDES: BuyingGuide[] = [
         ],
       },
       {
-        heading: "4. Logistics, customs, and lead time",
+        heading: "4. Logistics and lead time",
         body: [
           "Humanoid robots ship as dangerous goods because of their lithium batteries (UN3481). This affects carrier choice, packaging, and import documentation. Plan for 2–6 weeks of lead time on most platforms, longer for new EDU releases.",
         ],
@@ -101,7 +101,7 @@ export const BUYING_GUIDES: BuyingGuide[] = [
       },
       {
         q: "How long does shipping take?",
-        a: "From confirmation of stock, plan 2–6 weeks for international air freight including customs clearance. Hazmat handling for the lithium battery adds 3–5 business days.",
+        a: "From confirmation of stock, plan 2–6 weeks for international air freight. Hazmat handling for the lithium battery adds 3–5 business days.",
       },
     ],
     relatedCollection: { label: "Browse humanoid robots", href: "/products/humanoid-robots" },

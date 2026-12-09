@@ -5,7 +5,7 @@ import { useCartStore } from "@/stores/cartStore";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { MessageSquare, ShoppingCart, Loader2, ChevronLeft, Minus, Plus, ShieldCheck, Truck, Headphones, Wrench } from "lucide-react";
+import { MessageSquare, ShoppingCart, Loader2, ChevronLeft, Minus, Plus, Truck, Headphones, Wrench } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import { useState, useEffect, useMemo } from "react";
 import { toast } from "sonner";
@@ -343,7 +343,7 @@ const ProductDetail = () => {
                 </span>
               </div>
               <p className="text-xs text-muted-foreground mb-4">
-                Shipping, duties, delivery timing, and handling options are confirmed at checkout or before shipment.
+                Shipping is confirmed at checkout.
               </p>
             </>
           )}
@@ -496,28 +496,15 @@ const ProductDetail = () => {
           </ProductSection>
         )}
 
-        {/* Shipping & Lead Time */}
-        <ProductSection title="Shipping & Lead Time">
-          <div className="grid sm:grid-cols-2 gap-4 text-sm">
+        {/* Shipping & Delivery */}
+        <ProductSection title="Shipping & Delivery">
+          <div className="text-sm">
             <div className="flex gap-3">
               <Truck className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
               <div>
                 <div className="font-medium text-foreground mb-1">Delivery</div>
                 <p className="text-muted-foreground leading-relaxed">
-                  {productIsUsed
-                    ? "Estimated delivery in 5–10 business days after order confirmation."
-                    : isDirectSale
-                    ? "In-stock units ship within 3–5 business days. Transit time varies by destination."
-                    : "Lead time confirmed at quotation. Typical production lead time is 4–8 weeks for new humanoid platforms."}
-                </p>
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <ShieldCheck className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-              <div>
-                <div className="font-medium text-foreground mb-1">Customs & Duties</div>
-                <p className="text-muted-foreground leading-relaxed">
-                  International shipments may incur import duties and taxes payable by the buyer. Commercial invoice and HS codes provided for clearance.
+                  Each unit is re-inspected before shipping; estimated delivery about 30 days.
                 </p>
               </div>
             </div>

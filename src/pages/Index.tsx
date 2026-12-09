@@ -35,7 +35,7 @@ const WHY_US = [
   {
     icon: Globe2,
     title: "Global Fulfillment",
-    description: "We ship to the United States and selected international destinations. Freight, duties and delivery are confirmed in your quote.",
+    description: "We ship to the United States and selected international destinations. Shipping is confirmed at checkout.",
   },
 ];
 
@@ -127,7 +127,7 @@ const Index = () => {
         {
           "@type": "Question",
           "name": "Where does RobotMart ship?",
-          "acceptedAnswer": { "@type": "Answer", "text": "RobotMart ships robotics products to the United States and selected international destinations. Shipping method, duties, customs clearance, delivery timeline, and battery restrictions may vary by product and destination." }
+          "acceptedAnswer": { "@type": "Answer", "text": "RobotMart ships robotics products to the United States and selected international destinations. Shipping is confirmed at checkout." }
         }
       ]
     };

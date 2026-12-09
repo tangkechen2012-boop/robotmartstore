@@ -36,7 +36,7 @@ const PROCESS = [
   {
     icon: Truck,
     title: "Freight and delivery planning",
-    text: "For high-ticket or oversized robots, freight, duties, packaging, battery restrictions, and delivery terms can be discussed with our team.",
+    text: "For high-ticket or oversized robots, freight, packaging, battery restrictions, and delivery terms can be discussed with our team.",
   },
   {
     icon: ShieldCheck,
@@ -105,7 +105,7 @@ const ProcurementPage = () => {
               <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
                 <li className="flex gap-2"><BadgeCheck className="h-4 w-4 text-primary mt-0.5" /> Product model and configuration summary</li>
                 <li className="flex gap-2"><BadgeCheck className="h-4 w-4 text-primary mt-0.5" /> Supplier availability and lead time check</li>
-                <li className="flex gap-2"><BadgeCheck className="h-4 w-4 text-primary mt-0.5" /> Freight, duties, and delivery notes</li>
+                <li className="flex gap-2"><BadgeCheck className="h-4 w-4 text-primary mt-0.5" /> Freight and delivery notes</li>
                 <li className="flex gap-2"><BadgeCheck className="h-4 w-4 text-primary mt-0.5" /> Application support requirements</li>
                 <li className="flex gap-2"><BadgeCheck className="h-4 w-4 text-primary mt-0.5" /> Product details for PO or wire transfer approval</li>
               </ul>

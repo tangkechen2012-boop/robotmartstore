@@ -26,7 +26,7 @@ const PROCESS_STEPS = [
   {
     icon: Truck,
     title: "Ship",
-    body: "We coordinate hazmat documentation, customs paperwork, and insured freight. You receive tracking end-to-end.",
+    body: "We coordinate hazmat documentation and insured freight. You receive tracking end-to-end.",
   },
   {
     icon: LifeBuoy,
@@ -70,7 +70,7 @@ const AboutPage = () => {
           <h2 className="text-3xl font-bold mb-6">What we do</h2>
           <p className="text-muted-foreground leading-relaxed mb-4">
             RobotMart sources humanoid robots, quadrupeds, robotic arms, and accessories from leading manufacturers and a
-            curated network of suppliers. We handle the configuration choices, hazmat freight, customs paperwork, and
+            curated network of suppliers. We handle the configuration choices, hazmat freight, and
             post-sale escalation that buyers shouldn't have to figure out alone.
           </p>
           <p className="text-muted-foreground leading-relaxed mb-4">
@@ -87,7 +87,7 @@ const AboutPage = () => {
         </div>
         <div className="grid sm:grid-cols-2 gap-4">
           {[
-            { icon: ClipboardCheck, title: "Configuration review", text: "Configuration, freight, and duties are confirmed before complex purchases." },
+            { icon: ClipboardCheck, title: "Configuration review", text: "Configuration and freight are confirmed before complex purchases." },
             { icon: BadgeCheck, title: "Clear purchase path", text: "Priced products show Add to Cart and direct checkout." },
             { icon: MessageSquare, title: "Human support", text: "Reach us by email, phone, and the Contact page. Engineers, not bots." },
             { icon: Truck, title: "Hazmat logistics", text: "UN3481 lithium battery documentation and insured freight handled in-house." },

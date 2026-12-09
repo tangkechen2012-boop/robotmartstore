@@ -28,7 +28,7 @@ const LegalNoticePage = () => (
       </p>
       <h2>Product information</h2>
       <p>
-        Robotics products may require configuration, supplier confirmation, freight review, customs review, warranty
+        Robotics products may require configuration, supplier confirmation, freight review, warranty
         confirmation, and application engineering review before purchase or delivery. RobotMart may update product
         information, pricing, availability, and lead time without prior notice.
       </p>
