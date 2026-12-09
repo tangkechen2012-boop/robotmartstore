@@ -14,7 +14,7 @@ import { PopularModelLinks } from "@/components/PopularModelLinks";
 
 // Handles backed by a Shopify search query (tag-based) instead of a Shopify Collection
 export const TAG_COLLECTION_QUERIES: Record<string, string> = {
-  "pre-owned": "tag:Condition_Used",
+  "pre-owned": "tag:Condition_Used OR tag:Has_Used_Variant",
   "robot-accessories": "tag:Category_Accessories",
   "robotic-arms": "tag:Category_RoboticArm OR product_type:'Robotic Arm'",
 };
@@ -667,7 +667,7 @@ const CollectionPage = () => {
             {sortedProducts.length > 0 ? (
               <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
                 {sortedProducts.map((product) => (
-                  <ProductCard key={product.node.id} product={product} />
+                  <ProductCard key={product.node.id} product={product} preferUsed={handle === "pre-owned"} />
                 ))}
               </div>
             ) : (

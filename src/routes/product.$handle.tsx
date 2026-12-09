@@ -2,9 +2,12 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import ProductDetail from "@/pages/ProductDetail";
 import { productByHandleQueryOptions, productsQueryOptions } from "@/hooks/useShopifyProducts";
 import { prefetch } from "@/lib/routeData";
+import { redirectLegacyUsed } from "@/lib/collectionRouteData";
 
 export const Route = createFileRoute("/product/$handle")({
   loader: async ({ context, params }) => {
+    // Merged used listings win over any still-existing Shopify product with the old handle.
+    redirectLegacyUsed(params.handle);
     const product = (await prefetch(context.queryClient, productByHandleQueryOptions(params.handle))) as
       | { productType?: string | null }
       | null;

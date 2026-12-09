@@ -2,7 +2,7 @@
 import { writeFileSync } from "fs";
 import { resolve } from "path";
 import { COLLECTION_HANDLES } from "../src/lib/seoRoutes";
-import { canonicalEntries, productLastmod, renderSitemap, type SitemapEntry } from "./sitemap-utils";
+import { canonicalEntries, productLastmod, sitemapProducts, renderSitemap, type SitemapEntry } from "./sitemap-utils";
 
 const BASE_URL = "https://www.robotmart.store";
 const SHOPIFY_DOMAIN = "hello-world-8lwxi.myshopify.com";
@@ -71,7 +71,7 @@ async function fetchProducts(): Promise<ProductRecord[]> {
 
 try {
   const products = await fetchProducts();
-  const productEntries: SitemapEntry[] = products.map(p => ({
+  const productEntries: SitemapEntry[] = sitemapProducts(products).map(p => ({
     path: `/product/${p.handle}`,
     changefreq: "weekly",
     priority: "0.7",

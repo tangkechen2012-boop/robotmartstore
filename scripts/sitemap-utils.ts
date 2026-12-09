@@ -1,3 +1,5 @@
+import { isLegacyUsedHandle } from "../src/lib/condition";
+
 export interface SitemapEntry {
   path: string;
   changefreq?: string;
@@ -31,4 +33,8 @@ export function renderSitemap(entries: SitemapEntry[], baseUrl: string): string 
     "  </url>",
   ].filter(Boolean).join("\n")).join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+}
+/** Merged legacy used listings 301 to their new product, so they never appear in the sitemap. */
+export function sitemapProducts<T extends { handle: string }>(products: T[]): T[] {
+  return products.filter((p) => !isLegacyUsedHandle(p.handle));
 }

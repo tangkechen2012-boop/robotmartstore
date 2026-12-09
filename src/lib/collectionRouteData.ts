@@ -4,6 +4,13 @@ import { collectionQueryOptions, productByHandleQueryOptions, productsQueryOptio
 import { COLLECTION_HANDLES, legacyProductPath } from "@/lib/seoRoutes";
 import { TAG_COLLECTION_QUERIES } from "@/pages/CollectionPage";
 import { prefetch } from "@/lib/routeData";
+import { getLegacyUsedRedirect } from "@/lib/condition";
+
+/** Merged legacy used listings: one-hop 301 to the new product with the Used variant selected. */
+export function redirectLegacyUsed(handle: string): void {
+  const target = getLegacyUsedRedirect(handle);
+  if (target) throw redirect({ href: target, statusCode: 301 });
+}
 
 /**
  * Loader for /products/$slug and /collections/$slug.
@@ -20,6 +27,7 @@ export async function loadCollection(
     await prefetch(queryClient, tagQuery ? productsQueryOptions(50, tagQuery) : collectionQueryOptions(slug));
     return;
   }
+  redirectLegacyUsed(slug);
   const product = (await prefetch(queryClient, productByHandleQueryOptions(slug))) as { handle?: string } | null;
   const target = legacyProductPath(location.pathname, product?.handle);
   if (target) {

@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { QueryClient } from "@tanstack/react-query";
 import { isNotFound, isRedirect } from "@tanstack/react-router";
-import { loadCollection } from "./collectionRouteData";
+import { loadCollection, redirectLegacyUsed } from "./collectionRouteData";
 import type { ShopifyProduct } from "@/lib/shopify";
-import { collectionQueryOptions, productByHandleQueryOptions } from "@/hooks/useShopifyProducts";
+import { collectionQueryOptions, productByHandleQueryOptions, productsQueryOptions } from "@/hooks/useShopifyProducts";
 
 const client = () => new QueryClient({ defaultOptions: { queries: { retry: false } } });
 
@@ -38,5 +38,29 @@ describe("collection vs legacy product routing", () => {
     const qc = client();
     qc.setQueryData(productByHandleQueryOptions("nope-xyz").queryKey, null);
     expect(await outcome(() => loadCollection(qc, "nope-xyz", { pathname: "/products/nope-xyz" }))).toEqual({ kind: "notFound" });
+  });
+
+  it("301s a legacy used handle under /products/ straight to the new product with condition=used", async () => {
+    const qc = client();
+    qc.setQueryData(productByHandleQueryOptions("used-unitree-go2-quadruped-robot-dog").queryKey, { handle: "used-unitree-go2-quadruped-robot-dog" });
+    expect(await outcome(() => loadCollection(qc, "used-unitree-go2-quadruped-robot-dog", { pathname: "/products/used-unitree-go2-quadruped-robot-dog" })))
+      .toEqual({ kind: "redirect", href: "/product/unitree-go2-quadruped-robot-dog?condition=used", status: 301 });
+  });
+
+  it("never redirects the pre-owned collection", async () => {
+    const qc = client();
+    qc.setQueryData(productsQueryOptions(50, "tag:Condition_Used OR tag:Has_Used_Variant").queryKey, () => [] as ShopifyProduct[]);
+    expect(await outcome(() => loadCollection(qc, "pre-owned", { pathname: "/products/pre-owned" }))).toEqual({ kind: "render" });
+  });
+});
+
+describe("legacy used product redirects (/product/$handle)", () => {
+  it("301s a legacy used product handle even if it still exists in Shopify", async () => {
+    expect(await outcome(async () => redirectLegacyUsed("unitree-h2-humanoid-robot-used-grade-b")))
+      .toEqual({ kind: "redirect", href: "/product/unitree-h2-humanoid-robot?condition=used", status: 301 });
+  });
+  it("leaves standalone used listings and new products alone", async () => {
+    expect(await outcome(async () => redirectLegacyUsed("unitree-go2-air-used"))).toEqual({ kind: "render" });
+    expect(await outcome(async () => redirectLegacyUsed("unitree-h2-humanoid-robot"))).toEqual({ kind: "render" });
   });
 });

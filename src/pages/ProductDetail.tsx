@@ -1,4 +1,6 @@
-import { useParams } from "@/lib/router-compat";
+import { useParams, useSearchParams } from "@/lib/router-compat";
+import { useNavigate as useRouterNavigate } from "@tanstack/react-router";
+import { findVariantIndexByCondition, getVariantCondition, hasConditionOption, parseConditionParam, type Condition } from "@/lib/condition";
 import { sanitizeProductHtml } from "@/lib/sanitizeHtml";
 import { useShopifyProductByHandle, useShopifyProducts } from "@/hooks/useShopifyProducts";
 import { useCartStore } from "@/stores/cartStore";
@@ -30,25 +32,58 @@ const ProductDetail = () => {
 
   const images = product?.images?.edges || [];
   const variants = product?.variants?.edges || [];
-  const selectedVariant = variants[selectedVariantIdx]?.node;
+  // Merged New/Used products: the selected variant follows the URL (?condition, then ?variant, else New).
+  const conditionMode = hasConditionOption(product);
+  const [searchParams] = useSearchParams();
+  const routerNavigate = useRouterNavigate();
+  const conditionIdx = useMemo(() => {
+    if (!conditionMode) return -1;
+    const fromParam = parseConditionParam(searchParams.get("condition"));
+    if (fromParam) {
+      const i = findVariantIndexByCondition(variants, fromParam);
+      if (i >= 0) return i;
+    }
+    const variantParam = searchParams.get("variant");
+    if (variantParam) {
+      const i = variants.findIndex((v: { node: { id: string } }) => v.node.id === variantParam || v.node.id.endsWith(`/${variantParam}`));
+      if (i >= 0) return i;
+    }
+    return Math.max(0, findVariantIndexByCondition(variants, "new"));
+  }, [conditionMode, searchParams, variants]);
+  const activeVariantIdx = conditionMode ? conditionIdx : selectedVariantIdx;
+  const selectCondition = (condition: Condition) => {
+    routerNavigate({
+      to: ".",
+      search: ((prev: Record<string, unknown>) => {
+        const next: Record<string, unknown> = { ...prev, condition };
+        delete next["variant"];
+        return next;
+      }) as never,
+      replace: true,
+      resetScroll: false,
+    });
+  };
+  const selectedVariant = variants[activeVariantIdx]?.node;
   const priceRaw = selectedVariant?.price || product?.priceRange?.minVariantPrice;
   const priceAmount = parseFloat(priceRaw?.amount || "0");
 
-  const productIsUsed = isUsedProduct(product?.tags);
+  const productIsUsed = conditionMode
+    ? getVariantCondition(selectedVariant) === "used"
+    : isUsedProduct(product?.tags);
 
   // For used products, force-select the US Local Stock variant and hide options
   useEffect(() => {
-    if (!productIsUsed || !variants.length) return;
+    if (conditionMode || !productIsUsed || !variants.length) return;
     const usIdx = variants.findIndex((v: { node: { title: string; selectedOptions: Array<{ value: string }> } }) => {
       const hay = (v.node.title + " " + v.node.selectedOptions.map(o => o.value).join(" ")).toLowerCase();
       return hay.includes("us local") || hay.includes("us stock") || (hay.includes("us") && hay.includes("stock"));
     });
     if (usIdx >= 0 && usIdx !== selectedVariantIdx) setSelectedVariantIdx(usIdx);
-  }, [productIsUsed, variants, selectedVariantIdx]);
+  }, [conditionMode, productIsUsed, variants, selectedVariantIdx]);
   const relatedNewHandle = getRelatedNewHandle(product?.tags);
   const { data: usedListings = [] } = useUsedListingsForNew(
-    !productIsUsed ? product?.handle : null,
-    !productIsUsed && !!product?.handle,
+    !productIsUsed && !conditionMode ? product?.handle : null,
+    !productIsUsed && !conditionMode && !!product?.handle,
   );
 
   // Build spec rows from structured tags like "Voltage_48V", "Payload_30kg", "Platform_Humanoid"
@@ -123,8 +158,23 @@ const ProductDetail = () => {
         image: images.map((i: { node: { url: string } }) => i.node.url),
         sku: selectedVariant?.id,
         brand: product.vendor ? { "@type": "Brand", name: product.vendor } : undefined,
-        offers:
-          priceAmount > 0
+        offers: conditionMode
+          ? variants
+              .map((v: { node: { price: { amount: string; currencyCode: string }; availableForSale: boolean; selectedOptions: Array<{ name: string; value: string }> } }) => {
+                const c = getVariantCondition(v.node);
+                const amount = parseFloat(v.node.price.amount || "0");
+                if (!c || !(amount > 0)) return null;
+                return {
+                  "@type": "Offer",
+                  url: `https://www.robotmart.store/product/${product.handle}?condition=${c}`,
+                  priceCurrency: v.node.price.currencyCode || "USD",
+                  price: amount.toFixed(2),
+                  availability: v.node.availableForSale ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+                  itemCondition: c === "used" ? "https://schema.org/UsedCondition" : "https://schema.org/NewCondition",
+                };
+              })
+              .filter(Boolean)
+          : priceAmount > 0
             ? {
                 "@type": "Offer",
                 url: `https://www.robotmart.store/product/${product.handle}`,
@@ -326,7 +376,11 @@ const ProductDetail = () => {
               )}
             </div>
           )}
-          {!productIsUsed && <UsedAvailableBanner usedListings={usedListings} />}
+          {conditionMode
+            ? !productIsUsed && findVariantIndexByCondition(variants, "used") >= 0 && (
+                <UsedAvailableBanner usedListings={[]} onSelectUsed={() => selectCondition("used")} />
+              )
+            : !productIsUsed && <UsedAvailableBanner usedListings={usedListings} />}
 
 
           {/* Price */}
@@ -368,13 +422,17 @@ const ProductDetail = () => {
           </div>
 
           {/* Variant selector */}
-          {!productIsUsed && visibleOptions.length > 0 && (
+          {(conditionMode || !productIsUsed) && visibleOptions.length > 0 && (
             <div className="mb-6">
               {visibleOptions.map((option: { name: string; values: string[] }) => (
                 <div key={option.name} className="mb-3">
                   <label className="text-sm font-medium mb-1.5 block">{option.name}</label>
                   <div className="flex flex-wrap gap-2">
-                    {option.values.map((value: string) => {
+                    {(conditionMode && option.name.trim().toLowerCase() === "condition"
+                      ? [...option.values].sort((a, b) => (parseConditionParam(b.trim().toLowerCase()) === "new" ? 1 : 0) - (parseConditionParam(a.trim().toLowerCase()) === "new" ? 1 : 0))
+                      : option.values
+                    ).map((value: string) => {
+                      const valueCondition = option.name.trim().toLowerCase() === "condition" ? parseConditionParam(value.trim().toLowerCase()) : null;
                       const variantIdx = variants.findIndex(
                         (v: { node: { selectedOptions: Array<{ name: string; value: string }> } }) =>
                           v.node.selectedOptions.some(o => o.name === option.name && o.value === value)
@@ -382,9 +440,13 @@ const ProductDetail = () => {
                       return (
                         <Button
                           key={value}
-                          variant={variantIdx === selectedVariantIdx ? "default" : "outline"}
+                          variant={variantIdx === activeVariantIdx ? "default" : "outline"}
                           size="sm"
-                          onClick={() => setSelectedVariantIdx(variantIdx >= 0 ? variantIdx : 0)}
+                          onClick={() =>
+                            conditionMode && valueCondition
+                              ? selectCondition(valueCondition)
+                              : setSelectedVariantIdx(variantIdx >= 0 ? variantIdx : 0)
+                          }
                         >
                           {value}
                         </Button>

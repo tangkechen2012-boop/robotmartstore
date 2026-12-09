@@ -7,3 +7,4 @@
 - The storefront runs on TanStack Start SSR: route loaders prefetch Shopify data through the shared queryOptions factories so raw HTML has real content, and redirects/missing pages use loader redirect()/notFound() for real HTTP 301/404.
 - Code rendered on the server must not need a DOM at import or render time (e.g. HTML sanitizing uses the pure-JS xss package, not DOMPurify); browser-only libraries load via dynamic import inside effects.
 - The persisted cart store skips automatic hydration and is restored after mount (useCartSync) so server HTML and first client render match.
+- Merged New/Used products use a Shopify `Condition` option; all condition logic and legacy used-handle redirects live in src/lib/condition.ts so routes, sitemap, cards and the product page agree.

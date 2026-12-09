@@ -6,20 +6,26 @@ import { MessageSquare, ShoppingCart, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { getSalesStrategy, getStockLabel } from "@/lib/salesStrategy";
 import { trackAddToCart } from "@/lib/analytics";
+import { findVariantIndexByCondition, hasConditionOption } from "@/lib/condition";
 import { shopifyImageUrl, shopifyImageSrcSet } from "@/lib/shopifyImage";
 
 interface ProductCardProps {
   product: ShopifyProduct;
+  /** Pre-owned listings: show and link the Used variant when the product has a Condition option. */
+  preferUsed?: boolean;
 }
 
-export const ProductCard = ({ product }: ProductCardProps) => {
+export const ProductCard = ({ product, preferUsed = false }: ProductCardProps) => {
   const navigate = useNavigate();
   const addItem = useCartStore(state => state.addItem);
   const isLoading = useCartStore(state => state.isLoading);
   const { node } = product;
   const image = node.images.edges[0]?.node;
-  const price = node.priceRange.minVariantPrice;
-  const variant = node.variants.edges[0]?.node;
+  const usedIdx = preferUsed && hasConditionOption(node) ? findVariantIndexByCondition(node.variants.edges, "used") : -1;
+  const showUsedVariant = usedIdx >= 0;
+  const variant = node.variants.edges[showUsedVariant ? usedIdx : 0]?.node;
+  const price = showUsedVariant && variant ? variant.price : node.priceRange.minVariantPrice;
+  const productPath = `/product/${node.handle}${showUsedVariant ? "?condition=used" : ""}`;
   const strategy = getSalesStrategy({ ...node, priceRange: { minVariantPrice: variant?.price || price } });
   const isDirectSale = strategy.mode === "direct-sale";
   const stockLabel = isDirectSale ? getStockLabel(node, variant?.availableForSale) : strategy.badge;
@@ -51,11 +57,11 @@ export const ProductCard = ({ product }: ProductCardProps) => {
   const handleProductClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    navigate(`/product/${node.handle}`);
+    navigate(productPath);
   };
 
   return (
-    <Link to={`/product/${node.handle}`} className="group block">
+    <Link to={productPath} className="group block">
       <div className="rounded-2xl overflow-hidden bg-card border hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-300">
         <div className="aspect-square bg-slate-100 relative overflow-hidden">
           {image ? (
@@ -83,9 +89,9 @@ export const ProductCard = ({ product }: ProductCardProps) => {
           <span className={`absolute bottom-3 left-3 right-3 w-fit backdrop-blur-sm text-[10px] font-medium px-2 py-0.5 rounded ${stockLabel === "In stock" ? "bg-stock/10 text-stock" : "bg-background/90 text-foreground"}`}>
             {stockLabel}
           </span>
-          {node.tags?.some(t => t.toLowerCase() === "condition_used") && (
+          {(showUsedVariant || node.tags?.some(t => t.toLowerCase() === "condition_used")) && (
             <span className="absolute top-3 right-3 bg-accent text-accent-foreground text-[10px] font-semibold px-2 py-0.5 rounded-pill uppercase tracking-wide">
-              Used
+              {showUsedVariant ? "Used / Pre-owned" : "Used"}
             </span>
           )}
         </div>

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { canonicalEntries, productLastmod } from "../../scripts/sitemap-utils";
+import { canonicalEntries, productLastmod, sitemapProducts } from "../../scripts/sitemap-utils";
 
 describe("sitemap rules", () => {
   it("retains only the canonical products collection URL", () => {
@@ -13,5 +13,9 @@ describe("sitemap rules", () => {
   });
   it("rejects invalid timestamps", () => {
     expect(productLastmod("not-a-date")).toBeUndefined();
+  });
+  it("skips merged legacy used product handles and keeps everything else", () => {
+    expect(sitemapProducts([{ handle: "used-unitree-g1-humanoid-robot" }, { handle: "unitree-g1-humanoid-robot" }, { handle: "unitree-go2-air-used" }]))
+      .toEqual([{ handle: "unitree-g1-humanoid-robot" }, { handle: "unitree-go2-air-used" }]);
   });
 });
