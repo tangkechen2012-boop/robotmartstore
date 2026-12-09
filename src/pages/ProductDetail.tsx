@@ -355,7 +355,13 @@ const ProductDetail = () => {
             {strategy.mode !== "unavailable" && (stockLabel === "Out of Stock" ? (
               <Badge variant="destructive">Out of Stock</Badge>
             ) : stockLabel === "In stock" ? (
-              <Badge variant="secondary" className="bg-stock/10 text-stock">{stockLabel}</Badge>
+              <>
+                <Badge variant="secondary" className="bg-stock/10 text-stock">{stockLabel}</Badge>
+                <span aria-hidden="true" className="self-center text-xs text-muted-foreground">·</span>
+                <span className="self-center text-xs text-muted-foreground">
+                  Each unit is re-inspected before shipping; estimated delivery about 30 days.
+                </span>
+              </>
             ) : (
               <Badge variant="secondary">{stockLabel}</Badge>
             ))}
