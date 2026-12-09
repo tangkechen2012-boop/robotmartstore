@@ -22,6 +22,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
   const variant = node.variants.edges[0]?.node;
   const strategy = getSalesStrategy({ ...node, priceRange: { minVariantPrice: variant?.price || price } });
   const isDirectSale = strategy.mode === "direct-sale";
+  const stockLabel = isDirectSale ? getStockLabel(node, variant?.availableForSale) : strategy.badge;
 
   const handleAddToCart = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -79,8 +80,8 @@ export const ProductCard = ({ product }: ProductCardProps) => {
               {node.vendor}
             </span>
           )}
-          <span className="absolute bottom-3 left-3 right-3 w-fit bg-background/90 backdrop-blur-sm text-foreground text-[10px] font-medium px-2 py-0.5 rounded">
-            {isDirectSale ? getStockLabel(node, variant?.availableForSale) : strategy.badge}
+          <span className={`absolute bottom-3 left-3 right-3 w-fit backdrop-blur-sm text-[10px] font-medium px-2 py-0.5 rounded ${stockLabel === "In stock" ? "bg-stock/10 text-stock" : "bg-background/90 text-foreground"}`}>
+            {stockLabel}
           </span>
           {node.tags?.some(t => t.toLowerCase() === "condition_used") && (
             <span className="absolute top-3 right-3 bg-accent text-accent-foreground text-[10px] font-semibold px-2 py-0.5 rounded-pill uppercase tracking-wide">

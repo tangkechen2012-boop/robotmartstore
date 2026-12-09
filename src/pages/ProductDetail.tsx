@@ -354,8 +354,8 @@ const ProductDetail = () => {
             )}
             {strategy.mode !== "unavailable" && (stockLabel === "Out of Stock" ? (
               <Badge variant="destructive">Out of Stock</Badge>
-            ) : stockLabel === "In Stock" ? (
-              <Badge variant="secondary" className="bg-[hsl(var(--robot-green))]/10 text-[hsl(var(--robot-green))]">In Stock</Badge>
+            ) : stockLabel === "In stock" ? (
+              <Badge variant="secondary" className="bg-stock/10 text-stock">{stockLabel}</Badge>
             ) : (
               <Badge variant="secondary">{stockLabel}</Badge>
             ))}

@@ -25,8 +25,6 @@ export type SalesStrategy = {
   noticeBody: string;
 };
 
-export const MADE_TO_ORDER_LABEL = "Made to order: lead time confirmed before shipment";
-
 export function getProductPrice(product: ProductLike): number {
   return Number.parseFloat(product.priceRange?.minVariantPrice?.amount || "0") || 0;
 }
@@ -44,18 +42,14 @@ const DIRECT: Omit<SalesStrategy, "badge"> = {
     "Buying multiple units or need a custom configuration? Contact us to discuss volume purchases and configuration requirements.",
 };
 
-/**
- * Stock label. "In Stock" only when the product is tagged as US local stock
- * or the variant reports a positive quantity; otherwise made-to-order.
- */
+/** Stock wording depends only on explicit unavailability, not tags or quantity. */
 export function getStockLabel(
-  product: ProductLike,
+  _product: ProductLike,
   availableForSale: boolean | undefined,
-  quantityAvailable?: number | null,
+  _quantityAvailable?: number | null,
 ): string {
   if (availableForSale === false) return "Out of Stock";
-  if (hasTag(product, "Fulfillment_US_Local_Stock") || (quantityAvailable ?? 0) > 0) return "In Stock";
-  return MADE_TO_ORDER_LABEL;
+  return "In stock";
 }
 
 export function getSalesStrategy(product: ProductLike): SalesStrategy {

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { getSalesStrategy, getStockLabel, MADE_TO_ORDER_LABEL } from "./salesStrategy";
+import { getSalesStrategy, getStockLabel } from "./salesStrategy";
 
 const p = (tags: string[], amount: string, title = "Robot") => ({
   title, handle: "x", tags, priceRange: { minVariantPrice: { amount } },
@@ -48,28 +48,37 @@ describe("sales strategy", () => {
 });
 
 describe("stock label", () => {
-  it("untracked product is made to order", () => {
-    expect(getStockLabel(p([], "1"), true)).toBe(MADE_TO_ORDER_LABEL);
+  it("untracked product is In stock", () => {
+    expect(getStockLabel(p([], "1"), true)).toBe("In stock");
   });
-  it("US local stock tag is In Stock", () => {
-    expect(getStockLabel(p(["Fulfillment_US_Local_Stock"], "1"), true)).toBe("In Stock");
+  it("US local stock tag is In stock", () => {
+    expect(getStockLabel(p(["Fulfillment_US_Local_Stock"], "1"), true)).toBe("In stock");
   });
-  it("positive quantity is In Stock", () => {
-    expect(getStockLabel(p([], "1"), true, 1)).toBe("In Stock");
+  it("positive quantity is In stock", () => {
+    expect(getStockLabel(p([], "1"), true, 1)).toBe("In stock");
+  });
+  it.each([undefined, null, 0, -1])("quantity %s does not change stock wording", (quantity) => {
+    expect(getStockLabel(p([], "1"), true, quantity)).toBe("In stock");
+  });
+  it("unspecified availability is In stock", () => {
+    expect(getStockLabel(p([], "1"), undefined)).toBe("In stock");
+  });
+  it("explicit unavailability without inventory data is Out of Stock", () => {
+    expect(getStockLabel(p([], "1"), false)).toBe("Out of Stock");
   });
   it("unavailable overrides a local stock tag and quantity", () => {
     expect(getStockLabel(p(["Fulfillment_US_Local_Stock"], "1"), false, 1)).toBe("Out of Stock");
   });
   it.each(["Condition_Used", "condition:used", "Used"])("purchasable %s quote-tagged listings follow normal stock rules", (condition) => {
     const used = p(["sales-mode:quote-only", "quote-required", condition], "39900");
-    expect(getStockLabel(used, true, 0)).toBe(MADE_TO_ORDER_LABEL);
-    expect(getStockLabel(used, true, 1)).toBe("In Stock");
-    expect(getStockLabel({ ...used, tags: [...used.tags, "Fulfillment_US_Local_Stock"] }, true, 0)).toBe("In Stock");
+    expect(getStockLabel(used, true, 0)).toBe("In stock");
+    expect(getStockLabel(used, true, 1)).toBe("In stock");
+    expect(getStockLabel({ ...used, tags: [...used.tags, "Fulfillment_US_Local_Stock"] }, true, 0)).toBe("In stock");
     expect(getStockLabel(used, false, 0)).toBe("Out of Stock");
   });
   it("new quote-tagged listing follows availability", () => {
     const product = p(["sales-mode:quote-only"], "39900");
-    expect(getStockLabel(product, true, 0)).toBe(MADE_TO_ORDER_LABEL);
+    expect(getStockLabel(product, true, 0)).toBe("In stock");
     expect(getStockLabel(product, false, 0)).toBe("Out of Stock");
   });
 });
