@@ -8,6 +8,7 @@ import { Seo } from "@/components/Seo";
 import { CollectionFilterSidebar, EMPTY_FILTERS, FilterState, applyFilters } from "@/components/CollectionFilterSidebar";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { COLLECTION_HANDLES, legacyProductPath } from "@/lib/seoRoutes";
+import { PopularModelLinks } from "@/components/PopularModelLinks";
 
 
 
@@ -594,6 +595,10 @@ const CollectionPage = () => {
             );
           })}
         </section>
+      )}
+
+      {handle === "pre-owned" && (
+        <PopularModelLinks intro="Looking for a new unit? These are the Unitree models buyers ask about most." />
       )}
 
       {/* Products grid + filter sidebar */}

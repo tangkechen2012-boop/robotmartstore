@@ -17,6 +17,7 @@ import { UsedAvailableBanner } from "@/components/UsedAvailableBanner";
 import { isUsedProduct, getRelatedNewHandle, useUsedListingsForNew } from "@/hooks/useRelatedCondition";
 import { ProductCard } from "@/components/ProductCard";
 import { shopifyImageUrl, shopifyImageSrcSet } from "@/lib/shopifyImage";
+import { extractFaqs } from "@/lib/faqFromHtml";
 
 const ProductDetail = () => {
   const { handle } = useParams<{ handle: string }>();
@@ -97,7 +98,13 @@ const ProductDetail = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [product?.id]);
 
-  const seoTitle = product ? `${product.title} — RobotMart` : "";
+  const shopifySeoTitle = (product?.seo?.title || "").trim();
+  const defaultShopifySeoTitle = product ? `${product.title} | RobotMart` : "";
+  const seoTitle = product
+    ? shopifySeoTitle && shopifySeoTitle !== defaultShopifySeoTitle
+      ? shopifySeoTitle
+      : `${product.title} — RobotMart`
+    : "";
   // Shopify's SEO description wins when the merchant filled it in; otherwise fall back to the body copy.
   const shopifySeoDescription = (product?.seo?.description || "").trim();
   const seoDesc = product
@@ -128,6 +135,18 @@ const ProductDetail = () => {
                   : "https://schema.org/OutOfStock",
               }
             : undefined,
+      }
+    : undefined;
+  const faqs = extractFaqs(product?.descriptionHtml || "");
+  const faqSchema: Record<string, unknown> | undefined = faqs.length >= 2
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqs.map(({ question, answer }) => ({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: { "@type": "Answer", text: answer },
+        })),
       }
     : undefined;
 
@@ -218,7 +237,7 @@ const ProductDetail = () => {
         path={canonicalPath}
         image={heroImage}
         type="product"
-        jsonLd={productSchema}
+        jsonLd={faqSchema && productSchema ? [productSchema, faqSchema] : productSchema}
       />
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-sm text-muted-foreground mb-6 min-w-0 overflow-hidden">

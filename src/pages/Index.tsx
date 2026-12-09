@@ -14,6 +14,7 @@ import { HeroBackground } from "@/components/HeroBackground";
 import { FAQSection } from "@/components/FAQSection";
 import { Seo } from "@/components/Seo";
 import { AUTHORIZED_BRANDS } from "@/lib/company";
+import { PopularModelLinks } from "@/components/PopularModelLinks";
 
 const WHY_US = [
   {
@@ -335,6 +336,8 @@ const Index = () => {
           )}
         </div>
       </section>
+
+      <PopularModelLinks />
 
       {/* ===== PRE-OWNED ===== */}
       {preOwnedProducts && preOwnedProducts.length > 0 && (
