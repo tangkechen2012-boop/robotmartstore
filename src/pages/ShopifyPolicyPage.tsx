@@ -28,7 +28,7 @@ const FALLBACK_BODIES: Record<ShopifyPolicyKey, string> = {
     <h2>Cancellations</h2>
     <p>Orders may be cancelled before fulfillment if the product has not entered shipment, supplier reservation, customization, production, or procurement. Once an item is fulfilled or committed with a supplier, cancellation may be treated as a return request and may be subject to applicable fees.</p>
     <h2>Refunds</h2>
-    <p>Approved refunds are issued to the original payment method after the returned item is received and inspected. Shipping charges, customs duties, payment processing fees, and special handling fees may be non-refundable unless otherwise required by law.</p>
+    <p>Approved refunds are issued to the original payment method after the returned item is received and inspected. Shipping charges, payment processing fees, and special handling fees may be non-refundable unless otherwise required by law.</p>
   `,
   shippingPolicy: `
     <p>RobotMart ships robotics products, parts, accessories, and selected high-value robots to the United States and selected international destinations.</p>
@@ -36,8 +36,6 @@ const FALLBACK_BODIES: Record<ShopifyPolicyKey, string> = {
     <p>Shipping options may include standard parcel, express parcel, freight forwarding, or custom logistics depending on product size, weight, battery configuration, destination, and supplier availability.</p>
     <h2>Lead times</h2>
     <p>In-stock direct-sale items usually ship after order processing. Quote-required robots, special-order robots, custom-configured systems, and pre-owned units may require supplier confirmation before final shipping timelines are provided.</p>
-    <h2>Duties, taxes, and customs</h2>
-    <p>Customers are responsible for applicable import duties, taxes, customs clearance charges, remote-area fees, brokerage fees, and destination charges unless a written quote states otherwise.</p>
     <h2>Battery and oversized items</h2>
     <p>Robots with lithium batteries, oversized packages, heavy systems, or special transport requirements may have shipping restrictions or require additional documentation.</p>
     <h2>Inspection on delivery</h2>

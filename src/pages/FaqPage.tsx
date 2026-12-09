@@ -46,7 +46,7 @@ const FAQ_GROUPS: { group: string; items: { q: string; a: string }[] }[] = [
       },
       {
         q: "How are lithium batteries handled?",
-        a: "All robot batteries ship as UN3481 dangerous goods via certified carriers with required hazmat documentation. This adds 3–5 business days to handling.",
+        a: "All robot batteries ship as UN3481 dangerous goods via certified carriers with required hazmat documentation.",
       },
     ],
   },

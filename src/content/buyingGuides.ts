@@ -82,7 +82,7 @@ export const BUYING_GUIDES: BuyingGuide[] = [
       {
         heading: "4. Logistics and lead time",
         body: [
-          "Humanoid robots ship as dangerous goods because of their lithium batteries (UN3481). This affects carrier choice, packaging, and import documentation. Plan for 2–6 weeks of lead time on most platforms, longer for new EDU releases.",
+          "Humanoid robots ship as dangerous goods because of their lithium batteries (UN3481). This affects carrier choice, packaging, and import documentation. Each unit is re-inspected before shipping; estimated delivery about 30 days.",
         ],
       },
     ],
@@ -101,7 +101,7 @@ export const BUYING_GUIDES: BuyingGuide[] = [
       },
       {
         q: "How long does shipping take?",
-        a: "From confirmation of stock, plan 2–6 weeks for international air freight. Hazmat handling for the lithium battery adds 3–5 business days.",
+        a: "Each unit is re-inspected before shipping; estimated delivery about 30 days.",
       },
     ],
     relatedCollection: { label: "Browse humanoid robots", href: "/products/humanoid-robots" },
