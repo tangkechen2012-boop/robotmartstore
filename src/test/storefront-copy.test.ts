@@ -53,3 +53,12 @@ describe("buying guides", () => {
     expect(text).not.toMatch(/USD\s?\d/);
   });
 });
+
+describe("About page copy", () => {
+  it("has no placeholder testimonial note and no brand missing from the catalog", async () => {
+    const { readFileSync } = await import("fs");
+    const src = readFileSync("src/pages/AboutPage.tsx", "utf8");
+    expect(src).not.toMatch(/testimonial/i);
+    expect(src).not.toContain("Noetix");
+  });
+});

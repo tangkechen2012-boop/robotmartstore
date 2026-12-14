@@ -131,7 +131,7 @@ const AboutPage = () => {
           <div>
             <h2 className="text-3xl font-bold mb-4">Brands & suppliers</h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              We source from leading robotics manufacturers including Unitree, Booster Robotics, Noetix, LinkerBot, and a
+              We source from leading robotics manufacturers including Unitree, Booster Robotics, LinkerBot, and a
               curated network of component suppliers. Brand availability changes; the most accurate snapshot is always the{" "}
               <Link to="/brands" className="text-primary underline">Brands page</Link>.
             </p>
@@ -142,9 +142,8 @@ const AboutPage = () => {
           <div className="rounded-2xl border bg-card p-6">
             <p className="font-bold mb-2">A note on transparency</p>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              We don't publish fabricated customer reviews or stock photos of teams we don't have. As we collect signed
-              case studies and testimonials from real deployments, they'll appear here. If you've worked with us and would
-              like to be featured, please{" "}
+              Product details and prices on this site come directly from our live catalog. For questions about a specific
+              model, please{" "}
               <Link to="/contact" className="text-primary underline">get in touch</Link>.
             </p>
           </div>
