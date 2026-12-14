@@ -68,7 +68,7 @@ const SupportPage = () => {
             <p>• Shipping options are shown at checkout</p>
             <p>• High-ticket robots may require freight and supplier confirmation</p>
             <p>• Delivery timelines depend on destination, battery configuration, inventory, and carrier availability</p>
-            <p>• Oversized robots and special-order systems may ship under custom freight terms</p>
+            <p>• Oversized robots and custom-configured systems may ship under custom freight terms</p>
             <p>• All orders include tracking information</p>
             <p>• Hazardous materials (LiPo batteries) may have shipping restrictions</p>
           </CardContent>
@@ -83,7 +83,7 @@ const SupportPage = () => {
             <p>• Eligible items may be returned within 14 days after delivery</p>
             <p>• Customer provides return shipping unless we approve a RobotMart error or product defect claim</p>
             <p>• A restocking fee of up to 20% may apply</p>
-            <p>• Custom-configured, special-order, used/pre-owned, activated, assembled, modified, or programmed products may not be returnable</p>
+            <p>• Custom-configured, used/pre-owned, activated, assembled, modified, or programmed products may not be returnable</p>
             <p>• Please verify specifications, configuration, compatibility, and application requirements before ordering</p>
           </CardContent>
         </Card>
