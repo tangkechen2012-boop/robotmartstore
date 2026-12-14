@@ -4,12 +4,15 @@ import { collectionQueryOptions, productByHandleQueryOptions, productsQueryOptio
 import { COLLECTION_HANDLES, legacyProductPath } from "@/lib/seoRoutes";
 import { TAG_COLLECTION_QUERIES } from "@/pages/CollectionPage";
 import { prefetch } from "@/lib/routeData";
-import { getLegacyUsedRedirect } from "@/lib/condition";
+import { getHiddenUsedRedirect, getLegacyUsedRedirect, LISTING_LIMIT } from "@/lib/condition";
 
 /** Merged legacy used listings: one-hop 301 to the new product with the Used variant selected. */
 export function redirectLegacyUsed(handle: string): void {
   const target = getLegacyUsedRedirect(handle);
   if (target) throw redirect({ href: target, statusCode: 301 });
+  // Hidden stale used listings (exact handles only): temporary 302 to the pre-owned collection.
+  const hidden = getHiddenUsedRedirect(handle);
+  if (hidden) throw redirect({ href: hidden, statusCode: 302 });
 }
 
 /**
@@ -24,7 +27,7 @@ export async function loadCollection(
 ) {
   if (COLLECTION_HANDLES.includes(slug)) {
     const tagQuery = TAG_COLLECTION_QUERIES[slug];
-    await prefetch(queryClient, tagQuery ? productsQueryOptions(50, tagQuery) : collectionQueryOptions(slug));
+    await prefetch(queryClient, tagQuery ? productsQueryOptions(LISTING_LIMIT, tagQuery) : collectionQueryOptions(slug, LISTING_LIMIT));
     return;
   }
   redirectLegacyUsed(slug);

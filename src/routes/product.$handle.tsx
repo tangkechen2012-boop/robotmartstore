@@ -6,7 +6,7 @@ import { redirectLegacyUsed } from "@/lib/collectionRouteData";
 
 export const Route = createFileRoute("/product/$handle")({
   loader: async ({ context, params }) => {
-    // Merged used listings win over any still-existing Shopify product with the old handle.
+    // Merged used listings (301) and hidden stale used listings (302) win over any Shopify lookup.
     redirectLegacyUsed(params.handle);
     const product = (await prefetch(context.queryClient, productByHandleQueryOptions(params.handle))) as
       | { productType?: string | null }

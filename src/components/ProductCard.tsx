@@ -2,11 +2,11 @@ import { Link, useNavigate } from "@/lib/router-compat";
 import { ShopifyProduct } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
 import { Button } from "@/components/ui/button";
-import { MessageSquare, ShoppingCart, Loader2 } from "lucide-react";
+import { MessageSquare, ShoppingCart, Loader2, SlidersHorizontal } from "lucide-react";
 import { toast } from "sonner";
 import { getSalesStrategy, getStockLabel } from "@/lib/salesStrategy";
 import { trackAddToCart } from "@/lib/analytics";
-import { findVariantIndexByCondition, hasConditionOption } from "@/lib/condition";
+import { selectListingVariant } from "@/lib/condition";
 import { shopifyImageUrl, shopifyImageSrcSet } from "@/lib/shopifyImage";
 
 interface ProductCardProps {
@@ -21,19 +21,22 @@ export const ProductCard = ({ product, preferUsed = false }: ProductCardProps) =
   const isLoading = useCartStore(state => state.isLoading);
   const { node } = product;
   const image = node.images.edges[0]?.node;
-  const usedIdx = preferUsed && hasConditionOption(node) ? findVariantIndexByCondition(node.variants.edges, "used") : -1;
-  const showUsedVariant = usedIdx >= 0;
-  const variant = node.variants.edges[showUsedVariant ? usedIdx : 0]?.node;
-  const price = showUsedVariant && variant ? variant.price : node.priceRange.minVariantPrice;
-  const productPath = `/product/${node.handle}${showUsedVariant ? "?condition=used" : ""}`;
-  const strategy = getSalesStrategy({ ...node, priceRange: { minVariantPrice: variant?.price || price } });
-  const isDirectSale = strategy.mode === "direct-sale";
-  const stockLabel = isDirectSale ? getStockLabel(node, variant?.availableForSale) : strategy.badge;
+  // One shared selection: the price, link, stock and cart line all come from the same variant.
+  const selection = selectListingVariant(node, { preferUsed });
+  const { variant, path: productPath, needsChoice } = selection;
+  const showUsedVariant = selection.isUsed;
+  const strategy = getSalesStrategy({ ...node, priceRange: { minVariantPrice: variant?.price || { amount: "0", currencyCode: "USD" } } });
+  const isDirectSale = strategy.mode === "direct-sale" && !!variant;
+  const stockLabel = isDirectSale ? getStockLabel(node, selection.availableForSale) : strategy.badge;
 
   const handleAddToCart = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     if (!variant) return;
+    if (needsChoice) {
+      navigate(productPath);
+      return;
+    }
     await addItem({
       product,
       variantId: variant.id,
@@ -89,9 +92,9 @@ export const ProductCard = ({ product, preferUsed = false }: ProductCardProps) =
           <span className={`absolute bottom-3 left-3 right-3 w-fit backdrop-blur-sm text-[10px] font-medium px-2 py-0.5 rounded ${stockLabel === "In stock" ? "bg-stock/10 text-stock" : "bg-background/90 text-foreground"}`}>
             {stockLabel}
           </span>
-          {(showUsedVariant || node.tags?.some(t => t.toLowerCase() === "condition_used")) && (
+          {showUsedVariant && (
             <span className="absolute top-3 right-3 bg-accent text-accent-foreground text-[10px] font-semibold px-2 py-0.5 rounded-pill uppercase tracking-wide">
-              {showUsedVariant ? "Used / Pre-owned" : "Used"}
+              Used / Pre-owned
             </span>
           )}
         </div>
@@ -99,15 +102,26 @@ export const ProductCard = ({ product, preferUsed = false }: ProductCardProps) =
           <h3 className="text-sm font-medium leading-tight line-clamp-2 min-h-[2.5rem]">{node.title}</h3>
           <div className="mt-3 flex items-center justify-between">
             <span className="text-base font-bold text-primary">
-              {strategy.priceLabel || `$${parseFloat(price.amount).toFixed(2)}`}
+              {strategy.priceLabel || (selection.price ? `$${selection.priceAmount.toFixed(2)}` : "Currently unavailable")}
             </span>
-            {isDirectSale ? (
+            {isDirectSale && needsChoice ? (
+              <Button
+                size="icon"
+                variant="outline"
+                className="h-9 w-9 rounded-xl"
+                onClick={handleProductClick}
+                aria-label={`Choose options for ${node.title}`}
+                title="Choose options"
+              >
+                <SlidersHorizontal className="h-4 w-4" />
+              </Button>
+            ) : isDirectSale ? (
               <Button
                 size="icon"
                 variant="outline"
                 className="h-9 w-9 rounded-xl"
                 onClick={handleAddToCart}
-                disabled={isLoading || !variant?.availableForSale}
+                disabled={isLoading || !selection.availableForSale}
                 aria-label={`Add ${node.title} to cart`}
               >
                 {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShoppingCart className="h-4 w-4" />}

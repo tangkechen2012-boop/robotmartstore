@@ -4,6 +4,7 @@ import { ShopifyProduct } from "@/lib/shopify";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { selectListingVariant } from "@/lib/condition";
 
 export interface FilterState {
   applications: string[];
@@ -28,15 +29,16 @@ const TAG_PREFIX_LABELS: Record<string, (v: string) => string> = {
   Category_: (v) => v.replace(/^Category_/, "").replace(/_/g, " "),
 };
 
-function getProductCondition(p: ShopifyProduct): "new" | "used" {
-  return p.node.tags?.some((t) => t.toLowerCase() === "condition_used") ? "used" : "new";
+/** Condition and price come from the same variant the card shows (Used on the pre-owned grid). */
+function getProductCondition(p: ShopifyProduct, preferUsed = false): "new" | "used" {
+  return selectListingVariant(p.node, { preferUsed }).condition;
 }
 
-function getProductPrice(p: ShopifyProduct): number {
-  return parseFloat(p.node.priceRange.minVariantPrice.amount || "0");
+function getProductPrice(p: ShopifyProduct, preferUsed = false): number {
+  return selectListingVariant(p.node, { preferUsed }).priceAmount;
 }
 
-export function applyFilters(products: ShopifyProduct[], f: FilterState): ShopifyProduct[] {
+export function applyFilters(products: ShopifyProduct[], f: FilterState, preferUsed = false): ShopifyProduct[] {
   const min = f.minPrice ? parseFloat(f.minPrice) : null;
   const max = f.maxPrice ? parseFloat(f.maxPrice) : null;
   return products.filter((p) => {
@@ -44,8 +46,8 @@ export function applyFilters(products: ShopifyProduct[], f: FilterState): Shopif
     if (f.applications.length && !f.applications.some((a) => tags.includes(a))) return false;
     if (f.categories.length && !f.categories.some((c) => tags.includes(c))) return false;
     if (f.brands.length && !f.brands.includes(p.node.vendor)) return false;
-    if (f.conditions.length && !f.conditions.includes(getProductCondition(p))) return false;
-    const price = getProductPrice(p);
+    if (f.conditions.length && !f.conditions.includes(getProductCondition(p, preferUsed))) return false;
+    const price = getProductPrice(p, preferUsed);
     if (min !== null && price < min) return false;
     if (max !== null && price > max) return false;
     return true;
@@ -119,9 +121,11 @@ interface SidebarProps {
   products: ShopifyProduct[];
   filters: FilterState;
   onChange: (next: FilterState) => void;
+  /** Pre-owned grid: facets describe the Used variant shown on each card. */
+  preferUsed?: boolean;
 }
 
-export const CollectionFilterSidebar = ({ products, filters, onChange }: SidebarProps) => {
+export const CollectionFilterSidebar = ({ products, filters, onChange, preferUsed = false }: SidebarProps) => {
   const facets = useMemo(() => {
     const apps: string[] = [];
     const cats: string[] = [];
@@ -133,7 +137,7 @@ export const CollectionFilterSidebar = ({ products, filters, onChange }: Sidebar
         else if (t.startsWith("Category_")) cats.push(t);
       }
       if (p.node.vendor) brands.push(p.node.vendor);
-      conditions.push(getProductCondition(p));
+      conditions.push(getProductCondition(p, preferUsed));
     }
     const appCounts = countBy(apps);
     const catCounts = countBy(cats);
@@ -151,9 +155,9 @@ export const CollectionFilterSidebar = ({ products, filters, onChange }: Sidebar
         .sort((a, b) => b.count - a.count),
       conditions: (["new", "used"] as const)
         .map((v) => ({ value: v, label: v === "new" ? "New" : "Used", count: condCounts.get(v) || 0 }))
-        .filter((o) => o.count > 0),
+        .filter((o) => o.count > 0 && !(preferUsed && o.value === "new")),
     };
-  }, [products]);
+  }, [products, preferUsed]);
 
   const activeCount =
     filters.applications.length +

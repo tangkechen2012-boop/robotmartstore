@@ -2,6 +2,7 @@ import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/ProductCard";
 import { useShopifyProducts } from "@/hooks/useShopifyProducts";
+import { findVariantIndexByCondition, hasConditionOption, HOME_PRE_OWNED_QUERY, withoutHiddenProducts } from "@/lib/condition";
 import {
   ChevronRight, Bot, Factory, GraduationCap, Microscope,
   BrainCircuit, ArrowRight, Wrench, Code2,
@@ -105,9 +106,11 @@ const Index = () => {
   const isExcluded = (title: string) =>
     title === EXCLUDED_PRODUCT || title.toLowerCase().includes("wondernex ainex");
   const { data: rawProducts, isLoading } = useShopifyProducts(10);
-  const products = rawProducts?.filter(p => !isExcluded(p.node.title));
-  const { data: rawPreOwned, isLoading: preOwnedLoading } = useShopifyProducts(8, "tag:Condition_Used");
-  const preOwnedProducts = rawPreOwned?.filter(p => !isExcluded(p.node.title));
+  const products = rawProducts && withoutHiddenProducts(rawProducts).filter(p => !isExcluded(p.node.title));
+  const { data: rawPreOwned, isLoading: preOwnedLoading } = useShopifyProducts(8, HOME_PRE_OWNED_QUERY);
+  const preOwnedProducts = rawPreOwned && withoutHiddenProducts(rawPreOwned).filter(
+    p => !isExcluded(p.node.title) && hasConditionOption(p.node) && findVariantIndexByCondition(p.node.variants.edges, "used") >= 0,
+  );
 
   useEffect(() => {
     const faqSchema = {
@@ -368,7 +371,7 @@ const Index = () => {
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
               {preOwnedProducts.map(product => (
-                <ProductCard key={product.node.id} product={product} />
+                <ProductCard key={product.node.id} product={product} preferUsed />
               ))}
             </div>
           )}

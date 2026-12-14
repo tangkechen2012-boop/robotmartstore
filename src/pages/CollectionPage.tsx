@@ -9,6 +9,8 @@ import { CollectionFilterSidebar, EMPTY_FILTERS, FilterState, applyFilters } fro
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { COLLECTION_HANDLES, legacyProductPath } from "@/lib/seoRoutes";
 import { PopularModelLinks } from "@/components/PopularModelLinks";
+import { LISTING_LIMIT, selectListingVariant, withoutHiddenProducts } from "@/lib/condition";
+import type { ShopifyProduct } from "@/lib/shopify";
 
 
 
@@ -269,10 +271,20 @@ function getProductAccessoryCategory(product: { node: { tags: string[]; productT
 }
 
 
+const EmptyCategoryMessage = () => (
+  <>
+    <p className="font-semibold text-lg mb-3">No products are currently listed in this category.</p>
+    <div className="flex flex-wrap justify-center gap-3">
+      <Button variant="outline" asChild><Link to="/products">Browse all products</Link></Button>
+      <Button variant="outline" asChild><Link to="/contact">Contact us</Link></Button>
+    </div>
+  </>
+);
+
 const AllProductsView = () => {
   const [searchParams] = useSearchParams();
   const q = (searchParams.get("q") || "").trim();
-  const { data: products, isLoading } = useShopifyProducts(48, q || undefined);
+  const { data: products, isLoading } = useShopifyProducts(LISTING_LIMIT, q || undefined);
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
       <Seo
@@ -345,8 +357,7 @@ const AllProductsView = () => {
       ) : (
         <div className="text-center py-16 border rounded-md bg-muted/30">
           <Bot className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-          <h3 className="font-semibold text-lg mb-2">No products found</h3>
-          <p className="text-muted-foreground text-sm">Add products in Shopify Admin to see them here.</p>
+          <EmptyCategoryMessage />
         </div>
       )}
     </div>
@@ -362,10 +373,11 @@ const CollectionPage = () => {
   const guide = COLLECTION_GUIDES[handle];
 
   const { data: shopifyCollection, isLoading: collectionLoading } = useShopifyCollection(
-    isKnownCollection && !isTagCollection ? handle : undefined
+    isKnownCollection && !isTagCollection ? handle : undefined,
+    LISTING_LIMIT,
   );
   const { data: tagProducts, isLoading: tagLoading } = useShopifyProducts(
-    50,
+    LISTING_LIMIT,
     isTagCollection ? tagQuery : undefined
   );
 
@@ -374,7 +386,8 @@ const CollectionPage = () => {
     "pre-owned": "Tested pre-owned robotics inventory. Each unit is unique — view listed prices and purchase on the product page.",
     "robot-accessories": "Dexterous hands, sensors, batteries, mounts, and developer hardware for robotics labs and integrators.",
   };
-  const collection = isTagCollection
+  const preferUsed = handle === "pre-owned";
+  const rawCollection = isTagCollection
     ? (tagProducts
         ? {
             title: COLLECTION_LABELS[handle],
@@ -384,6 +397,15 @@ const CollectionPage = () => {
           }
         : null)
     : shopifyCollection;
+  // Hidden listings never show; the pre-owned grid lists only genuine Used units.
+  const collection = rawCollection
+    ? {
+        ...rawCollection,
+        products: withoutHiddenProducts(rawCollection.products).filter(
+          (p: ShopifyProduct) => !preferUsed || selectListingVariant(p.node, { preferUsed }).isUsed,
+        ),
+      }
+    : null;
 
   const [searchParams, setSearchParams] = useSearchParams();
   const [activeCategory, setActiveCategory] = useState(() => searchParams.get("category") || "all");
@@ -403,14 +425,13 @@ const CollectionPage = () => {
   }, [collection, activeCategory, handle]);
 
   const filteredProducts = useMemo(
-    () => applyFilters(accessoryFiltered, filters),
-    [accessoryFiltered, filters]
+    () => applyFilters(accessoryFiltered, filters, preferUsed),
+    [accessoryFiltered, filters, preferUsed]
   );
 
   const sortedProducts = useMemo(() => {
     const list = [...filteredProducts];
-    const priceOf = (p: { node: { priceRange?: { minVariantPrice?: { amount?: string } } } }) =>
-      parseFloat(p.node.priceRange?.minVariantPrice?.amount || "0");
+    const priceOf = (p: ShopifyProduct) => selectListingVariant(p.node, { preferUsed }).priceAmount;
     switch (sortBy) {
       case "price-asc": return list.sort((a, b) => priceOf(a) - priceOf(b));
       case "price-desc": return list.sort((a, b) => priceOf(b) - priceOf(a));
@@ -418,7 +439,7 @@ const CollectionPage = () => {
       case "title-desc": return list.sort((a, b) => (b.node.title || "").localeCompare(a.node.title || ""));
       default: return list;
     }
-  }, [filteredProducts, sortBy]);
+  }, [filteredProducts, sortBy, preferUsed]);
 
   const handleCategoryClick = (key: string) => {
     setActiveCategory(key);
@@ -474,7 +495,7 @@ const CollectionPage = () => {
         itemListElement: collection.products.slice(0, 20).map((p, i) => ({
           "@type": "ListItem",
           position: i + 1,
-          url: `https://www.robotmart.store/product/${p.node.handle}`,
+          url: `https://www.robotmart.store${selectListingVariant(p.node, { preferUsed }).path}`,
           name: p.node.title,
         })),
       }
@@ -618,6 +639,7 @@ const CollectionPage = () => {
         <div className="lg:grid lg:grid-cols-[260px_1fr] lg:gap-6">
           <div className="hidden lg:block">
             <CollectionFilterSidebar
+              preferUsed={preferUsed}
               products={accessoryFiltered}
               filters={filters}
               onChange={setFilters}
@@ -655,6 +677,7 @@ const CollectionPage = () => {
                     </SheetHeader>
                     <div className="p-3">
                       <CollectionFilterSidebar
+                        preferUsed={preferUsed}
                         products={accessoryFiltered}
                         filters={filters}
                         onChange={setFilters}
@@ -667,7 +690,7 @@ const CollectionPage = () => {
             {sortedProducts.length > 0 ? (
               <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
                 {sortedProducts.map((product) => (
-                  <ProductCard key={product.node.id} product={product} preferUsed={handle === "pre-owned"} />
+                  <ProductCard key={product.node.id} product={product} preferUsed={preferUsed} />
                 ))}
               </div>
             ) : (
@@ -682,12 +705,7 @@ const CollectionPage = () => {
       ) : (
         <div className="text-center py-16 border rounded-md bg-muted/30">
           <Bot className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-          <h3 className="font-semibold text-lg mb-2">No products in this collection</h3>
-          <p className="text-muted-foreground text-sm">
-            {collection
-              ? "This collection is empty. Add products in Shopify Admin."
-              : "This collection was not found in Shopify."}
-          </p>
+          <EmptyCategoryMessage />
         </div>
       )}
 

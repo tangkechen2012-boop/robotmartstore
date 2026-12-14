@@ -10,3 +10,6 @@
 - Merged New/Used products use a Shopify `Condition` option; all condition logic and legacy used-handle redirects live in src/lib/condition.ts so routes, sitemap, cards and the product page agree.
 - Delivery-estimate copy and product contact links (`/contact?product=`) come from the company module (SHIPPING_NOTE, productContactPath) so wording stays identical; /request-quote is a retired 302 to /products.
 - /terms and /privacy render 200 but canonicalize to their /policies/* paths, which are the sitemap entries; policy routes are never redirected.
+- Listing cards, search, filters, sorting and ItemList all pick their variant, price and link via `selectListingVariant` in src/lib/condition.ts, so they always match the product page and cart.
+- Stale used listings without a verified parent live in `HIDDEN_USED_HANDLES` (exact handles): 302 to /products/pre-owned, dropped in the shared query factories and the sitemap; merged ones stay in `LEGACY_USED_REDIRECTS` (301).
+- Listing queries use `LISTING_LIMIT` in both route loaders and pages so SSR and browser query keys match.

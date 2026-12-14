@@ -2,7 +2,7 @@
 import { writeFileSync } from "fs";
 import { resolve } from "path";
 import { COLLECTION_HANDLES } from "../src/lib/seoRoutes";
-import { canonicalEntries, productLastmod, sitemapProducts, renderSitemap, type SitemapEntry } from "./sitemap-utils";
+import { generateSitemap, type ProductRecord, type SitemapEntry } from "./sitemap-utils";
 
 const BASE_URL = "https://www.robotmart.store";
 const SHOPIFY_DOMAIN = "hello-world-8lwxi.myshopify.com";
@@ -33,8 +33,6 @@ const staticEntries: SitemapEntry[] = [
 for (const h of COLLECTION_HANDLES) {
   staticEntries.push({ path: `/products/${h}`, changefreq: "weekly", priority: "0.9" });
 }
-
-interface ProductRecord { handle: string; updatedAt: string }
 
 async function fetchProducts(): Promise<ProductRecord[]> {
   const url = `https://${SHOPIFY_DOMAIN}/api/${SHOPIFY_API_VERSION}/graphql.json`;
@@ -68,18 +66,10 @@ async function fetchProducts(): Promise<ProductRecord[]> {
   throw new Error("Product pagination incomplete; preserving existing sitemap");
 }
 
-try {
-  const products = await fetchProducts();
-  const productEntries: SitemapEntry[] = sitemapProducts(products).map(p => ({
-    path: `/product/${p.handle}`,
-    changefreq: "weekly",
-    priority: "0.7",
-    // Shopify's product-specific update time, never build or generation time.
-    lastmod: productLastmod(p.updatedAt),
-  }));
-  const all = canonicalEntries([...staticEntries, ...productEntries]);
-  writeFileSync(resolve("public/sitemap.xml"), renderSitemap(all, BASE_URL));
-  console.log(`sitemap.xml written (${all.length} entries; ${products.length} products)`);
-} catch (err) {
-  console.warn("sitemap: preserving existing file because product fetch failed", err);
-}
+const count = await generateSitemap({
+  fetchProducts,
+  write: (xml) => writeFileSync(resolve("public/sitemap.xml"), xml),
+  staticEntries,
+  baseUrl: BASE_URL,
+});
+if (count !== null) console.log(`sitemap.xml written (${count} entries)`);

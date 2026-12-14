@@ -9,6 +9,7 @@ import {
   type ShopifyPolicyKey,
   type ShopifyProduct,
 } from '@/lib/shopify';
+import { isHiddenUsedHandle, withoutHiddenProducts } from '@/lib/condition';
 
 /*
  * Query option factories are shared by the hooks below and by route loaders, so the
@@ -19,7 +20,7 @@ export const productsQueryOptions = (first = 20, searchQuery?: string) =>
     queryKey: ['shopify-products', first, searchQuery],
     queryFn: async () => {
       const data = await storefrontApiRequest(STOREFRONT_PRODUCTS_QUERY, { first, query: searchQuery || null });
-      return (data?.data?.products?.edges || []) as ShopifyProduct[];
+      return withoutHiddenProducts((data?.data?.products?.edges || []) as ShopifyProduct[]);
     },
     staleTime: 30 * 1000,
     refetchInterval: 60 * 1000,
@@ -30,6 +31,7 @@ export const productByHandleQueryOptions = (handle: string) =>
   queryOptions({
     queryKey: ['shopify-product', handle],
     queryFn: async () => {
+      if (isHiddenUsedHandle(handle)) return null;
       const data = await storefrontApiRequest(STOREFRONT_PRODUCT_BY_HANDLE_QUERY, { handle });
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       return (data?.data?.productByHandle || null) as any;
@@ -51,7 +53,7 @@ export const collectionQueryOptions = (handle: string | undefined, first = 50) =
         title: collection.title as string,
         description: collection.description as string,
         handle: collection.handle as string,
-        products: (collection.products?.edges || []) as ShopifyProduct[],
+        products: withoutHiddenProducts((collection.products?.edges || []) as ShopifyProduct[]),
       };
     },
     enabled: !!handle,

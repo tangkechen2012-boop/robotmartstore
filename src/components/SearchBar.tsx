@@ -3,6 +3,7 @@ import { Link, useNavigate } from "@/lib/router-compat";
 import { Search, X, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useShopifyProducts } from "@/hooks/useShopifyProducts";
+import { selectListingVariant, withoutHiddenProducts } from "@/lib/condition";
 
 interface SearchBarProps {
   className?: string;
@@ -27,7 +28,7 @@ export const SearchBar = ({ className = "", onNavigate }: SearchBarProps) => {
   );
 
   const showResults = open && debounced.length >= 2;
-  const results = debounced.length >= 2 ? products ?? [] : [];
+  const results = debounced.length >= 2 ? withoutHiddenProducts(products ?? []) : [];
 
   useEffect(() => {
     const onClickOutside = (e: MouseEvent) => {
@@ -48,11 +49,11 @@ export const SearchBar = ({ className = "", onNavigate }: SearchBarProps) => {
     navigate(`/products?q=${encodeURIComponent(q)}`);
   };
 
-  const handleSelect = (handle: string) => {
+  const handleSelect = (path: string) => {
     setOpen(false);
     setQuery("");
     onNavigate?.();
-    navigate(`/product/${handle}`);
+    navigate(path);
   };
 
   return (
@@ -100,13 +101,14 @@ export const SearchBar = ({ className = "", onNavigate }: SearchBarProps) => {
               <ul className="max-h-[60vh] overflow-y-auto py-1">
                 {results.map(({ node }) => {
                   const img = node.images?.edges?.[0]?.node;
-                  const price = node.priceRange?.minVariantPrice;
-                  const priceNum = price ? parseFloat(price.amount) : 0;
+                  // Same variant and URL as the product card and the product page's first selection.
+                  const selection = selectListingVariant(node);
+                  const priceNum = selection.priceAmount;
                   return (
                     <li key={node.id}>
                       <button
                         type="button"
-                        onClick={() => handleSelect(node.handle)}
+                        onClick={() => handleSelect(selection.path)}
                         className="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-secondary/60 text-left transition-colors"
                       >
                         <div className="h-12 w-12 rounded-lg bg-muted flex-shrink-0 overflow-hidden">
