@@ -36,7 +36,7 @@ const BuyingGuidePage = () => {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Resources", item: "https://www.robotmart.store/blog" },
+        { "@type": "ListItem", position: 1, name: "Blog", item: "https://www.robotmart.store/blog" },
         { "@type": "ListItem", position: 2, name: "Buying Guides", item: "https://www.robotmart.store/buying-guides" },
         { "@type": "ListItem", position: 3, name: guide.title, item: url },
       ],

@@ -9,10 +9,10 @@ import {
   Shield, Headphones, Recycle, PackageCheck, BadgeCheck, Globe2,
 } from "lucide-react";
 
-import { useEffect } from "react";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { HeroBackground } from "@/components/HeroBackground";
 import { FAQSection } from "@/components/FAQSection";
+import { homeFaqSchema } from "@/content/homeFaqs";
 import { Seo } from "@/components/Seo";
 import { AUTHORIZED_BRANDS } from "@/lib/company";
 import { PopularModelLinks } from "@/components/PopularModelLinks";
@@ -112,34 +112,6 @@ const Index = () => {
     p => !isExcluded(p.node.title) && hasConditionOption(p.node) && findVariantIndexByCondition(p.node.variants.edges, "used") >= 0,
   );
 
-  useEffect(() => {
-    const faqSchema = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What types of robots does RobotMart sell?",
-          "acceptedAnswer": { "@type": "Answer", "text": "RobotMart provides humanoid robots, quadruped robots, robotic arms, industrial robots, educational robotics kits, and robot parts including motors, sensors, controllers, and batteries." }
-        },
-        {
-          "@type": "Question",
-          "name": "Does RobotMart offer custom robotics development?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. RobotMart offers end-to-end custom robotics development including mechanical design, embedded systems, AI integration, and prototyping services." }
-        },
-        {
-          "@type": "Question",
-          "name": "Where does RobotMart ship?",
-          "acceptedAnswer": { "@type": "Answer", "text": "RobotMart ships robotics products to the United States and selected international destinations. Shipping is confirmed at checkout." }
-        }
-      ]
-    };
-    const script = document.createElement("script");
-    script.type = "application/ld+json";
-    script.text = JSON.stringify(faqSchema);
-    document.head.appendChild(script);
-    return () => { document.head.removeChild(script); };
-  }, []);
 
   return (
     <div className="min-h-screen overflow-x-hidden">
@@ -147,6 +119,7 @@ const Index = () => {
         title="RobotMart — Professional Robotics Solutions"
         description="Humanoid robots, quadruped systems, dexterous hands, and AI-powered automation — sourced, supported, and deployed for research and enterprise."
         path="/"
+        jsonLd={homeFaqSchema}
       />
 
       {/* ===== HERO ===== */}

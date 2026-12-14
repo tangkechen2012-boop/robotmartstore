@@ -5,36 +5,8 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const FAQS = [
-  {
-    q: "What types of robotics systems does RobotMart provide?",
-    a: "RobotMart offers humanoid robots, quadruped robots, industrial robotic arms, mobile robotics platforms (AMR/AGV), and AI-powered vision systems. We support both hardware sourcing and system-level integration.",
-  },
-  {
-    q: "Do you provide system integration services?",
-    a: "Yes. In addition to supplying robotics hardware, we provide engineering consultation, system integration, AI deployment, and on-site commissioning support depending on project requirements.",
-  },
-  {
-    q: "Can systems be customized for specific applications?",
-    a: "Most robotics platforms can be adapted or customized based on payload requirements, software integration, environmental constraints, and industry-specific deployment needs.",
-  },
-  {
-    q: "Do you support enterprise and research institutions?",
-    a: "Yes. Our clients include manufacturing facilities, universities, research laboratories, and automation-focused enterprises.",
-  },
-  {
-    q: "What kind of technical support is available?",
-    a: "We provide remote technical support, integration guidance, documentation, and long-term service assistance. On-site support may be arranged depending on project scope.",
-  },
-  {
-    q: "Do you offer OEM or ODM collaboration?",
-    a: "Yes. For selected products and projects, OEM and ODM collaboration is available upon request.",
-  },
-  {
-    q: "How can I start a project discussion?",
-    a: "You can submit an inquiry through the Contact page or request an engineering consultation to discuss system requirements and deployment planning.",
-  },
-];
+import { HOME_FAQS } from "@/content/homeFaqs";
+
 
 export const FAQSection = () => {
   return (
@@ -47,7 +19,7 @@ export const FAQSection = () => {
           </p>
         </div>
         <Accordion type="single" collapsible className="space-y-2">
-          {FAQS.map((faq, i) => (
+          {HOME_FAQS.map((faq, i) => (
             <AccordionItem
               key={i}
               value={`faq-${i}`}

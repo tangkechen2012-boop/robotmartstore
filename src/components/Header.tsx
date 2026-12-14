@@ -128,13 +128,13 @@ export const Header = () => {
           </Link>
 
           <nav
-            className={`glass-subtle rounded-2xl px-5 flex-1 transition-shadow duration-300 ${scrolled ? "shadow-soft-lg" : "shadow-soft"}`}>
+            className={`glass-subtle rounded-2xl px-3 sm:px-5 flex-1 min-w-0 transition-shadow duration-300 ${scrolled ? "shadow-soft-lg" : "shadow-soft"}`}>
             
-            <div className="flex items-center h-16 gap-4 whitespace-nowrap">
+            <div className="flex items-center h-16 gap-2 xl:gap-4 whitespace-nowrap">
               {/* Mobile menu */}
               <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
                 <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className="md:hidden rounded-xl" aria-label="Open menu">
+                  <Button variant="ghost" size="icon" className="lg:hidden shrink-0 rounded-xl" aria-label="Open menu">
                     <Menu className="h-5 w-5" />
                   </Button>
                 </SheetTrigger>
@@ -154,7 +154,7 @@ export const Header = () => {
               </Sheet>
 
               {/* Desktop nav */}
-              <div className="hidden md:flex items-center gap-0.5 flex-1">
+              <div className="hidden lg:flex items-center gap-0 xl:gap-0.5 flex-1 min-w-0">
                 {NAV_ITEMS.map((item) =>
                 <div
                   key={item.label}
@@ -164,7 +164,7 @@ export const Header = () => {
                   
                     <Link
                     to={item.link}
-                    className="px-2.5 py-2 text-sm font-medium text-foreground/80 hover:text-primary flex items-center gap-1 transition-colors duration-250">
+                    className="px-2 xl:px-2.5 py-2 text-sm font-medium text-foreground/80 hover:text-primary flex items-center gap-1 transition-colors duration-250">
                     
                       {item.label}
                       {item.sections && <ChevronDown className="h-3 w-3" />}
@@ -199,12 +199,12 @@ export const Header = () => {
               </div>
 
               {/* Search */}
-              <div className="hidden lg:block flex-1 lg:flex-initial lg:w-64">
+              <div className="hidden lg:block shrink min-w-0 lg:w-40 xl:w-56 2xl:w-64">
                 <SearchBar />
               </div>
 
               {/* Actions */}
-              <div className="flex items-center gap-2">
+              <div className="ml-auto flex shrink-0 items-center gap-2">
                 <CartDrawer />
               </div>
             </div>

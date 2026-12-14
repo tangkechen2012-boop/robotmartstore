@@ -219,3 +219,10 @@ button:active,
 a[role="button"]:active {
   transform: scale(0.97);
 }
+
+/* Product pages on phones: keep the footer clear of the fixed sticky cart bar. */
+@media (max-width: 767px) {
+  body:has([data-sticky-cart]) footer {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+}

@@ -13,3 +13,5 @@
 - Listing cards, search, filters, sorting and ItemList all pick their variant, price and link via `selectListingVariant` in src/lib/condition.ts, so they always match the product page and cart.
 - Stale used listings without a verified parent live in `HIDDEN_USED_HANDLES` (exact handles): 302 to /products/pre-owned, dropped in the shared query factories and the sitemap; merged ones stay in `LEGACY_USED_REDIRECTS` (301).
 - Listing queries use `LISTING_LIMIT` in both route loaders and pages so SSR and browser query keys match.
+- Product page "View all" links and the four legacy /collections/<singular> 302 aliases come from explicit maps in src/lib/seoRoutes.ts; never derive collection URLs from productType.
+- Product page specs show only Shopify fields (Type, Brand) and the selected variant's real SKU (src/lib/sku.ts); tag-derived rows are not verified manufacturer specs.

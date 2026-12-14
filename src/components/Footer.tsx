@@ -29,7 +29,7 @@ const FOOTER_LINKS = [
       { label: "Industrial Automation", to: "/applications" },
       { label: "AI Research", to: "/applications" },
       { label: "Inspection & Patrol", to: "/applications" },
-      { label: "Case Studies", to: "/blog" },
+      { label: "Blog", to: "/blog" },
     ],
   },
   {

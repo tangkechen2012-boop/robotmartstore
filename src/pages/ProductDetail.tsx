@@ -1,6 +1,8 @@
 import { SHIPPING_NOTE, productContactPath } from "@/lib/company";
 import { useParams, useSearchParams } from "@/lib/router-compat";
 import { useNavigate as useRouterNavigate } from "@tanstack/react-router";
+import { getDisplaySku } from "@/lib/sku";
+import { collectionPathForProductType } from "@/lib/seoRoutes";
 import { findVariantIndexByCondition, getVariantCondition, hasConditionOption, parseConditionParam, type Condition } from "@/lib/condition";
 import { sanitizeProductHtml } from "@/lib/sanitizeHtml";
 import { useShopifyProductByHandle, useShopifyProducts } from "@/hooks/useShopifyProducts";
@@ -67,6 +69,8 @@ const ProductDetail = () => {
   const selectedVariant = variants[activeVariantIdx]?.node;
   const priceRaw = selectedVariant?.price || product?.priceRange?.minVariantPrice;
   const priceAmount = parseFloat(priceRaw?.amount || "0");
+  // Real Shopify SKU of the selected variant only; never a GID or a handle.
+  const variantSku = getDisplaySku(selectedVariant?.sku);
 
   const productIsUsed = conditionMode
     ? getVariantCondition(selectedVariant) === "used"
@@ -87,30 +91,14 @@ const ProductDetail = () => {
     !productIsUsed && !conditionMode && !!product?.handle,
   );
 
-  // Build spec rows from structured tags like "Voltage_48V", "Payload_30kg", "Platform_Humanoid"
-  const SKIP_TAG_PREFIXES = ["category_", "condition_", "relatednew_", "grade_", "brand_"];
+  // Specifications: only Shopify product fields. Internal tags (Has_Used_Variant, Platform_, etc.)
+  // are not verified manufacturer specs and are never shown. Full specs live in descriptionHtml.
   const specRows = useMemo(() => {
-    const tags: string[] = product?.tags || [];
     const rows: Array<{ label: string; value: string }> = [];
-    const seen = new Set<string>();
-    for (const t of tags) {
-      const idx = t.indexOf("_");
-      if (idx <= 0) continue;
-      const prefix = t.slice(0, idx);
-      const value = t.slice(idx + 1).replace(/_/g, " ").trim();
-      if (!value) continue;
-      const lower = (prefix + "_").toLowerCase();
-      if (SKIP_TAG_PREFIXES.some(p => lower.startsWith(p))) continue;
-      const label = prefix.charAt(0).toUpperCase() + prefix.slice(1).toLowerCase();
-      const key = label + "|" + value;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      rows.push({ label, value });
-    }
-    if (product?.vendor && !rows.some(r => r.label === "Brand")) rows.unshift({ label: "Brand", value: product.vendor });
-    if (product?.productType && !rows.some(r => r.label === "Type")) rows.unshift({ label: "Type", value: product.productType });
+    if (product?.productType) rows.push({ label: "Type", value: product.productType });
+    if (product?.vendor) rows.push({ label: "Brand", value: product.vendor });
     return rows;
-  }, [product?.tags, product?.vendor, product?.productType]);
+  }, [product?.vendor, product?.productType]);
 
   // Related products: same product type, exclude self
   const { data: relatedRaw = [] } = useShopifyProducts(8, product?.productType ? `product_type:"${product.productType}"` : undefined);
@@ -157,7 +145,7 @@ const ProductDetail = () => {
         name: product.title,
         description: seoDesc,
         image: images.map((i: { node: { url: string } }) => i.node.url),
-        sku: selectedVariant?.id,
+        ...(variantSku ? { sku: variantSku } : {}),
         brand: product.vendor ? { "@type": "Brand", name: product.vendor } : undefined,
         offers: conditionMode
           ? variants
@@ -345,9 +333,7 @@ const ProductDetail = () => {
 
           {product.vendor && (
             <div className="flex items-center gap-2 mb-3">
-              <Link to={`/brands#${product.vendor.toLowerCase()}`} className="text-sm text-primary hover:underline">
-                {product.vendor}
-              </Link>
+              <span className="text-sm text-primary">{product.vendor}</span>
               {isAuthorizedVendor(product.vendor) && (
                 <Badge variant="secondary" className="bg-primary/10 text-primary text-[10px]">Authorized reseller</Badge>
               )}
@@ -358,7 +344,7 @@ const ProductDetail = () => {
           <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground mb-2">
             {product.productType && <span><span className="text-foreground/70 font-medium">Type:</span> {product.productType}</span>}
             <span><span className="text-foreground/70 font-medium">Condition:</span> {productIsUsed ? "Used / Pre-owned" : "New"}</span>
-            <span><span className="text-foreground/70 font-medium">SKU:</span> {(selectedVariant?.sku || product.handle).toString().toUpperCase()}</span>
+            {variantSku && <span><span className="text-foreground/70 font-medium">SKU:</span> {variantSku}</span>}
           </div>
 
           <Separator className="my-4" />
@@ -620,7 +606,7 @@ const ProductDetail = () => {
         <section className="mt-12">
           <div className="flex items-end justify-between mb-4">
             <h2 className="text-xl font-bold">Related Products</h2>
-            <Link to={`/collections/${(product.productType || "all").toLowerCase().replace(/\s+/g, "-")}`} className="text-sm text-primary hover:underline">
+            <Link to={collectionPathForProductType(product.productType)} className="text-sm text-primary hover:underline">
               View all →
             </Link>
           </div>
@@ -633,13 +619,13 @@ const ProductDetail = () => {
       )}
 
       {/* Mobile sticky CTA — only on small viewports */}
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 px-4 py-3">
+      <div data-sticky-cart className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
         <div className="flex items-center gap-3 max-w-7xl mx-auto">
           <div className="flex-1 min-w-0">
             <div className="text-[11px] text-muted-foreground uppercase tracking-wide">
               {isDirectSale ? "Price" : strategy.badge}
             </div>
-            <div className="text-base font-bold text-foreground truncate">
+            <div className="text-base font-bold text-foreground whitespace-nowrap">
               {isDirectSale
                 ? `$${priceAmount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
                 : strategy.priceLabel}

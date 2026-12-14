@@ -84,24 +84,27 @@ export const ProductCard = ({ product, preferUsed = false }: ProductCardProps) =
               No Image
             </div>
           )}
+          {/* Vendor and Used badges stack so they never overlap on narrow cards. */}
+          <div className="absolute top-3 left-3 right-3 flex flex-col items-start gap-1">
           {node.vendor && (
-            <span className="absolute top-3 left-3 bg-card/90 backdrop-blur-sm text-foreground text-[10px] font-medium px-2 py-0.5 rounded-pill">
+            <span className="max-w-full truncate bg-card/90 backdrop-blur-sm text-foreground text-[10px] font-medium px-2 py-0.5 rounded-pill">
               {node.vendor}
             </span>
           )}
-          <span className={`absolute bottom-3 left-3 right-3 w-fit backdrop-blur-sm text-[10px] font-medium px-2 py-0.5 rounded ${stockLabel === "In stock" ? "bg-stock/10 text-stock" : "bg-background/90 text-foreground"}`}>
-            {stockLabel}
-          </span>
           {showUsedVariant && (
-            <span className="absolute top-3 right-3 bg-accent text-accent-foreground text-[10px] font-semibold px-2 py-0.5 rounded-pill uppercase tracking-wide">
+            <span className="bg-accent text-accent-foreground text-[10px] font-semibold px-2 py-0.5 rounded-pill uppercase tracking-wide">
               Used / Pre-owned
             </span>
           )}
+          </div>
+          <span className={`absolute bottom-3 left-3 right-3 w-fit backdrop-blur-sm text-[10px] font-medium px-2 py-0.5 rounded ${stockLabel === "In stock" ? "bg-stock/10 text-stock" : "bg-background/90 text-foreground"}`}>
+            {stockLabel}
+          </span>
         </div>
         <div className="p-4">
-          <h3 className="text-sm font-medium leading-tight line-clamp-2 min-h-[2.5rem]">{node.title}</h3>
-          <div className="mt-3 flex items-center justify-between">
-            <span className="text-base font-bold text-primary">
+          <h3 className="text-sm font-medium leading-5 line-clamp-2 min-h-10">{node.title}</h3>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <span className="whitespace-nowrap text-base font-bold text-primary">
               {strategy.priceLabel || (selection.price ? `$${selection.priceAmount.toFixed(2)}` : "Currently unavailable")}
             </span>
             {isDirectSale && needsChoice ? (
