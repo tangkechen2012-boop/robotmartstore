@@ -29,7 +29,7 @@ const APPS = [
 ];
 
 const FAQS = [
-  { q: "Can RoboMart help select the right robot for my application?", a: "Yes. Our application engineers provide free consultations to help you identify the optimal robotics platform for your specific use case, environment, and budget." },
+  { q: "Can RobotMart help select the right robot for my application?", a: "Yes. Our application engineers provide free consultations to help you identify the optimal robotics platform for your specific use case, environment, and budget." },
   { q: "Do you offer pilot programs?", a: "Yes. We offer pilot and proof-of-concept programs for enterprise clients looking to evaluate robotics solutions before full-scale deployment." },
   { q: "What kind of training do you provide?", a: "We offer operator training, programming workshops, maintenance certification, and custom curriculum development for educational institutions." },
 ];
@@ -63,7 +63,7 @@ const ApplicationsPage = () => {
         <div className="max-w-7xl mx-auto px-4">
           <h1 className="text-4xl md:text-5xl font-extrabold mb-6">Robotics Applications by Industry</h1>
           <p className="text-lg text-primary-foreground/80 max-w-2xl leading-relaxed">
-            Discover how organizations across education, manufacturing, AI research, and inspection are deploying robotics solutions from RoboMart to transform their operations.
+            Discover how organizations across education, manufacturing, AI research, and inspection are deploying robotics solutions from RobotMart to transform their operations.
           </p>
         </div>
       </section>

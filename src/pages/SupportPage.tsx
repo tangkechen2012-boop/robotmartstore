@@ -1,9 +1,9 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Truck, RotateCcw, Clock, Mail, Building2 } from "lucide-react";
+import { Link } from "@/lib/router-compat";
+import { COMPANY } from "@/lib/company";
+import { Truck, RotateCcw, Clock, Mail } from "lucide-react";
 import { Seo } from "@/components/Seo";
 
 const SupportPage = () => {
@@ -18,11 +18,10 @@ const SupportPage = () => {
       <p className="text-muted-foreground mb-8">Find answers, get help, and explore our policies.</p>
 
       {/* Quick links */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-10">
         {[
           { icon: Truck, label: "Shipping", id: "shipping" },
           { icon: RotateCcw, label: "Returns", id: "returns" },
-          { icon: Building2, label: "B2B / RFQ", id: "b2b" },
         ].map(item => (
           <a key={item.id} href={`#${item.id}`}>
             <Card className="hover:shadow-md transition-shadow">
@@ -58,12 +57,6 @@ const SupportPage = () => {
               return is caused by a RobotMart error or an approved defect, and a restocking fee of up to 20% may apply.
             </AccordionContent>
           </AccordionItem>
-          <AccordionItem value="bulk">
-            <AccordionTrigger>Do you offer bulk/education discounts?</AccordionTrigger>
-            <AccordionContent>
-              Absolutely! Fill out our B2B/RFQ form below or contact us directly for volume pricing and education partnerships.
-            </AccordionContent>
-          </AccordionItem>
         </Accordion>
       </section>
 
@@ -72,7 +65,7 @@ const SupportPage = () => {
         <h2 className="text-xl font-bold mb-3">Shipping Policy</h2>
         <Card>
           <CardContent className="p-5 text-sm text-muted-foreground space-y-2">
-            <p>• Shipping options are shown at checkout or confirmed during quotation</p>
+            <p>• Shipping options are shown at checkout</p>
             <p>• High-ticket robots may require freight and supplier confirmation</p>
             <p>• Delivery timelines depend on destination, battery configuration, inventory, and carrier availability</p>
             <p>• Oversized robots and special-order systems may ship under custom freight terms</p>
@@ -96,28 +89,6 @@ const SupportPage = () => {
         </Card>
       </section>
 
-      {/* B2B */}
-      <section id="b2b" className="mb-10 scroll-mt-20">
-        <h2 className="text-xl font-bold mb-3">B2B / Enterprise / RFQ</h2>
-        <Card>
-          <CardContent className="p-5">
-            <p className="text-sm text-muted-foreground mb-4">
-              Need bulk pricing, custom configurations, or enterprise support? Fill out our inquiry form and our team will reply by email.
-            </p>
-            <form className="space-y-3" onSubmit={e => e.preventDefault()}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <Input placeholder="Company Name" />
-                <Input placeholder="Contact Name" />
-                <Input placeholder="Email" type="email" />
-                <Input placeholder="Phone (optional)" />
-              </div>
-              <Textarea placeholder="Tell us about your project, required products, and quantities..." className="min-h-[100px]" />
-              <Button className="bg-primary text-primary-foreground">Submit Inquiry</Button>
-            </form>
-          </CardContent>
-        </Card>
-      </section>
-
       {/* Contact */}
       <section className="mb-10">
         <h2 className="text-xl font-bold mb-3">Contact Us</h2>
@@ -128,7 +99,7 @@ const SupportPage = () => {
                 <Mail className="h-5 w-5 text-primary" />
                 <div>
                   <p className="font-medium text-sm">Email Support</p>
-                  <p className="text-sm text-muted-foreground">hello@robotmart.store</p>
+                  <p className="text-sm text-muted-foreground">{COMPANY.email}</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
@@ -143,12 +114,12 @@ const SupportPage = () => {
           <Card>
             <CardContent className="p-5">
               <h3 className="font-medium text-sm mb-3">Send us a message</h3>
-              <form className="space-y-3" onSubmit={e => e.preventDefault()}>
-                <Input placeholder="Your email" type="email" />
-                <Input placeholder="Subject" />
-                <Textarea placeholder="Your message..." className="min-h-[80px]" />
-                <Button size="sm">Send Message</Button>
-              </form>
+              <p className="text-sm text-muted-foreground mb-3">
+                Email <a href={`mailto:${COMPANY.email}`} className="text-primary underline">{COMPANY.email}</a> or use our contact page for product, order, and integration questions.
+              </p>
+              <Button size="sm" asChild>
+                <Link to="/contact">Go to Contact page</Link>
+              </Button>
             </CardContent>
           </Card>
         </div>

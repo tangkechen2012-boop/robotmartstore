@@ -5,7 +5,7 @@ const TermsOfServicePage = () => {
     <div className="max-w-4xl mx-auto px-4 py-10">
       <Seo
         title="Terms of Service — RobotMart"
-        description="Conditions of use and sale governing purchases on RobotMart, including warranties, returns, and customer obligations."
+        description="Conditions of use and sale governing purchases on RobotMart, including returns and customer obligations."
         path="/terms"
       />
       <h1 className="text-3xl font-bold mb-2">Terms of Service</h1>
@@ -63,24 +63,15 @@ const TermsOfServicePage = () => {
 
         <h3 className="text-lg font-semibold text-foreground !mt-6">Discounts</h3>
         <p>
-          <strong className="text-foreground">Discount Codes:</strong> RobotMart may offer reductions in the form of coupon codes for eligible Products. Discount codes must be redeemed manually during the Checkout process. Each discount code may have its own conditions, expiration date and limitation of use. Discount codes cannot be combined with gift cards, items on sale or on clearance items. Shipping fees and duty fees are excluded.
+          <strong className="text-foreground">Discount Codes:</strong> RobotMart may offer reductions in the form of coupon codes for eligible Products. Discount codes must be redeemed manually during the Checkout process. Each discount code may have its own conditions, expiration date and limitation of use. Discount codes cannot be combined with gift cards, items on sale or on clearance items. Shipping fees are excluded.
         </p>
         <p>
-          <strong className="text-foreground">Volume Discounts:</strong> If you require multiple items and the total is over USD $1,000.00, please ask for a quotation through our Support Center. We will determine if a discount can be provided.
+          <strong className="text-foreground">Volume Discounts:</strong> If you require multiple items and the total is over USD $1,000.00, please contact us through our Support Center. We will determine if a discount can be provided.
         </p>
-
-        <h3 className="text-lg font-semibold text-foreground !mt-6">Warranty</h3>
-        <p>
-          Vendors ship products in the condition they were received from the original manufacturer/distributor. Products are covered by the warranty terms offered by their respective manufacturer. Physical damage to any product purchased on the Site voids the manufacturer's warranty; physical damage includes, but is not limited to, improper handling and any damage resulting from irregular use.
-        </p>
-        <p>
-          During the warranty period, return shipping fees for defective products are covered by RobotMart within the first 30 days after delivery in the contiguous United States. After this period, the customer is responsible for shipping defective products back for exchanges. Shipping the replacement product back to the customer is covered in the contiguous United States.
-        </p>
-        <p>For international customers, shipping fees are not included. You will be required to pay all shipping costs and duties for any exchanges.</p>
 
         <h3 className="text-lg font-semibold text-foreground !mt-6">Disclaimer</h3>
         <p className="uppercase text-xs leading-relaxed">
-          Products sold by RobotMart and certain non-manufacturer vendors are not manufactured by them. The manufacturers' warranties are provided by third-party companies and have their own set of terms and conditions. RobotMart will not be responsible for any term, guarantee, representation, or warranty given by a third-party manufacturer. Except for the warranties specifically granted, RobotMart disclaims all other warranties, conditions, representations, guarantees, and terms, to the fullest extent permitted by law.
+          Products sold by RobotMart and certain non-manufacturer vendors are not manufactured by them. To the fullest extent permitted by law, RobotMart disclaims all conditions, representations, guarantees, and terms not expressly stated in these Conditions.
         </p>
 
         <h3 className="text-lg font-semibold text-foreground !mt-6">Limitation of Liability</h3>
@@ -115,9 +106,6 @@ const TermsOfServicePage = () => {
         <p>
           Some U.S. states may be charged sales tax based on the shipping address. If the shipping address is located in a jurisdiction where we are obliged to charge and collect sales tax, it will be indicated in your cart as well as in the checkout page.
         </p>
-        <p>
-          Some taxes might be applied for orders shipped outside of U.S states. You may also have duties, taxes and/or custom fees charged upon delivery. These fees vary from country to country. You are responsible for paying these fees.
-        </p>
 
         <h2 className="text-xl font-bold text-foreground !mt-8">Privacy</h2>
         <p>
@@ -144,7 +132,7 @@ const TermsOfServicePage = () => {
 
         <h3 className="text-lg font-semibold text-foreground !mt-6">Entire Agreement</h3>
         <p>
-          These Conditions, together with RobotMart's invoice regarding the Products ordered by Customer, are the complete and exclusive agreement between RobotMart and Customer, and they supersede all prior or contemporaneous proposals, understandings, representations, conditions, warranties, and all other communications relating to such Products purchases, whether oral or written.
+          These Conditions, together with RobotMart's invoice regarding the Products ordered by Customer, are the complete and exclusive agreement between RobotMart and Customer, and they supersede all prior or contemporaneous proposals, understandings, representations, conditions, and all other communications relating to such Products purchases, whether oral or written.
         </p>
       </div>
     </div>

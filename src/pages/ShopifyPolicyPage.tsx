@@ -35,7 +35,7 @@ const FALLBACK_BODIES: Record<ShopifyPolicyKey, string> = {
     <h2>Shipping methods</h2>
     <p>Shipping options may include standard parcel, express parcel, freight forwarding, or custom logistics depending on product size, weight, battery configuration, destination, and supplier availability.</p>
     <h2>Lead times</h2>
-    <p>In-stock direct-sale items usually ship after order processing. Quote-required robots, special-order robots, custom-configured systems, and pre-owned units may require supplier confirmation before final shipping timelines are provided.</p>
+    <p>Each unit is re-inspected before shipping. Estimated arrival is about 30 days. Shipping is confirmed at checkout.</p>
     <h2>Battery and oversized items</h2>
     <p>Robots with lithium batteries, oversized packages, heavy systems, or special transport requirements may have shipping restrictions or require additional documentation.</p>
     <h2>Inspection on delivery</h2>
@@ -45,8 +45,8 @@ const FALLBACK_BODIES: Record<ShopifyPolicyKey, string> = {
     <p>These Terms of Service govern your use of RobotMart and your purchase of robotics products, robot parts, accessories, procurement support, consulting, and custom development services.</p>
     <h2>Robotics product use</h2>
     <p>Robotics products may involve moving parts, batteries, software, sensors, autonomous behavior, and integration risks. Customers are responsible for evaluating suitability, safety, compatibility, local regulations, and application requirements before use.</p>
-    <h2>Product information and quotes</h2>
-    <p>Product specifications, images, pricing, availability, lead time, warranty, and freight terms may change. High-value robots and custom systems may require written confirmation before purchase or fulfillment.</p>
+    <h2>Product information</h2>
+    <p>Product specifications, images, pricing, availability, lead time, and freight terms may change. High-value robots and custom systems may require written confirmation before purchase or fulfillment.</p>
     <h2>Orders and payment</h2>
     <p>An order is accepted only after payment or approved purchase terms are confirmed. RobotMart may cancel or review orders affected by pricing errors, supplier availability, compliance concerns, shipping limitations, or suspected fraud.</p>
     <h2>Consulting and custom development</h2>
@@ -59,7 +59,7 @@ const FALLBACK_BODIES: Record<ShopifyPolicyKey, string> = {
     <h2>Information we collect</h2>
     <p>We may collect contact details, billing and shipping information, order history, inquiry details, company information, device information, analytics data, and communications with our team.</p>
     <h2>How we use information</h2>
-    <p>We use personal information to process transactions, arrange shipping, answer support requests, provide quotes, improve our website, prevent fraud, and send service or marketing communications where permitted.</p>
+    <p>We use personal information to process transactions, arrange shipping, answer support requests, improve our website, prevent fraud, and send service or marketing communications where permitted.</p>
     <h2>Service providers</h2>
     <p>We may share information with Shopify, payment processors, shipping carriers, analytics providers, marketing tools, suppliers, and service providers who help us operate RobotMart.</p>
     <h2>Your choices</h2>

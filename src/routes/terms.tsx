@@ -5,5 +5,5 @@ import { prefetch } from "@/lib/routeData";
 
 export const Route = createFileRoute("/terms")({
   loader: ({ context }) => prefetch(context.queryClient, policyQueryOptions("termsOfService")),
-  component: () => <ShopifyPolicyPage policyKey="termsOfService" path="/terms" />,
+  component: () => <ShopifyPolicyPage policyKey="termsOfService" path="/policies/terms-of-service" />,
 });

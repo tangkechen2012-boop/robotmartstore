@@ -1,3 +1,4 @@
+import { SHIPPING_NOTE, productContactPath } from "@/lib/company";
 import { useParams, useSearchParams } from "@/lib/router-compat";
 import { useNavigate as useRouterNavigate } from "@tanstack/react-router";
 import { findVariantIndexByCondition, getVariantCondition, hasConditionOption, parseConditionParam, type Condition } from "@/lib/condition";
@@ -411,9 +412,8 @@ const ProductDetail = () => {
             ) : stockLabel === "In stock" ? (
               <>
                 <Badge variant="secondary" className="bg-stock/10 text-stock">{stockLabel}</Badge>
-                <span aria-hidden="true" className="self-center text-xs text-muted-foreground">·</span>
                 <span className="self-center text-xs text-muted-foreground">
-                  Each unit is re-inspected before shipping; estimated delivery about 30 days.
+                  {SHIPPING_NOTE}
                 </span>
               </>
             ) : (
@@ -520,7 +520,7 @@ const ProductDetail = () => {
               className="flex-1 font-semibold"
               asChild
             >
-              <Link to="/contact">
+              <Link to={productContactPath(product.title)}>
                 <MessageSquare className="h-4 w-4 mr-2" />
                 {strategy.primaryCta}
               </Link>
@@ -566,7 +566,7 @@ const ProductDetail = () => {
               <div>
                 <div className="font-medium text-foreground mb-1">Delivery</div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Each unit is re-inspected before shipping; estimated delivery about 30 days.
+                  {SHIPPING_NOTE}
                 </p>
               </div>
             </div>
@@ -574,7 +574,7 @@ const ProductDetail = () => {
         </ProductSection>
 
         {/* Used listings show inspection + as-is returns; no warranty wording. */}
-        <ProductSection title={productIsUsed ? "Inspection & Returns" : "Warranty & Returns"}>
+        <ProductSection title={productIsUsed ? "Inspection & Returns" : "Returns"}>
           <div className="text-sm text-muted-foreground leading-relaxed space-y-2">
             {productIsUsed ? (
               <>
@@ -583,7 +583,7 @@ const ProductDetail = () => {
               </>
             ) : (
               <>
-                <p><span className="font-medium text-foreground">Returns:</span> All sales are final. Contact us within 7 days of delivery for any quality concerns.</p>
+                <p>Check the <Link to="/policies/refund-policy" className="text-primary underline">return policy</Link> for eligibility. Contact us before sending an item back.</p>
               </>
             )}
           </div>
@@ -657,7 +657,7 @@ const ProductDetail = () => {
             </Button>
           )}
           {!isDirectSale && <Button variant="default" size="sm" asChild className="font-semibold">
-            <Link to="/contact">
+            <Link to={productContactPath(product.title)}>
               {strategy.primaryCta}
             </Link>
           </Button>}

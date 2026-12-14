@@ -80,16 +80,3 @@ export function getSalesStrategy(product: ProductLike): SalesStrategy {
     noticeBody: "This product is not available for purchase right now. Contact us to ask about availability.",
   };
 }
-
-export function buildQuotePath(product: ProductLike, requestType = "quote") {
-  const params = new URLSearchParams({
-    type: requestType,
-    product: product.title || "",
-  });
-
-  if (product.handle) {
-    params.set("handle", product.handle);
-  }
-
-  return `/request-quote?${params.toString()}`;
-}

@@ -14,6 +14,15 @@ export const COMPANY = {
   email: "hello@robotmart.store",
 };
 
+/** Owner-approved delivery estimate shown wherever shipping time is mentioned. */
+export const SHIPPING_NOTE = "Each unit is re-inspected before shipping. Estimated arrival is about 30 days.";
+
+/** Product question link: carries only the model name, never quote or pre-order terms. */
+export function productContactPath(productTitle?: string | null): string {
+  const title = (productTitle || "").trim();
+  return title ? `/contact?${new URLSearchParams({ product: title }).toString()}` : "/contact";
+}
+
 /** Brands RobotMart is an authorized (non-exclusive) reseller for. */
 export const AUTHORIZED_BRANDS = ["Unitree", "LinkerBot", "DM-Tac"];
 

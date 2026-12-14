@@ -38,7 +38,7 @@ const FAQ_GROUPS: { group: string; items: { q: string; a: string }[] }[] = [
     items: [
       {
         q: "How long does shipping take?",
-        a: "Each unit is re-inspected before shipping; estimated delivery about 30 days.",
+        a: "Each unit is re-inspected before shipping. Estimated arrival is about 30 days.",
       },
       {
         q: "Do you ship internationally?",

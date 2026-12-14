@@ -158,7 +158,7 @@ const COLLECTION_GUIDES: Record<string, {
     highlights: [
       "Each used unit is sold based on actual condition, configuration, and supplier availability",
       "Review exact model edition, accessories, battery and joint status, photos, and test video in the listing",
-      "China-direct, DDP US delivery, and US-local stock options are evaluated per request",
+      "Each unit is re-inspected before shipping. Estimated arrival is about 30 days.",
     ],
     buyerCards: [
       {
@@ -169,7 +169,7 @@ const COLLECTION_GUIDES: Record<string, {
       {
         icon: Truck,
         title: "Freight and shipping",
-        text: "China-direct, DDP US, or US-local stock options are reviewed against freight cost and delivery timing.",
+        text: "Each unit is re-inspected before shipping. Estimated arrival is about 30 days. Shipping is confirmed at checkout.",
       },
       {
         icon: BadgeCheck,
@@ -183,8 +183,8 @@ const COLLECTION_GUIDES: Record<string, {
         a: "Yes. Priced pre-owned listings show the listed price and Add to Cart on the product page. Review the condition, accessories, and Inspection & Returns information before purchasing.",
       },
       {
-        q: "Can pre-owned units ship DDP to the United States?",
-        a: "Yes. RobotMart can arrange DDP US delivery; shipping is confirmed at checkout.",
+        q: "When will my order arrive?",
+        a: "Each unit is re-inspected before shipping. Estimated arrival is about 30 days. Shipping is confirmed at checkout.",
       },
     ],
   },

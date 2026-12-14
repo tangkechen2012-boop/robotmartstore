@@ -8,3 +8,5 @@
 - Code rendered on the server must not need a DOM at import or render time (e.g. HTML sanitizing uses the pure-JS xss package, not DOMPurify); browser-only libraries load via dynamic import inside effects.
 - The persisted cart store skips automatic hydration and is restored after mount (useCartSync) so server HTML and first client render match.
 - Merged New/Used products use a Shopify `Condition` option; all condition logic and legacy used-handle redirects live in src/lib/condition.ts so routes, sitemap, cards and the product page agree.
+- Delivery-estimate copy and product contact links (`/contact?product=`) come from the company module (SHIPPING_NOTE, productContactPath) so wording stays identical; /request-quote is a retired 302 to /products.
+- /terms and /privacy render 200 but canonicalize to their /policies/* paths, which are the sitemap entries; policy routes are never redirected.

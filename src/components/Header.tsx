@@ -1,3 +1,4 @@
+import { SHIPPING_NOTE } from "@/lib/company";
 import { Link } from "@/lib/router-compat";
 import { useState, useRef, useEffect } from "react";
 import logoImg from "@/assets/logo.png";
@@ -110,12 +111,8 @@ export const Header = () => {
   return (
     <>
       {/* Announcement Bar */}
-      <div className="bg-primary text-primary-foreground text-center text-xs font-medium h-10 flex items-center justify-center gap-3">
-        <span>Fast Global Shipping</span>
-        <span className="opacity-40">|</span>
-        <span className="hidden sm:inline">Engineering Support Available</span>
-        <span className="hidden sm:inline opacity-40">|</span>
-        <span className="hidden sm:inline">B2B Pricing</span>
+      <div className="bg-primary text-primary-foreground text-center text-xs font-medium min-h-10 py-1 flex items-center justify-center gap-3">
+        <span className="px-3 leading-tight">{SHIPPING_NOTE}</span>
       </div>
 
       {/* Navigation */}

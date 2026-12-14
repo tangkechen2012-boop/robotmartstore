@@ -40,8 +40,8 @@ export const BUYING_GUIDES: BuyingGuide[] = [
     tldr: [
       "Define the research goal first — locomotion, manipulation, HRI, or whole-body control all favor different platforms.",
       "Match SDK and OS support to your team. ROS 2 + Python coverage shortens ramp-up dramatically.",
-      "Budget the full system: spare battery, charging dock, safety cage, training, and a service contract.",
-      "Plan logistics early: lithium battery air freight and warranty repair turnaround.",
+      "Budget the full system: spare battery, charging dock, safety hardware, and training.",
+      "Plan logistics early, including lithium battery shipping requirements.",
     ],
     sections: [
       {
@@ -61,35 +61,34 @@ export const BUYING_GUIDES: BuyingGuide[] = [
           "Marketing pages emphasize height and weight, but the decision usually comes down to four numbers: total degrees of freedom, peak joint torque, battery runtime under load, and control-loop latency. Ask the vendor for measured values, not theoretical maxima.",
         ],
         bullets: [
-          "Degrees of freedom (DOF): 23+ for whole-body research, 12–18 for locomotion-only studies.",
-          "Battery runtime: typical labs need ≥90 min of mixed-load operation, plus one swappable spare.",
-          "IP rating: most humanoids are IP54 or unrated — confirm before any outdoor pilot.",
-          "SDK: ROS 2 (Humble or Jazzy), Python bindings, and a documented low-level motor interface.",
+          "Degrees of freedom (DOF): confirm the count your study needs against the manufacturer's documentation.",
+          "Battery runtime: check the manufacturer's documented runtime and whether a swappable spare is available.",
+          "IP rating: confirm the documented rating before any outdoor pilot.",
+          "SDK: confirm documented ROS 2 support, Python bindings, and low-level motor interface access.",
         ],
       },
       {
         heading: "3. Total cost of ownership",
         body: [
-          "Headline price covers the robot only. A realistic deployment budget adds 20–35% on top for accessories, safety, and the first year of operation.",
+          "Headline price covers the robot only. Budget separately for accessories, safety hardware, and the first year of operation. Check the exact manufacturer's documentation for the model you are considering.",
         ],
         bullets: [
-          "Spare battery + fast charger: 8–15% of robot price.",
+          "Spare battery and charger: check the listed accessory prices for your model.",
           "Safety harness, gantry, or fall-arrest hardware for biped testing.",
-          "Onboarding / training: 1–3 days on-site or remote, factor into project timeline.",
-          "Extended warranty or service contract — especially important for EDU-grade platforms.",
+          "Onboarding and training time, factored into the project timeline.",
         ],
       },
       {
         heading: "4. Logistics and lead time",
         body: [
-          "Humanoid robots ship as dangerous goods because of their lithium batteries (UN3481). This affects carrier choice, packaging, and import documentation. Each unit is re-inspected before shipping; estimated delivery about 30 days.",
+          "Humanoid robots ship as dangerous goods because of their lithium batteries (UN3481). This affects carrier choice, packaging, and shipping documentation. Each unit is re-inspected before shipping. Estimated arrival is about 30 days.",
         ],
       },
     ],
     faqs: [
       {
-        q: "What's the entry price for a research-grade humanoid in 2026?",
-        a: "Compact bipeds with research SDK access start around USD 16,000–25,000. Full-size EDU platforms with dexterous hands and stereo vision range from USD 80,000 to 200,000+.",
+        q: "How do I compare humanoid robot prices?",
+        a: "Compare the listed prices on our product pages, and check the exact manufacturer's documentation to confirm what each edition includes.",
       },
       {
         q: "Do humanoid robots support ROS 2?",
@@ -101,7 +100,7 @@ export const BUYING_GUIDES: BuyingGuide[] = [
       },
       {
         q: "How long does shipping take?",
-        a: "Each unit is re-inspected before shipping; estimated delivery about 30 days.",
+        a: "Each unit is re-inspected before shipping. Estimated arrival is about 30 days.",
       },
     ],
     relatedCollection: { label: "Browse humanoid robots", href: "/products/humanoid-robots" },
@@ -126,13 +125,13 @@ export const BUYING_GUIDES: BuyingGuide[] = [
       {
         heading: "Payload and chassis class",
         body: [
-          "Quadrupeds split into three rough classes: micro (≤4 kg payload, lab use), mid (5–10 kg, inspection), and heavy (>14 kg, industrial). The right class depends on the sensor stack you'll mount, not the brand.",
+          "Quadrupeds differ widely in payload capacity. The right class depends on the sensor stack you'll mount, not the brand. Check the exact manufacturer's documentation for the model you are considering.",
         ],
       },
       {
         heading: "IP rating and operating envelope",
         body: [
-          "Outdoor deployments need IP54 minimum; substation and oilfield work usually require IP66 or paired weatherproof enclosures. Verify the joint, body, and connector ratings separately — manufacturers sometimes quote the highest rating on the body only.",
+          "Outdoor deployments need a suitable ingress protection rating. Verify the joint, body, and connector ratings separately in the exact manufacturer's documentation.",
         ],
       },
       {
@@ -141,30 +140,26 @@ export const BUYING_GUIDES: BuyingGuide[] = [
           "Most platforms expose a velocity / pose control API out of the box. Autonomy (waypoint navigation, return-to-dock, missions) is often a paid add-on or a separate integration. Confirm what's bundled before estimating project timeline.",
         ],
         bullets: [
-          "Velocity / pose API: always included.",
-          "ROS 2 bridge: usually included on EDU and Industrial SKUs.",
-          "Mission autonomy / fleet manager: paid add-on, often subscription-based.",
+          "Velocity / pose API: confirm in the manufacturer's documentation.",
+          "ROS 2 bridge: confirm which editions include it.",
+          "Mission autonomy / fleet manager: confirm whether it is included or sold separately.",
         ],
       },
       {
         heading: "Battery, charging, and dock",
         body: [
-          "Plan for ≥2 hours of mixed-mission runtime per shift. Most platforms ship one battery; a second battery and a fast or auto-dock charger are essential for any sustained deployment.",
+          "Plan runtime against your shift length using the manufacturer's documented figures. Check how many batteries are included, and plan for a spare battery and charger for sustained deployment.",
         ],
       },
     ],
     faqs: [
       {
         q: "Which quadruped is best for substation inspection?",
-        a: "Look for IP66 body rating, thermal and visible-light payload options, an auto-dock, and a published mission planner. Industrial-class platforms from Unitree, Deep Robotics, and Boston Dynamics are typical candidates.",
+        a: "Look for a suitable ingress protection rating, thermal and visible-light payload options, docking, and mission planning support. Check the exact manufacturer's documentation for the model you are considering.",
       },
       {
         q: "Do I need a separate computer for autonomy?",
         a: "Most platforms ship an onboard compute module sufficient for navigation. Custom perception pipelines (e.g. defect detection) usually require an additional NVIDIA Jetson or equivalent.",
-      },
-      {
-        q: "What's the warranty on a quadruped robot?",
-        a: "Standard is 12 months parts and labor on the EDU and Industrial SKUs. Extended service plans cover wear items (joints, batteries) for an additional 12–24 months.",
       },
     ],
     relatedCollection: { label: "Browse quadruped robots", href: "/products/quadruped-robots" },

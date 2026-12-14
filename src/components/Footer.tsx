@@ -1,7 +1,5 @@
 import { Link } from "@/lib/router-compat";
 import { Mail, Phone, MapPin } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { COMPANY } from "@/lib/company";
 
 const FOOTER_LINKS = [
@@ -51,7 +49,7 @@ const FOOTER_LINKS = [
       { label: "Shipping Policy", to: "/policies/shipping-policy" },
       { label: "Privacy Policy", to: "/policies/privacy-policy" },
       { label: "Terms of Service", to: "/policies/terms-of-service" },
-      { label: "Warranty Policy", to: "/support" },
+      { label: "Support", to: "/support" },
       { label: "Legal Notice", to: "/policies/legal-notice" },
     ],
   },
@@ -60,20 +58,6 @@ const FOOTER_LINKS = [
 export const Footer = () => {
   return (
     <footer className="bg-primary text-primary-foreground">
-      {/* Newsletter */}
-      <div className="border-b border-primary-foreground/10">
-        <div className="max-w-7xl mx-auto px-4 py-10 flex flex-col sm:flex-row items-center gap-6">
-          <div className="flex-1">
-            <h3 className="font-bold text-lg">Stay Updated</h3>
-            <p className="text-sm opacity-70">Robotics news, product launches, and engineering insights.</p>
-          </div>
-          <div className="flex gap-2 w-full sm:w-auto">
-            <Input placeholder="Your email" className="bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/70 h-10 rounded-pill" />
-            <Button className="bg-accent hover:bg-accent/90 text-accent-foreground h-10 px-6 rounded-pill font-semibold">Subscribe</Button>
-          </div>
-        </div>
-      </div>
-
       {/* Links */}
       <div className="max-w-7xl mx-auto px-4 py-12 grid grid-cols-2 md:grid-cols-5 gap-8">
         {FOOTER_LINKS.map(col => (

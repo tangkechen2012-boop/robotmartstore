@@ -11,13 +11,8 @@ import { trackLead } from "@/lib/analytics";
 const ContactPage = () => {
   const [searchParams] = useSearchParams();
   const product = searchParams.get("product") || "";
-  const requestType = searchParams.get("type") || "inquiry";
-  const subject = product
-    ? `${requestType === "preorder" ? "Pre-order terms" : "Quote request"}: ${product}`
-    : "";
-  const message = product
-    ? `I am interested in ${product}. Please share pricing, availability, lead time, shipping options, warranty, and purchase terms.`
-    : "";
+  const subject = product ? `Product question: ${product}` : "";
+  const message = product ? `I have a question about the ${product}.` : "";
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -42,7 +37,7 @@ const ContactPage = () => {
     <div className="min-h-screen">
       <Seo
         title="Contact RobotMart — Robotics Sales & Support"
-        description="Contact RobotMart for product inquiries, quotes, service consultations, and custom robotics development projects."
+        description="Contact RobotMart for product selection, order support and robotics integration."
         path="/contact"
       />
       <section className="bg-gradient-to-br from-primary to-accent/20 text-primary-foreground py-20">
@@ -58,6 +53,10 @@ const ContactPage = () => {
         <div className="grid lg:grid-cols-2 gap-12">
           <div>
             <h2 className="text-2xl font-bold mb-6">Send Us a Message</h2>
+            <p className="text-sm text-muted-foreground mb-4">
+              This form opens your email app with your message filled in. You send the message from your email app to{" "}
+              <a href={`mailto:${COMPANY.email}`} className="text-primary underline">{COMPANY.email}</a>.
+            </p>
             <form className="space-y-4" onSubmit={handleSubmit}>
               <div className="grid grid-cols-2 gap-4">
                 <Input name="firstName" placeholder="First Name" className="rounded-xl h-11" />
@@ -67,7 +66,7 @@ const ContactPage = () => {
               <Input name="company" placeholder="Company (optional)" className="rounded-xl h-11" />
               <Input name="subject" placeholder="Subject" defaultValue={subject} className="rounded-xl h-11" />
               <Textarea name="message" placeholder="Tell us about your project or inquiry..." defaultValue={message} className="rounded-xl min-h-[120px]" />
-              <Button size="lg" className="rounded-pill px-8 font-semibold w-full sm:w-auto">Send Message</Button>
+              <Button size="lg" className="rounded-pill px-8 font-semibold w-full sm:w-auto">Open email app</Button>
             </form>
           </div>
           <div>
@@ -80,7 +79,7 @@ const ContactPage = () => {
                   </div>
                   <div>
                     <p className="font-semibold">Email</p>
-                    <p className="text-sm text-muted-foreground">hello@robotmart.store</p>
+                    <p className="text-sm text-muted-foreground">{COMPANY.email}</p>
                   </div>
                 </div>
               </div>
@@ -91,7 +90,7 @@ const ContactPage = () => {
                   </div>
                   <div>
                     <p className="font-semibold">Phone</p>
-                    <p className="text-sm text-muted-foreground">+1 (318) 608-2420</p>
+                    <p className="text-sm text-muted-foreground">{COMPANY.phone}</p>
                   </div>
                 </div>
               </div>
