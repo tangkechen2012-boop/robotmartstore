@@ -19,12 +19,18 @@ function photo(product: ShopifyProduct | undefined, filename: string) {
   )?.node.url;
 }
 
-export function Hero({ items }: { items: ReturnType<typeof homeSelection> }) {
-  const go2 = items.find(({ product }) => product.node.handle === models.go2);
+// Keep the reserved frame empty until the query settles. A cold load should
+// never eagerly fetch both the fallback and the catalogue hero.
+export function Hero({
+  items,
+}: {
+  items: ReturnType<typeof homeSelection> | undefined;
+}) {
+  const go2 = items?.find(({ product }) => product.node.handle === models.go2);
   const detail = photo(go2?.product, "go2_4.jpg");
   const model = detail
     ? go2
-    : items.find(({ product }) => product.node.handle === models.g1);
+    : items?.find(({ product }) => product.node.handle === models.g1);
 
   return (
     <section aria-labelledby="home-title" className="rm-hero">
@@ -36,16 +42,16 @@ export function Hero({ items }: { items: ReturnType<typeof homeSelection> }) {
           <p className="mt-4 max-w-md text-base leading-relaxed text-balance text-slate-700 lg:mt-5 lg:text-lg">
             Shop new and pre-owned models, robotic arms and accessories.
           </p>
-          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-semibold md:gap-x-6 lg:mt-7 lg:text-[15px]">
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 max-[360px]:gap-x-3 text-sm font-semibold md:gap-x-6 lg:mt-7 lg:text-[15px]">
             <Link
               to="/products"
-              className="rm-buy inline-flex min-h-12 items-center justify-center gap-3 bg-primary px-5 text-primary-foreground hover:bg-slate-900 max-[360px]:px-3 lg:px-6"
+              className="rm-buy inline-flex min-h-12 items-center justify-center gap-2.5 bg-primary px-5 text-primary-foreground hover:bg-slate-900 max-[360px]:px-3 lg:px-6"
             >
               Shop all products <ArrowRight aria-hidden="true" size={18} />
             </Link>
             <Link
               to="/buying-guides"
-              className="inline-flex min-h-12 items-center underline decoration-1 underline-offset-[6px] hover:text-primary hover:decoration-2"
+              className="rm-guide inline-flex min-h-12 items-center underline underline-offset-[5px]"
             >
               Buying guides
             </Link>
@@ -54,31 +60,35 @@ export function Hero({ items }: { items: ReturnType<typeof homeSelection> }) {
       </div>
 
       <div className={detail ? "rm-portrait" : "rm-portrait rm-full"}>
-        <img
-          src={
-            detail ? shopifyImageUrl(detail, 800) : "/images/unitree-g1-2.webp"
-          }
-          srcSet={
-            detail
-              ? shopifyImageSrcSet(detail, [360, 480, 640, 800])
-              : undefined
-          }
-          sizes={
-            detail
-              ? "(min-width: 1600px) 800px, (min-width: 640px) 50vw, (min-width: 410px) 352px, 86vw"
-              : undefined
-          }
-          alt={
-            detail
-              ? "Close-up of the Unitree Go2 Pro robot dog"
-              : "Unitree G1 humanoid robot balancing on one leg"
-          }
-          width={800}
-          height={800}
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
-        />
+        {items && (
+          <img
+            src={
+              detail
+                ? shopifyImageUrl(detail, 800)
+                : "/images/unitree-g1-2.webp"
+            }
+            srcSet={
+              detail
+                ? shopifyImageSrcSet(detail, [360, 480, 640, 720, 800])
+                : undefined
+            }
+            sizes={
+              detail
+                ? "(min-width: 1440px) 720px, (min-width: 640px) 50vw, (min-width: 430px) 352px, 82vw"
+                : undefined
+            }
+            alt={
+              detail
+                ? "Close-up of the Unitree Go2 Pro robot dog"
+                : "Unitree G1 humanoid robot balancing on one leg"
+            }
+            width={800}
+            height={800}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+          />
+        )}
         {model && (
           <Link to={model.path} className="rm-caption">
             {detail ? "Unitree Go2 Pro" : "Unitree G1"}
@@ -125,7 +135,11 @@ const categories = [
   },
 ];
 
-export function Categories({ products }: { products: ShopifyProduct[] }) {
+export function Categories({
+  products,
+}: {
+  products: ShopifyProduct[] | undefined;
+}) {
   return (
     <nav aria-labelledby="home-categories" className="rm-frame pt-6 md:pt-10">
       <div className="rm-heading">
@@ -136,12 +150,12 @@ export function Categories({ products }: { products: ShopifyProduct[] }) {
       </div>
       <ul className="rm-grid">
         {categories.map(({ label, to, handle, file, crop, icon: Icon }) => {
-          const product = products.find(({ node }) => node.handle === handle);
+          const product = products?.find(({ node }) => node.handle === handle);
           const url = photo(product, file);
           return (
             <li key={to}>
               <Link className="rm-category" to={to}>
-                {label}
+                <span className="rm-label">{label}</span>
                 <span className="rm-detail" aria-hidden="true">
                   {url ? (
                     <img
@@ -149,12 +163,16 @@ export function Categories({ products }: { products: ShopifyProduct[] }) {
                       src={shopifyImageUrl(url, 400)}
                       srcSet={shopifyImageSrcSet(
                         url,
-                        [180, 240, 300, 400, 500, 600, 800],
+                        handle === models.arm
+                          ? [300, 400, 600, 800]
+                          : [180, 240, 300, 360, 400, 468, 540, 600, 720, 800],
                       )}
                       sizes={
-                        handle === models.r1
-                          ? "auto, (min-width: 1280px) 600px, (min-width: 768px) 48vw, 96vw"
-                          : "auto, (min-width: 1280px) 300px, (min-width: 768px) 24vw, 48vw"
+                        handle === models.arm
+                          ? "(min-width: 1280px) 298px, (min-width: 768px) calc(24vw - 7px), calc(50vw - 22px)"
+                          : handle === models.r1
+                            ? "auto, (min-width: 1280px) 506px, (min-width: 768px) 40vw, calc(85vw - 37px)"
+                            : "auto, (min-width: 1280px) 268px, (min-width: 768px) 21.6vw, calc(45vw - 20px)"
                       }
                       alt=""
                       width={400}
@@ -163,13 +181,15 @@ export function Categories({ products }: { products: ShopifyProduct[] }) {
                       decoding="async"
                     />
                   ) : (
-                    <Icon
-                      className="absolute right-4 bottom-4 size-10 text-slate-500"
-                      strokeWidth={1.5}
-                    />
+                    products && (
+                      <Icon
+                        className="absolute top-1/2 left-1/2 size-10 -translate-1/2 text-slate-600"
+                        strokeWidth={1.5}
+                      />
+                    )
                   )}
                 </span>
-                <ArrowUpRight aria-hidden="true" size={20} strokeWidth={1.7} />
+                <ArrowUpRight aria-hidden="true" size={18} strokeWidth={1.8} />
               </Link>
             </li>
           );

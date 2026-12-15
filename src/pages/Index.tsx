@@ -21,16 +21,16 @@ const brandLogos: Record<
   string,
   { file: string; width: number; className: string }
 > = {
-  Unitree: { file: "unitree.svg", width: 108, className: "max-w-[90%]" },
+  Unitree: { file: "unitree.svg", width: 104, className: "max-w-[90%]" },
   LinkerBot: {
     file: "linkerbot.png",
-    width: 174,
-    className: "pt-1 pl-1 brightness-75 contrast-200 sm:pl-2",
+    width: 158,
+    className: "pt-1 brightness-50 contrast-200",
   },
   AGIBOT: {
     file: "agibot.png",
-    width: 132,
-    className: "pb-1 brightness-75 contrast-200 sm:pb-1.5",
+    width: 120,
+    className: "pb-1.5 brightness-50 contrast-200",
   },
   "Booster Robotics": {
     file: "booster.svg",
@@ -40,18 +40,18 @@ const brandLogos: Record<
   "Daimon Robotics": {
     file: "daimon-robotics.svg",
     width: 102,
-    className: "max-w-[68%]",
+    className: "max-w-[80%]",
   },
   DOBOT: { file: "dobot.svg", width: 88, className: "max-w-[78%]" },
   "Limx Dynamics": {
     file: "limx-dynamics.svg",
     width: 96,
-    className: "max-w-[86%] pb-1 brightness-0",
+    className: "max-w-[86%] pb-1.5 brightness-0",
   },
   "UBTECH Robotics": {
     file: "ubtech.svg",
     width: 94,
-    className: "max-w-[64%] pt-0.5 brightness-0",
+    className: "max-w-[84%] pt-1 brightness-0",
   },
   WEILAN: { file: "weilan.png", width: 102, className: "max-w-[90%]" },
 };
@@ -60,7 +60,8 @@ const Index = () => {
   const { data: products = [], isLoading } = useShopifyProducts(
     ...homeProductRequest,
   );
-  const { data: brands = [] } = useQuery(homeBrandsQuery);
+  const { data: brands = [], isLoading: loadingBrands } =
+    useQuery(homeBrandsQuery);
   const [showUsed, setShowUsed] = useState(false);
   const newItems = homeSelection(products, false);
   const usedItems = homeSelection(products, true);
@@ -91,33 +92,38 @@ const Index = () => {
         jsonLd={featured.length ? [homeFaqSchema, itemList] : homeFaqSchema}
       />
 
-      <Hero items={newItems} />
-      <Categories products={products} />
+      <Hero items={isLoading ? undefined : newItems} />
+      <Categories products={isLoading ? undefined : products} />
 
       <section
         aria-labelledby="home-featured"
-        className="rm-frame py-8 md:py-12"
+        className="rm-frame py-8 md:py-11"
       >
         <div className="rm-heading">
           <h2 id="home-featured">Featured products</h2>
-          {newItems.length > 0 && usedItems.length > 0 && (
-            <div
-              role="group"
-              aria-label="Product condition"
-              className="rm-conditions order-last flex w-full gap-5 sm:order-none sm:mr-auto sm:ml-5 sm:w-auto sm:gap-4"
-            >
-              {([false, true] as const).map((used) => (
-                <button
-                  key={String(used)}
-                  type="button"
-                  aria-pressed={preferUsed === used}
-                  aria-controls="home-products"
-                  onClick={() => setShowUsed(used)}
-                >
-                  {used ? "Pre-owned" : "New"}
-                </button>
-              ))}
-            </div>
+          {isLoading ? (
+            <div className="rm-conditions" aria-hidden="true" />
+          ) : (
+            newItems.length > 0 &&
+            usedItems.length > 0 && (
+              <div
+                role="group"
+                aria-label="Product condition"
+                className="rm-conditions"
+              >
+                {([false, true] as const).map((used) => (
+                  <button
+                    key={String(used)}
+                    type="button"
+                    aria-pressed={preferUsed === used}
+                    aria-controls="home-products"
+                    onClick={() => setShowUsed(used)}
+                  >
+                    {used ? "Pre-owned" : "New"}
+                  </button>
+                ))}
+              </div>
+            )
           )}
           <Link
             to={preferUsed ? PRE_OWNED_PATH : "/products"}
@@ -141,9 +147,13 @@ const Index = () => {
           {isLoading ? (
             <div className="rm-grid" aria-hidden="true">
               {Array.from({ length: 4 }, (_, i) => (
-                <div key={i} className="overflow-hidden rounded-xl">
+                <div key={i} className="rm-card">
                   <div className="rm-photo" />
-                  <div className="h-36" />
+                  <div className="rm-info">
+                    <div className="rm-meta" />
+                    <div className="rm-name" />
+                  </div>
+                  <div className="rm-purchase" />
                 </div>
               ))}
             </div>
@@ -170,19 +180,20 @@ const Index = () => {
         </div>
       </section>
 
-      {brands.length > 0 && (
+      {(brands.length > 0 || loadingBrands) && (
         <section aria-labelledby="home-brands" className="rm-frame">
-          <div className="border-t border-slate-200 pt-4 pb-8 md:pt-6 md:pb-10">
+          <div className="border-t border-slate-200 pt-5 pb-8 md:pt-7 md:pb-10">
             <div className="rm-heading">
               <h2 id="home-brands">Brands we carry</h2>
               <Link to="/brands" className="rm-link">
                 All brands <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
-            <ul
-              role="list"
-              className="grid grid-cols-[1fr_1.35fr_1fr] items-center gap-x-2 gap-y-3 text-center text-sm font-semibold text-slate-700 sm:grid-cols-3 md:gap-y-5 lg:flex lg:justify-between lg:gap-x-6"
-            >
+            <ul role="list" className="rm-marks" aria-busy={loadingBrands}>
+              {loadingBrands &&
+                Array.from({ length: 9 }, (_, i) => (
+                  <li key={i} aria-hidden="true" />
+                ))}
               {brands.map((name) => {
                 const logo =
                   brandLogos[name === "Unitree Robotics" ? "Unitree" : name];
@@ -196,7 +207,7 @@ const Index = () => {
                         height={40}
                         loading="lazy"
                         decoding="async"
-                        className={`mx-auto h-10 object-contain opacity-80 grayscale lg:max-w-full ${logo.className}`}
+                        className={`mx-auto h-10 object-contain grayscale ${logo.className}`}
                       />
                     ) : (
                       name
