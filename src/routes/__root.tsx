@@ -70,9 +70,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap",
       },
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico", sizes: "any" },
-      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
-      { rel: "manifest", href: "/site.webmanifest" },
+      { rel: "icon", href: "/favicon.ico?v=20261215", sizes: "any" },
+      { rel: "icon", type: "image/png", href: "/favicon-32x32.png?v=20261215", sizes: "32x32" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png?v=20261215", sizes: "180x180" },
+      { rel: "manifest", href: "/site.webmanifest?v=20261215" },
     ],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(organizationLd) },
