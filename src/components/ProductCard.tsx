@@ -111,7 +111,7 @@ export const ProductCard = ({
   );
 
   const actionClass = featured
-    ? "h-11 w-11 shrink-0 rounded-full border-primary bg-primary text-white hover:bg-primary/90 hover:text-white"
+    ? "rm-add h-11 w-11 shrink-0 rounded-[10px] border-slate-500 bg-white text-primary hover:border-primary hover:bg-primary hover:text-white"
     : "h-9 w-9 rounded-xl";
   const actionTitle =
     featured && showUsedVariant ? `pre-owned ${node.title}` : node.title;
@@ -159,38 +159,38 @@ export const ProductCard = ({
 
   if (featured) {
     return (
-      <article className="flex h-full min-w-0 flex-col rounded-lg border border-slate-200 bg-white hover:border-primary/50">
+      <article className="flex h-full min-w-0 flex-col">
         <Link
           to={productPath}
-          aria-label={`${actionTitle}, ${stockLabel}`}
+          aria-label={`${stockLabel} ${actionTitle}`}
           aria-describedby={priceId}
-          className="group flex flex-1 flex-col rounded-lg"
+          className="group flex flex-1 flex-col rounded-xl"
         >
-          <div className="aspect-square overflow-hidden rounded-t-lg bg-slate-50">
-            {picture}
-          </div>
-          <div className="px-3 pt-3 max-[360px]:px-1.5 lg:px-5 lg:pt-4">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold">
+          <div className="rm-photo">{picture}</div>
+          <div className="pt-3 lg:pt-4">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium">
               <span className="inline-flex items-center gap-1.5 text-green-800">
                 <span
                   aria-hidden="true"
                   className="h-1.5 w-1.5 rounded-full bg-green-700"
                 />
                 {stockLabel}
-              </span>
+              </span>{" "}
               {showUsedVariant && (
-                <span className="text-primary">Pre-owned</span>
-              )}
+                <span className="border-l border-slate-300 pl-2 text-primary">
+                  Pre-owned
+                </span>
+              )}{" "}
             </div>
-            <h3 className="mt-2 text-sm font-bold leading-snug text-slate-950 group-hover:underline lg:text-base">
+            <h3 className="mt-1.5 text-sm font-semibold leading-snug tracking-[-0.015em] text-balance underline-offset-4 group-hover:underline lg:text-base">
               {node.title}
             </h3>
           </div>
         </Link>
-        <div className="flex flex-wrap items-center justify-between gap-1 p-3 max-[360px]:px-1.5 lg:px-5 lg:pb-4">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-1 lg:mt-3">
           <span
             id={priceId}
-            className="text-sm font-extrabold tabular-nums text-primary max-[360px]:text-xs lg:text-lg"
+            className="text-[15px] font-bold tracking-tight tabular-nums max-[360px]:text-sm lg:text-lg xl:text-xl"
           >
             {strategy.priceLabel ||
               (selection.price &&
