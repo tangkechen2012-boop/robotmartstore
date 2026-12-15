@@ -15,6 +15,47 @@ import {
 import { Categories, Hero } from "@/components/home/HomeIntro";
 import { BuyerResources } from "@/components/home/BuyerResources";
 
+// Keep the full artwork. Widths balance the marks, padding aligns their lettering.
+// The two white SVGs need brightness-0 on the light background.
+const brandLogos: Record<
+  string,
+  { file: string; width: number; className: string }
+> = {
+  Unitree: { file: "unitree.svg", width: 108, className: "max-w-[90%]" },
+  LinkerBot: {
+    file: "linkerbot.png",
+    width: 174,
+    className: "pt-1 pl-1 brightness-75 contrast-200 sm:pl-2",
+  },
+  AGIBOT: {
+    file: "agibot.png",
+    width: 132,
+    className: "pb-1 brightness-75 contrast-200 sm:pb-1.5",
+  },
+  "Booster Robotics": {
+    file: "booster.svg",
+    width: 104,
+    className: "max-w-[90%]",
+  },
+  "Daimon Robotics": {
+    file: "daimon-robotics.svg",
+    width: 102,
+    className: "max-w-[68%]",
+  },
+  DOBOT: { file: "dobot.svg", width: 88, className: "max-w-[78%]" },
+  "Limx Dynamics": {
+    file: "limx-dynamics.svg",
+    width: 96,
+    className: "max-w-[86%] pb-1 brightness-0",
+  },
+  "UBTECH Robotics": {
+    file: "ubtech.svg",
+    width: 94,
+    className: "max-w-[64%] pt-0.5 brightness-0",
+  },
+  WEILAN: { file: "weilan.png", width: 102, className: "max-w-[90%]" },
+};
+
 const Index = () => {
   const { data: products = [], isLoading } = useShopifyProducts(
     ...homeProductRequest,
@@ -138,16 +179,31 @@ const Index = () => {
                 All brands <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
-            <ul className="grid grid-cols-3 items-center gap-x-2 gap-y-4 text-center text-sm leading-snug font-semibold tracking-tight text-slate-700 sm:text-base md:gap-y-5 lg:flex lg:flex-wrap lg:justify-between xl:text-lg">
-              {brands.map((name) => (
-                <li
-                  key={name}
-                  translate="no"
-                  className="max-[480px]:mx-auto max-[480px]:max-w-[5.5rem]"
-                >
-                  {name}
-                </li>
-              ))}
+            <ul
+              role="list"
+              className="grid grid-cols-[1fr_1.35fr_1fr] items-center gap-x-2 gap-y-3 text-center text-sm font-semibold text-slate-700 sm:grid-cols-3 md:gap-y-5 lg:flex lg:justify-between lg:gap-x-6"
+            >
+              {brands.map((name) => {
+                const logo =
+                  brandLogos[name === "Unitree Robotics" ? "Unitree" : name];
+                return (
+                  <li key={name} translate="no" className="min-w-0">
+                    {logo ? (
+                      <img
+                        src={`/images/brand-logos/${logo.file}`}
+                        alt={name}
+                        width={logo.width}
+                        height={40}
+                        loading="lazy"
+                        decoding="async"
+                        className={`mx-auto h-10 object-contain opacity-80 grayscale lg:max-w-full ${logo.className}`}
+                      />
+                    ) : (
+                      name
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </section>
