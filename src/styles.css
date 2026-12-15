@@ -226,3 +226,26 @@ a[role="button"]:active {
     padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
   }
 }
+
+/* Homepage only. Keep shared components intact while meeting contrast and hit-area requirements. */
+body:has([data-robotmart-home]) {
+  :is(header, main, footer) :is(a, button, input, summary):focus-visible {
+    outline: 3px solid white;
+    outline-offset: 0;
+    box-shadow: 0 0 0 6px var(--primary);
+    scroll-margin-block-start: 5rem;
+  }
+  header a[href="/"] img { aspect-ratio: auto 520 / 122; }
+  footer .opacity-50 { opacity: 0.75; }
+  @media (width < 64rem) {
+    header :is(a[href="/"], button[aria-label]), footer li > a {
+      min-width: 44px;
+      min-height: 44px;
+    }
+    footer li:has(> a) { margin-block: 0; }
+    footer li > a { display: inline-flex; align-items: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(header, main, footer) :is(a, button, svg) { animation: none; transition: none; }
+  }
+}
