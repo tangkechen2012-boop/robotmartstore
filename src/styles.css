@@ -249,3 +249,293 @@ body:has([data-robotmart-home]) {
     :is(header, main, footer) :is(a, button, svg) { animation: none; transition: none; }
   }
 }
+
+/* Homepage only. Keep all catalog styling inside the page, including motion. */
+[data-robotmart-home] {
+  --rm-corner: 0.75rem;
+  --rm-gutter: clamp(0.75rem, 1.4vw, 1.25rem);
+  --rm-silver: #edf1f5;
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+
+  .rm-frame {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: min(1rem, 5vw);
+  }
+  h2 {
+    font-weight: 600;
+    font-size: clamp(1.375rem, 6.2vw, 1.625rem);
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+  }
+  #home-brands { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+  .rm-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .rm-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--rm-gutter);
+  }
+  #home-products .rm-grid { row-gap: 1.5rem; }
+  .rm-link, .rm-caption {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 44px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--primary);
+    text-underline-offset: 0.25rem;
+  }
+  .rm-link:hover, .rm-caption:hover { text-decoration: underline; }
+  :is(a, button, summary) { scroll-margin-block: 5rem 1rem; }
+
+  /* A single photograph sits on the same surface as the copy. */
+  .rm-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 62% 115% at 60% 105%, #f8fafc, var(--rm-silver) 40%, transparent 86%),
+      linear-gradient(120deg, #f2f5f8 10%, #e6ebf2 55%, #bac6d6);
+  }
+  .rm-intro { padding-top: 2rem; }
+  #home-title {
+    font-size: clamp(2.125rem, 10.6vw, 3rem);
+    line-height: 1.065;
+    font-weight: 600;
+    letter-spacing: -0.053em;
+    word-spacing: 0.025em;
+  }
+  .rm-intro p { letter-spacing: -0.01em; }
+  .rm-buy { border-radius: 0.625rem; }
+  .rm-portrait {
+    position: relative;
+    height: min(66vw, 14rem);
+  }
+  .rm-portrait img {
+    position: absolute;
+    width: min(86vw, 22rem);
+    right: clamp(-2.75rem, 27vw - 8.75rem, 0px);
+    top: 0;
+    transform: translateY(-8%);
+    mix-blend-mode: multiply;
+    mask-image:
+      linear-gradient(to right, transparent, black 10%),
+      linear-gradient(to bottom, transparent, black 15%);
+    mask-composite: intersect;
+    pointer-events: none;
+  }
+  .rm-caption {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 1rem;
+    gap: 0.25rem;
+    color: var(--foreground);
+    font-size: 0.8125rem;
+  }
+  .rm-full img {
+    height: 96%;
+    width: 65%;
+    top: 4%;
+    right: 0;
+    object-fit: contain;
+    transform: none;
+    mask-image: none;
+  }
+
+  /* Keep the label in flow, then crop the photo from the top of the remaining space. */
+  .rm-category {
+    --pad: clamp(0.75rem, 1.45vw, 1.25rem);
+    --tile-height: clamp(7rem, 30vw, 9rem);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--rm-corner);
+    padding: var(--pad) var(--pad) 0;
+    min-height: var(--tile-height);
+    background: linear-gradient(115deg, #f2f4f7, #e2e7ee);
+    font-size: clamp(0.875rem, 4vw, 1.125rem);
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+  .rm-category > svg {
+    position: absolute;
+    bottom: var(--pad);
+    left: var(--pad);
+    color: var(--primary);
+  }
+  .rm-detail {
+    position: relative;
+    z-index: -1;
+    flex: 1;
+    min-height: 4.75rem;
+    margin: 0.375rem calc(-1 * var(--pad)) 0;
+    mix-blend-mode: multiply;
+  }
+  .rm-detail img {
+    position: absolute;
+    max-width: none;
+    translate: -50% var(--top);
+  }
+  .rm-humanoid { width: 200%; left: 70%; --top: -8%; }
+  .rm-dog {
+    width: 96%;
+    left: 69%;
+    --top: -21%;
+    mask-image: linear-gradient(to right, transparent, black 9%);
+  }
+  .rm-arm { width: 99%; left: 66%; --top: -14%; }
+  .rm-gripper {
+    width: max(76%, var(--tile-height));
+    left: 79%;
+    --top: calc(-1 * var(--pad) - 1.3em - 0.375rem);
+    rotate: 90deg;
+    mask-image: linear-gradient(to top, transparent, black 11%, black 90%, transparent);
+  }
+
+  .rm-conditions { flex-wrap: wrap; }
+  .rm-conditions button {
+    flex: none;
+    min-height: 44px;
+    min-width: 44px;
+    padding-inline: 0.25rem;
+    border-block: 2px solid transparent;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-slate-600);
+  }
+  .rm-conditions button:last-child { min-width: 5.75rem; }
+  .rm-conditions button:hover { color: var(--primary); }
+  .rm-conditions button[aria-pressed="true"] {
+    border-bottom-color: currentColor;
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .rm-photo {
+    isolation: isolate;
+    overflow: hidden;
+    aspect-ratio: 1;
+    background: #f7f9fb;
+    border-radius: var(--rm-corner);
+  }
+  .rm-toggle {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--primary);
+  }
+  .rm-toggle::before, .rm-toggle::after {
+    content: "";
+    grid-area: 1 / 1;
+    width: 0.875rem;
+    border-top: 1.5px solid currentColor;
+  }
+  .rm-toggle::after { transform: rotate(90deg); }
+  details[open] .rm-toggle::after { transform: rotate(0); }
+
+  /* Measure the space available to the type, including enlarged text. */
+  @container (width < 20rem) {
+    .rm-grid { grid-template-columns: minmax(0, 1fr); }
+    [aria-labelledby="home-brands"] ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #home-title { font-size: min(2.125rem, 16vw); }
+    .rm-portrait { margin-top: 3.5rem; }
+    .rm-caption { bottom: 100%; }
+  }
+  @container (width < 23rem) {
+    .rm-link, .rm-caption { font-size: 0.75rem; gap: 0.25rem; }
+  }
+  @container (width >= 33rem) {
+    .rm-caption::after {
+      content: "";
+      margin-left: 0.5rem;
+      width: clamp(2rem, 85vw - 25rem, 10rem);
+      border-top: 1px solid var(--color-slate-500);
+    }
+  }
+  @container (width >= 48rem) {
+    h2 { font-size: clamp(1.625rem, 2.5vw, 2rem); }
+    .rm-heading { margin-bottom: 1rem; }
+    .rm-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .rm-category {
+      --tile-height: clamp(8rem, 12vw, 10.75rem);
+      font-size: clamp(0.9375rem, 1.4vw, 1.125rem);
+    }
+  }
+  @container (width >= 40rem) {
+    .rm-intro {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      width: 51%;
+      min-height: clamp(22.5rem, 34vw, 30rem);
+      padding-block: min(5vw, 4.5rem) 4.5rem;
+    }
+    #home-title { font-size: clamp(2.25rem, 5.2vw, 4.75rem); }
+    .rm-portrait {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: min(50vw, 50rem);
+      height: auto;
+    }
+    .rm-portrait img {
+      top: 50%;
+      right: 0;
+      width: 100%;
+      transform: translateY(-41%);
+      mask-image: linear-gradient(to right, transparent, black 10%);
+    }
+    .rm-caption {
+      left: auto;
+      right: 86%;
+      bottom: min(5%, 1.5rem);
+      width: max-content;
+      font-size: 0.875rem;
+    }
+    .rm-caption::after {
+      width: clamp(2rem, 5vw, 5rem);
+    }
+    .rm-full img {
+      width: 90%;
+      height: 90%;
+      right: 8%;
+      transform: translateY(-50%);
+      mask-image: none;
+    }
+  }
+
+  @container (40rem <= width < 48rem) {
+    .rm-category { --tile-height: 10.5rem; }
+  }
+  @container (40rem <= width < 56rem) {
+    .rm-intro { padding-block: 2rem 4.5rem; }
+    .rm-caption { bottom: 2%; font-size: 0.8125rem; }
+    .rm-buy { padding-inline: 1rem; }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .rm-buy, .rm-add { transition: background-color 160ms, color 160ms, border-color 160ms; }
+    .rm-link svg, .rm-buy svg { transition: transform 160ms ease-out; }
+    .rm-link:hover svg, .rm-buy:hover svg { transform: translateX(2px); }
+    .rm-photo img, .rm-detail { transition: scale 260ms ease-out; }
+    a:hover .rm-photo img, .rm-category:hover .rm-detail { scale: 1.025; }
+    .rm-toggle::after { transition: transform 160ms ease-out; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button:active { transform: none; }
+  }
+}
