@@ -90,7 +90,7 @@ export const ProductCard = ({
       srcSet={shopifyImageSrcSet(image.url, [300, 400, 600, 800])}
       sizes={
         featured
-          ? "(min-width: 1280px) 300px, (min-width: 768px) 24vw, 48vw"
+          ? "(min-width: 1280px) 298px, (min-width: 768px) calc(24vw - 7px), calc(50vw - 22px)"
           : "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 300px"
       }
       alt={image.altText || node.title}
@@ -98,7 +98,7 @@ export const ProductCard = ({
       height={400}
       className={
         featured
-          ? "h-full w-full object-contain mix-blend-multiply"
+          ? "size-full object-contain"
           : "w-full h-full object-contain p-5 group-hover:scale-103 transition-transform duration-300"
       }
       loading="lazy"
@@ -111,7 +111,7 @@ export const ProductCard = ({
   );
 
   const actionClass = featured
-    ? "rm-add h-11 w-11 shrink-0 rounded-[10px] border-slate-500 bg-white text-primary hover:border-primary hover:bg-primary hover:text-white"
+    ? "rm-add size-11 shrink-0 rounded-[10px] text-primary [&_svg]:size-5"
     : "h-9 w-9 rounded-xl";
   const actionTitle =
     featured && showUsedVariant ? `pre-owned ${node.title}` : node.title;
@@ -159,17 +159,17 @@ export const ProductCard = ({
 
   if (featured) {
     return (
-      <article className="flex h-full min-w-0 flex-col">
+      <article className="rm-card">
         <Link
           to={productPath}
           aria-label={`${stockLabel} ${actionTitle}`}
           aria-describedby={priceId}
-          className="group flex flex-1 flex-col rounded-xl"
+          className="block rounded-[12px]"
         >
           <div className="rm-photo">{picture}</div>
-          <div className="pt-3 lg:pt-4">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium">
-              <span className="inline-flex items-center gap-1.5 text-green-800">
+          <div className="rm-info">
+            <div className="rm-meta">
+              <span className="inline-flex items-center gap-1 text-green-800">
                 <span
                   aria-hidden="true"
                   className="h-1.5 w-1.5 rounded-full bg-green-700"
@@ -177,20 +177,16 @@ export const ProductCard = ({
                 {stockLabel}
               </span>{" "}
               {showUsedVariant && (
-                <span className="border-l border-slate-300 pl-2 text-primary">
-                  Pre-owned
-                </span>
+                <span className="text-slate-600">Pre-owned</span>
               )}{" "}
             </div>
-            <h3 className="mt-1.5 text-sm font-semibold leading-snug tracking-[-0.015em] text-balance underline-offset-4 group-hover:underline lg:text-base">
-              {node.title}
-            </h3>
+            <h3 className="rm-name">{node.title}</h3>
           </div>
         </Link>
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-1 lg:mt-3">
+        <div className="rm-purchase">
           <span
             id={priceId}
-            className="text-[15px] font-bold tracking-tight tabular-nums max-[360px]:text-sm lg:text-lg xl:text-xl"
+            className="whitespace-nowrap font-bold tabular-nums tracking-tight"
           >
             {strategy.priceLabel ||
               (selection.price &&
