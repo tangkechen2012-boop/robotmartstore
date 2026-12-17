@@ -86,7 +86,7 @@ describe("Products navigation", () => {
 const headlines = {
   "humanoid-robots": "Humanoid robots for education, research, and enterprise pilots",
   "quadruped-robots": "Quadruped robots for research, inspection, and field development",
-  "robot-accessories": "Robot accessories, dexterous hands, sensors, and development hardware",
+  "robot-accessories": "Robot Accessories & Parts",
   "pre-owned": "Pre-Owned & tested robots — inspected inventory",
   "robotic-arms-and-hands": "Robotic arms, dexterous hands, and grippers",
   "consumer-robots": "Consumer robots for companionship and photography",

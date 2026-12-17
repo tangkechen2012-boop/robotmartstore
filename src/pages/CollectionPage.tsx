@@ -107,7 +107,7 @@ const COLLECTION_GUIDES: Record<CollectionHandle, {
   },
   "robot-accessories": {
     eyebrow: "Robotics components and accessories",
-    title: "Robot accessories, dexterous hands, sensors, and development hardware",
+    title: "Robot Accessories & Parts",
     description: "Find sensors, batteries, controllers, mounts, and protective parts for robotics labs and integration teams.",
     metaDescription:
       "Find manipulation hardware, sensors, end effectors, batteries, chargers, and development accessories for robotics labs and integration teams.",
