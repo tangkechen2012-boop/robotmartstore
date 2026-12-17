@@ -1,30 +1,23 @@
-import { useShopifyCollection, useShopifyProducts, useShopifyProductByHandle } from "@/hooks/useShopifyProducts";
+import { useShopifyProducts, useShopifyProductByHandle } from "@/hooks/useShopifyProducts";
 import { ProductCard } from "@/components/ProductCard";
 import { useParams, Link, useSearchParams, Navigate, useLocation } from "@/lib/router-compat";
 import { useState, useMemo } from "react";
-import { BadgeCheck, Bot, ChevronRight, ClipboardCheck, Code2, GraduationCap, Recycle, SlidersHorizontal, Truck } from "lucide-react";
+import { BadgeCheck, Bot, Camera, ChevronRight, ClipboardCheck, Code2, GraduationCap, Hand, House, Recycle, SlidersHorizontal, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Seo } from "@/components/Seo";
 import { CollectionFilterSidebar, EMPTY_FILTERS, FilterState, applyFilters } from "@/components/CollectionFilterSidebar";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { COLLECTION_HANDLES, legacyProductPath } from "@/lib/seoRoutes";
+import { COLLECTION_HANDLES, COLLECTION_LABELS, isCollectionHandle, legacyProductPath, type CollectionHandle } from "@/lib/seoRoutes";
+import { COLLECTION_DESCRIPTIONS, SUBCATEGORIES, TAG_COLLECTION_QUERIES, collectionProducts, subcategoryFor } from "@/lib/catalogCollections";
 import { PopularModelLinks } from "@/components/PopularModelLinks";
-import { LISTING_LIMIT, selectListingVariant, withoutHiddenProducts } from "@/lib/condition";
+import { LISTING_LIMIT, selectListingVariant } from "@/lib/condition";
 import type { ShopifyProduct } from "@/lib/shopify";
 
-
-
-// Handles backed by a Shopify search query (tag-based) instead of a Shopify Collection
-export const TAG_COLLECTION_QUERIES: Record<string, string> = {
-  "pre-owned": "tag:Condition_Used OR tag:Has_Used_Variant",
-  "robot-accessories": "tag:Category_Accessories",
-  "robotic-arms": "tag:Category_RoboticArm OR product_type:'Robotic Arm'",
-};
-
-const COLLECTION_GUIDES: Record<string, {
+const COLLECTION_GUIDES: Record<CollectionHandle, {
   eyebrow: string;
   title: string;
   description: string;
+  metaDescription?: string;
   ctaLabel: string;
   highlights: string[];
   buyerCards: { title: string; text: string; icon: typeof GraduationCap }[];
@@ -115,12 +108,13 @@ const COLLECTION_GUIDES: Record<string, {
   "robot-accessories": {
     eyebrow: "Robotics components and accessories",
     title: "Robot accessories, dexterous hands, sensors, and development hardware",
-    description:
+    description: "Find sensors, batteries, controllers, mounts, and protective parts for robotics labs and integration teams.",
+    metaDescription:
       "Find manipulation hardware, sensors, end effectors, batteries, chargers, and development accessories for robotics labs and integration teams.",
     ctaLabel: "Contact us about accessories",
     highlights: [
-      "Dexterous hands should be compared by DOF, drive type, interface, SDK, and robot compatibility",
-      "Sensors and end effectors may require integration support and documentation review",
+      "Check the robot model and edition before choosing a battery, controller, or mount",
+      "Sensors may require integration support and documentation review",
       "Priced accessories are available through Add to Cart and direct checkout",
     ],
     buyerCards: [
@@ -190,86 +184,83 @@ const COLLECTION_GUIDES: Record<string, {
       },
     ],
   },
-  "robotic-arms": {
-    eyebrow: "Robotic arm sourcing",
-    title: "Robotic arms for research, manipulation labs, and industrial pilots",
-    description:
-      "Source collaborative robotic arms, manipulators, and end-effector platforms for university research, machine-tending pilots, packaging cells, and embodied-AI workcells. RobotMart compares payload, reach, repeatability, SDK and ROS support, controller, and freight terms before purchase so your team can choose the right manipulator with confidence.",
-    ctaLabel: "Contact us about robotic arms",
+  "robotic-arms-and-hands": {
+    eyebrow: "Robot manipulation hardware",
+    title: "Robotic arms, dexterous hands, and grippers",
+    description: COLLECTION_DESCRIPTIONS["robotic-arms-and-hands"],
+    ctaLabel: "Contact us about arms and hands",
     highlights: [
-      "Match payload, reach, and repeatability to your task before purchase",
-      "Confirm SDK, ROS/ROS2, MoveIt, Python/C++, and digital-twin tooling for your stack",
-      "Plan controller, mounting, safety, end-effector, and integration support up front",
+      "Identify the objects to handle and the movements the task requires",
+      "Check the mounting interface, power supply, and control software for your robot",
+      "For a dexterous hand, check the model, drive type, and left or right configuration",
     ],
     buyerCards: [
       {
-        icon: GraduationCap,
-        title: "Research and teaching",
-        text: "Use cobots and manipulators for grasp learning, motion planning, imitation, and tactile or vision-guided manipulation studies.",
+        icon: ClipboardCheck,
+        title: "Robotic arms",
+        text: "For the Unitree Z1, measure the distance from the planned mounting point to the objects the arm needs to reach.",
       },
       {
-        icon: Code2,
-        title: "Developer access",
-        text: "Compare ROS/ROS2 drivers, real-time control, SDK examples, simulation models, and documentation for lab or integration use.",
+        icon: Hand,
+        title: "Dexterous hands",
+        text: "For tasks such as pinching a connector or repositioning a part in the palm, compare how each LinkerBot hand controls individual fingers.",
       },
       {
         icon: BadgeCheck,
-        title: "Industrial fit",
-        text: "Validate duty cycle, IP rating, safety profile, controller, mounting, and integration requirements before deploying into a production cell.",
+        title: "Grippers",
+        text: "For the Unitree G1 gripper, check the wrist mount, connectors, and control software against your G1 configuration.",
       },
     ],
     faqs: [
       {
-        q: "How do I choose between a cobot and an industrial robotic arm?",
-        a: "Cobots prioritize safety, easy programming, and human collaboration; industrial arms prioritize payload, speed, and reach. RobotMart can compare both against your payload, reach, cycle time, and safety needs before purchase.",
+        q: "How do I choose between a dexterous hand and a gripper?",
+        a: "A gripper can work well for picking up similar objects repeatedly. Consider a dexterous hand if you need to reposition an object with individual fingers.",
       },
       {
-        q: "Do robotic arms support ROS, MoveIt, and Python?",
-        a: "Most platforms we source ship with ROS/ROS2 drivers, MoveIt integration, and Python/C++ SDKs. Exact support varies by vendor and edition, so we confirm SDK, examples, and documentation before purchase.",
+        q: "Will a hand or gripper fit any robotic arm?",
+        a: "Compatibility depends on the specific models. Compare the wrist mount, electrical connections, and control interface of both parts.",
+      },
+    ],
+  },
+  "consumer-robots": {
+    eyebrow: "Robots for everyday use",
+    title: "Consumer robots for companionship and photography",
+    description: COLLECTION_DESCRIPTIONS["consumer-robots"],
+    ctaLabel: "Contact us about consumer robots",
+    highlights: [
+      "Consider where the robot will sit or move, from a desktop to an outdoor path",
+      "Check which features use a mobile app and which work directly on the robot",
+      "For a camera robot, match the wheel options to the surface you plan to film on",
+    ],
+    buyerCards: [
+      {
+        icon: Bot,
+        title: "Desktop companions",
+        text: "Energize Lab Eilik sits beside a keyboard for short games and timed breaks. It responds to touch with sounds, movements, and facial expressions.",
       },
       {
-        q: "Can RobotMart bundle end-effectors and grippers with a robotic arm?",
-        a: "Yes. We can discuss grippers, force-torque sensors, cameras, tool changers, and dexterous hands together with the arm, and confirm mechanical, electrical, and software compatibility before purchase.",
+        icon: House,
+        title: "Family companions",
+        text: "Drive the Enabot EBO Air 2 Plus between rooms with the EBO Home app to check on a pet or make a video call.",
+      },
+      {
+        icon: Camera,
+        title: "Camera robots",
+        text: "The Mondo Robotics Beni films from ground level. In good light it can follow a person or dog, making it useful for filming a run or practice session.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Does Eilik need Wi-Fi to respond to touch?",
+        a: "No. Eilik can react to a tap or a pat while offline.",
+      },
+      {
+        q: "Which Beni bundle should I choose for filming on grass or gravel?",
+        a: "The Explore Combo includes off-road wheels for short grass, gravel, and packed dirt. The Standard Combo comes with wheels for smooth surfaces.",
       },
     ],
   },
 };
-
-const COLLECTION_LABELS: Record<string, string> = {
-  "humanoid-robots": "Humanoid Robots",
-  "quadruped-robots": "Quadruped Robots",
-  "robot-accessories": "Robot Accessories",
-  "robotic-arms": "Robotic Arms",
-  "toy-robots": "Toy Robots",
-  "pre-owned": "Pre-Owned Inventory",
-};
-
-const ACCESSORY_FILTER_CATEGORIES = [
-  { key: "all", label: "All" },
-  { key: "battery", label: "Battery" },
-  { key: "dexterous-hand", label: "Dexterous Hand" },
-  { key: "foot", label: "Foot" },
-  { key: "controller", label: "Controller" },
-  { key: "joint", label: "Joint" },
-  { key: "other", label: "Other" },
-];
-
-function getProductAccessoryCategory(product: { node: { tags: string[]; productType: string } }): string {
-  const tags = product.node.tags;
-  const productType = product.node.productType;
-  const isBattery = tags.includes("Accessory_Battery");
-  const isHand = productType === "Dexterous Hand" || tags.includes("Dexterous Hand") || tags.includes("Robot Hands");
-  const isFoot = tags.includes("Accessory_Footwear");
-  const isController = tags.includes("Accessory_Remote");
-  const isJoint = tags.includes("Accessory_Manipulator") || tags.includes("Accessory_Gripper") || tags.includes("Accessory_Mount");
-  if (isBattery) return "battery";
-  if (isHand) return "dexterous-hand";
-  if (isFoot) return "foot";
-  if (isController) return "controller";
-  if (isJoint) return "joint";
-  return "other";
-}
-
 
 const EmptyCategoryMessage = () => (
   <>
@@ -284,13 +275,17 @@ const EmptyCategoryMessage = () => (
 const AllProductsView = () => {
   const [searchParams] = useSearchParams();
   const q = (searchParams.get("q") || "").trim();
-  const { data: products, isLoading } = useShopifyProducts(LISTING_LIMIT, q || undefined);
+  // Reuse the /brands product pool: Shopify text search for Unitree also
+  // returns Unitree Robotics. A directory click must match its exact count.
+  const brand = (searchParams.get("brand") || "").trim();
+  const { data, isLoading } = useShopifyProducts(LISTING_LIMIT, q || undefined);
+  const products = brand ? data?.filter(({ node }) => node.vendor.trim() === brand) : data;
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
       <Seo
-        title={q ? `Search: ${q} — RobotMart` : "All Robotics Products — RobotMart"}
+        title={brand ? `${brand} Products — RobotMart` : q ? `Search: ${q} — RobotMart` : "All Robotics Products — RobotMart"}
         description={
-          q
+          brand ? `Browse ${brand} products listed at RobotMart.` : q
             ? `Robotics products matching "${q}" across humanoid robots, quadruped systems, and accessories at RobotMart.`
             : "Browse humanoid robots, quadruped systems, dexterous hands, sensors, and developer hardware at RobotMart."
         }
@@ -303,19 +298,19 @@ const AllProductsView = () => {
       </nav>
       <section className="mb-8 rounded-lg border bg-secondary/30 p-5 md:p-7">
         <p className="text-sm font-semibold text-primary">
-          {q ? "Search results" : "Robotics catalog"}
+          {brand ? <Link to="/brands" className="hover:underline">All brands</Link> : q ? "Search results" : "Robotics catalog"}
         </p>
         <h1 className="mt-2 text-2xl md:text-4xl font-extrabold tracking-tight">
-          {q ? `Results for "${q}"` : "All robotics products"}
+          {brand ? `${brand} products` : q ? `Results for "${q}"` : "All robotics products"}
         </h1>
         <p className="mt-3 text-sm md:text-base text-muted-foreground leading-relaxed max-w-3xl">
-          {q
+          {brand ? "Browse this brand or choose a category to see products from all brands." : q
             ? "Showing products that match your search across the RobotMart catalog. Refine your query or browse a category below."
             : "Browse humanoid robots, quadruped robots, robot accessories, and developer hardware. Products with a listed price are available through Add to Cart and direct checkout on the product page."}
         </p>
       </section>
 
-      <section className="mb-8 grid grid-cols-2 md:grid-cols-5 gap-3">
+      <section className="mb-8 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
         {COLLECTION_HANDLES.map((h) => {
           const isPreOwned = h === "pre-owned";
           return (
@@ -366,67 +361,44 @@ const AllProductsView = () => {
 
 const CollectionPage = () => {
   const { slug } = useParams<{ slug: string }>();
-  const handle = slug || "";
-  const isKnownCollection = COLLECTION_HANDLES.some((collectionHandle) => collectionHandle === handle);
-  const tagQuery = TAG_COLLECTION_QUERIES[handle];
-  const isTagCollection = !!tagQuery;
-  const guide = COLLECTION_GUIDES[handle];
+  if (!slug) return <AllProductsView />;
+  if (!isCollectionHandle(slug)) return <ProductHandleFallback slug={slug} />;
+  // Reset local brand and price filters when navigating between collections.
+  return <CategoryView key={slug} handle={slug} />;
+};
 
-  const { data: shopifyCollection, isLoading: collectionLoading } = useShopifyCollection(
-    isKnownCollection && !isTagCollection ? handle : undefined,
-    LISTING_LIMIT,
-  );
-  const { data: tagProducts, isLoading: tagLoading } = useShopifyProducts(
-    LISTING_LIMIT,
-    isTagCollection ? tagQuery : undefined
-  );
-
-  const isLoading = isTagCollection ? tagLoading : collectionLoading;
-  const TAG_COLLECTION_DESCRIPTIONS: Record<string, string> = {
-    "pre-owned": "Tested pre-owned robotics inventory. Each unit is unique — view listed prices and purchase on the product page.",
-    "robot-accessories": "Dexterous hands, sensors, batteries, mounts, and developer hardware for robotics labs and integrators.",
-  };
+function CategoryView({ handle }: { handle: CollectionHandle }) {
+  const { data, isLoading } = useShopifyProducts(LISTING_LIMIT, TAG_COLLECTION_QUERIES[handle]);
+  const products = useMemo(() => collectionProducts(handle, data ?? []), [handle, data]);
   const preferUsed = handle === "pre-owned";
-  const rawCollection = isTagCollection
-    ? (tagProducts
-        ? {
-            title: COLLECTION_LABELS[handle],
-            description: TAG_COLLECTION_DESCRIPTIONS[handle] || "",
-            handle,
-            products: tagProducts,
-          }
-        : null)
-    : shopifyCollection;
-  // Hidden listings never show; the pre-owned grid lists only genuine Used units.
-  const collection = rawCollection
-    ? {
-        ...rawCollection,
-        products: withoutHiddenProducts(rawCollection.products).filter(
-          (p: ShopifyProduct) => !preferUsed || selectListingVariant(p.node, { preferUsed }).isUsed,
-        ),
-      }
-    : null;
-
+  const guide = COLLECTION_GUIDES[handle];
+  // The accessories navigation label changed, but the existing page title stays the same.
+  const collectionTitle = handle === "robot-accessories" ? "Robot Accessories" : COLLECTION_LABELS[handle];
   const [searchParams, setSearchParams] = useSearchParams();
-  const [activeCategory, setActiveCategory] = useState(() => searchParams.get("category") || "all");
   const [filters, setFilters] = useState<FilterState>(EMPTY_FILTERS);
-  const [sortBy, setSortBy] = useState<string>(() => searchParams.get("sort") || "featured");
+  const sortBy = searchParams.get("sort") || "featured";
 
-  const accessoryFiltered = useMemo(() => {
-    if (handle !== "robot-accessories" || !collection?.products) {
-      return collection?.products || [];
+  const groups = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const product of products) {
+      const key = subcategoryFor(handle, product);
+      if (key) counts.set(key, (counts.get(key) ?? 0) + 1);
     }
-    return collection.products.filter((product) => {
-      const category = getProductAccessoryCategory(product);
-      if (activeCategory === "all") return true;
-      if (activeCategory === "other") return category === "other";
-      return category === activeCategory;
-    });
-  }, [collection, activeCategory, handle]);
+    return Object.entries(SUBCATEGORIES[handle])
+      .map(([key, label]) => ({ key, label, count: counts.get(key) ?? 0 }))
+      .filter(({ count }) => count > 0);
+  }, [handle, products]);
+
+  // Old or empty filters must not blank a collection.
+  const activeCategory = groups.find(({ key }) => key === searchParams.get("category"))?.key ?? "all";
+  const groupProducts = useMemo(
+    () => activeCategory === "all" ? products : products.filter((p) => subcategoryFor(handle, p) === activeCategory),
+    [products, activeCategory, handle],
+  );
 
   const filteredProducts = useMemo(
-    () => applyFilters(accessoryFiltered, filters, preferUsed),
-    [accessoryFiltered, filters, preferUsed]
+    () => applyFilters(groupProducts, filters, preferUsed),
+    [groupProducts, filters, preferUsed]
   );
 
   const sortedProducts = useMemo(() => {
@@ -442,7 +414,7 @@ const CollectionPage = () => {
   }, [filteredProducts, sortBy, preferUsed]);
 
   const handleCategoryClick = (key: string) => {
-    setActiveCategory(key);
+    setFilters(EMPTY_FILTERS);
     const next = new URLSearchParams(searchParams);
     if (key === "all") {
       next.delete("category");
@@ -453,29 +425,10 @@ const CollectionPage = () => {
   };
 
   const handleSortChange = (value: string) => {
-    setSortBy(value);
     const next = new URLSearchParams(searchParams);
     if (value === "featured") next.delete("sort"); else next.set("sort", value);
     setSearchParams(next);
   };
-
-
-  // No slug → show all products
-  if (!slug) {
-    return <AllProductsView />;
-  }
-
-  // Unknown slug → 404-like state
-  if (!isKnownCollection) {
-    return <ProductHandleFallback slug={slug} />;
-  }
-
-
-  const collectionTitle = collection?.title || guide?.title || handle.replace(/-/g, " ");
-  const collectionDesc =
-    guide?.description ||
-    collection?.description ||
-    `Browse ${collectionTitle} at RobotMart — robotics platforms for research, education, and enterprise.`;
 
   const breadcrumbLd = {
     "@context": "https://schema.org",
@@ -486,13 +439,13 @@ const CollectionPage = () => {
       { "@type": "ListItem", position: 3, name: collectionTitle, item: `https://www.robotmart.store/products/${handle}` },
     ],
   };
-  const itemListLd = collection?.products?.length
+  const itemListLd = sortedProducts.length
     ? {
         "@context": "https://schema.org",
         "@type": "ItemList",
         name: collectionTitle,
-        numberOfItems: collection.products.length,
-        itemListElement: collection.products.slice(0, 20).map((p, i) => ({
+        numberOfItems: sortedProducts.length,
+        itemListElement: sortedProducts.slice(0, 20).map((p, i) => ({
           "@type": "ListItem",
           position: i + 1,
           url: `https://www.robotmart.store${selectListingVariant(p.node, { preferUsed }).path}`,
@@ -517,7 +470,7 @@ const CollectionPage = () => {
     <div className="max-w-7xl mx-auto px-4 py-8">
       <Seo
         title={`${collectionTitle} — RobotMart`}
-        description={collectionDesc}
+        description={guide.metaDescription ?? guide.description}
         path={`/products/${handle}`}
         jsonLd={jsonLd}
       />
@@ -529,12 +482,12 @@ const CollectionPage = () => {
         <Link to="/products" className="hover:text-foreground transition-colors">Products</Link>
         <ChevronRight className="h-3.5 w-3.5" />
         <span className="text-foreground font-medium">
-          {collection?.title || handle.replace(/-/g, " ")}
+          {collectionTitle}
         </span>
       </nav>
 
       {/* Header */}
-      {guide ? (
+      {guide && (
         <section className="mb-8 rounded-lg border bg-secondary/30 p-5 md:p-7">
           <div className="grid lg:grid-cols-[1fr_360px] gap-8">
             <div>
@@ -542,6 +495,12 @@ const CollectionPage = () => {
               <h1 className="mt-2 text-2xl md:text-4xl font-extrabold tracking-tight">{guide.title}</h1>
               <p className="mt-4 text-sm md:text-base text-muted-foreground leading-relaxed max-w-3xl">
                 {guide.description}
+                {handle === "robot-accessories" && (
+                  <>
+                    {" "}For dexterous hands and grippers, see{" "}
+                    <Link className="underline" to="/products/robotic-arms-and-hands">Robotic Arms &amp; Hands</Link>.
+                  </>
+                )}
               </p>
               <div className="mt-5 flex flex-col sm:flex-row gap-3">
                 <Button asChild>
@@ -567,15 +526,6 @@ const CollectionPage = () => {
             </div>
           </div>
         </section>
-      ) : (
-        <div className="mb-6">
-          <h1 className="text-2xl font-bold">
-            {collection?.title || handle.replace(/-/g, " ")}
-          </h1>
-          {collection?.description && (
-            <p className="text-sm text-muted-foreground mt-1">{collection.description}</p>
-          )}
-        </div>
       )}
 
       {guide && (
@@ -593,29 +543,24 @@ const CollectionPage = () => {
       )}
 
       {/* Category filters */}
-      {handle === "robot-accessories" && collection && collection.products.length > 0 && (
-        <section className="mb-6 flex flex-wrap gap-2">
-          {ACCESSORY_FILTER_CATEGORIES.map((cat) => {
-            const isActive = activeCategory === cat.key;
-            const count =
-              cat.key === "all"
-                ? collection.products.length
-                : collection.products.filter((p) => getProductAccessoryCategory(p) === cat.key).length;
-            return (
-              <button
-                key={cat.key}
-                onClick={() => handleCategoryClick(cat.key)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-colors border ${
-                  isActive
-                    ? "bg-primary text-primary-foreground border-primary"
-                    : "bg-card text-foreground border-border hover:bg-secondary/50"
-                }`}
-              >
-                {cat.label} {count > 0 && `(${count})`}
-              </button>
-            );
-          })}
-        </section>
+      {groups.length > 1 && (
+        <div role="group" aria-label="Filter by subcategory" className="mb-6 flex flex-wrap gap-2">
+          {[{ key: "all", label: "All", count: products.length }, ...groups].map(({ key, label, count }) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={activeCategory === key}
+              onClick={() => handleCategoryClick(key)}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors border ${
+                activeCategory === key
+                  ? "bg-primary text-primary-foreground border-primary"
+                  : "bg-card text-foreground border-border hover:bg-secondary/50"
+              }`}
+            >
+              {label} ({count})
+            </button>
+          ))}
+        </div>
       )}
 
       {handle === "pre-owned" && (
@@ -635,12 +580,12 @@ const CollectionPage = () => {
             </div>
           ))}
         </div>
-      ) : collection && collection.products.length > 0 ? (
+      ) : products.length > 0 ? (
         <div className="lg:grid lg:grid-cols-[260px_1fr] lg:gap-6">
           <div className="hidden lg:block">
             <CollectionFilterSidebar
               preferUsed={preferUsed}
-              products={accessoryFiltered}
+              products={groupProducts}
               filters={filters}
               onChange={setFilters}
             />
@@ -648,7 +593,7 @@ const CollectionPage = () => {
           <div>
             <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
               <p className="text-sm text-muted-foreground">
-                Showing <span className="font-semibold text-foreground">{sortedProducts.length}</span> of {accessoryFiltered.length} products
+                Showing <span className="font-semibold text-foreground">{sortedProducts.length}</span> of {groupProducts.length} products
               </p>
               <div className="flex items-center gap-2">
                 <label className="text-xs text-muted-foreground hidden sm:block" htmlFor="sort-by">Sort:</label>
@@ -678,7 +623,7 @@ const CollectionPage = () => {
                     <div className="p-3">
                       <CollectionFilterSidebar
                         preferUsed={preferUsed}
-                        products={accessoryFiltered}
+                        products={groupProducts}
                         filters={filters}
                         onChange={setFilters}
                       />
@@ -724,7 +669,7 @@ const CollectionPage = () => {
       )}
     </div>
   );
-};
+}
 
 export default CollectionPage;
 

@@ -18,9 +18,9 @@ const NAV_ITEMS = [
         items: [
           { label: "Humanoid Robots", link: "/products/humanoid-robots" },
           { label: "Quadruped Robots", link: "/products/quadruped-robots" },
-          { label: "Robotic Arms", link: "/products/robotic-arms" },
-          { label: "Robot Accessories", link: "/products/robot-accessories" },
-          { label: "Pre-Owned Inventory", link: "/products/pre-owned" },
+          { label: "Robotic Arms & Hands", link: "/products/robotic-arms-and-hands" },
+          { label: "Consumer Robots", link: "/products/consumer-robots" },
+          { label: "Robot Accessories & Parts", link: "/products/robot-accessories" },
         ],
       },
       {
@@ -28,6 +28,7 @@ const NAV_ITEMS = [
         items: [
           { label: "All Products", link: "/products" },
           { label: "By Brand", link: "/brands" },
+          { label: "Pre-Owned Inventory", link: "/products/pre-owned" },
         ],
       },
     ],
