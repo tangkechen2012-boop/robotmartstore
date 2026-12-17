@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { COLLECTION_HANDLES, legacyProductPath } from "./seoRoutes";
+import { COLLECTION_HANDLES, collectionRedirectPath, legacyProductPath } from "./seoRoutes";
 
 describe("legacy product URL resolution", () => {
   it.each(COLLECTION_HANDLES)("never redirects collection %s even on a product handle collision", handle => {
@@ -16,5 +16,36 @@ describe("legacy product URL resolution", () => {
   });
   it("does not treat unknown collection aliases as products", () => {
     expect(legacyProductPath("/collections/unitree-g1-humanoid-robot", "unitree-g1-humanoid-robot")).toBeNull();
+  });
+});
+
+describe("canonical catalog paths", () => {
+  it.each(COLLECTION_HANDLES)("keeps /products/%s canonical", (slug) => {
+    expect(collectionRedirectPath(`/products/${slug}`)).toBeNull();
+    expect(collectionRedirectPath(`/collections/${slug}`)).toBe(`/products/${slug}`);
+  });
+
+  it.each([
+    ["robotic-arms", "robotic-arms-and-hands"],
+    ["toy-robots", "consumer-robots"],
+    ["dexterous-hand", "robotic-arms-and-hands"],
+    ["humanoid-robot", "humanoid-robots"],
+    ["quadruped-robot", "quadruped-robots"],
+    ["accessory", "robot-accessories"],
+  ])("reserves %s for its new collection", (slug, target) => {
+    for (const prefix of ["products", "collections"]) {
+      expect(collectionRedirectPath(`/${prefix}/${slug}`)).toBe(`/products/${target}`);
+    }
+    expect(legacyProductPath(`/products/${slug}`, slug)).toBeNull();
+    expect(collectionRedirectPath(`/products/${target}`)).toBeNull();
+  });
+
+  it.each([
+    "/checkout", "/checkouts", "/account", "/account/robotic-arms",
+    "/policies/robotic-arms", "/policies/privacy-policy", "/checkouts/humanoid-robot",
+    "/products/robotic-arms-kit", "/collections/accessories", "/collections/constructor",
+    "/collections/__proto__", "/products/toString", "/products/robotic-arms/example",
+  ])("leaves %s alone", (path) => {
+    expect(collectionRedirectPath(path)).toBeNull();
   });
 });

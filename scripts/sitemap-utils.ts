@@ -1,3 +1,4 @@
+import { collectionRedirectPath } from "../src/lib/seoRoutes";
 import { isHiddenUsedHandle, isLegacyUsedHandle } from "../src/lib/condition";
 
 export interface SitemapEntry {
@@ -18,7 +19,7 @@ export const RETIRED_PATHS: ReadonlySet<string> = new Set(["/request-quote"]);
 export function canonicalEntries(entries: SitemapEntry[]): SitemapEntry[] {
   const unique = new Map<string, SitemapEntry>();
   for (const entry of entries) {
-    const path = entry.path.replace(/^\/collections\//, "/products/");
+    const path = collectionRedirectPath(entry.path) ?? entry.path.replace(/^\/collections\//, "/products/");
     // Canonical pages only: never query-string URLs (e.g. ?condition=used) or retired pages.
     if (path.includes("?") || RETIRED_PATHS.has(path)) continue;
     if (!unique.has(path)) unique.set(path, { ...entry, path });

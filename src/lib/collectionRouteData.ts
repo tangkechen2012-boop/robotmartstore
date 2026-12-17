@@ -1,8 +1,8 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { notFound, redirect } from "@tanstack/react-router";
-import { collectionQueryOptions, productByHandleQueryOptions, productsQueryOptions } from "@/hooks/useShopifyProducts";
-import { COLLECTION_HANDLES, legacyProductPath } from "@/lib/seoRoutes";
-import { TAG_COLLECTION_QUERIES } from "@/pages/CollectionPage";
+import { productByHandleQueryOptions, productsQueryOptions } from "@/hooks/useShopifyProducts";
+import { collectionRedirectUrl, isCollectionHandle, legacyProductPath } from "@/lib/seoRoutes";
+import { TAG_COLLECTION_QUERIES } from "@/lib/catalogCollections";
 import { prefetch } from "@/lib/routeData";
 import { getHiddenUsedRedirect, getLegacyUsedRedirect, LISTING_LIMIT } from "@/lib/condition";
 
@@ -25,16 +25,17 @@ export async function loadCollection(
   slug: string,
   location: { pathname: string; searchStr?: string },
 ) {
-  if (COLLECTION_HANDLES.includes(slug)) {
-    const tagQuery = TAG_COLLECTION_QUERIES[slug];
-    await prefetch(queryClient, tagQuery ? productsQueryOptions(LISTING_LIMIT, tagQuery) : collectionQueryOptions(slug, LISTING_LIMIT));
+  const search = location.searchStr ? `?${location.searchStr.replace(/^\?/, "")}` : "";
+  const canonical = collectionRedirectUrl(location.pathname, search);
+  if (canonical) throw redirect({ href: canonical, statusCode: 301, replace: true });
+  if (isCollectionHandle(slug)) {
+    await prefetch(queryClient, productsQueryOptions(LISTING_LIMIT, TAG_COLLECTION_QUERIES[slug]));
     return;
   }
   redirectLegacyUsed(slug);
   const product = (await prefetch(queryClient, productByHandleQueryOptions(slug))) as { handle?: string } | null;
   const target = legacyProductPath(location.pathname, product?.handle);
   if (target) {
-    const search = location.searchStr ? `?${location.searchStr.replace(/^\?/, "")}` : "";
     throw redirect({ href: `${target}${search}`, statusCode: 301 });
   }
   throw notFound();

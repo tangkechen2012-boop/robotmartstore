@@ -1,9 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { QueryClient } from "@tanstack/react-query";
 import { isNotFound, isRedirect } from "@tanstack/react-router";
 import { loadCollection, redirectLegacyUsed } from "./collectionRouteData";
 import type { ShopifyProduct } from "@/lib/shopify";
-import { collectionQueryOptions, productByHandleQueryOptions, productsQueryOptions } from "@/hooks/useShopifyProducts";
+import { LISTING_LIMIT } from "./condition";
+import { TAG_COLLECTION_QUERIES } from "./catalogCollections";
+import { COLLECTION_HANDLES, LEGACY_COLLECTION_ALIASES } from "./seoRoutes";
+import { productByHandleQueryOptions, productsQueryOptions } from "@/hooks/useShopifyProducts";
 
 const client = () => new QueryClient({ defaultOptions: { queries: { retry: false } } });
 
@@ -19,11 +22,51 @@ async function outcome(fn: () => Promise<unknown>) {
 }
 
 describe("collection vs legacy product routing", () => {
-  it("renders a known collection handle even if a product shares the handle", async () => {
+  it.each(COLLECTION_HANDLES)("prefetches the same tag query as the %s page, even on a product collision", async (slug) => {
     const qc = client();
-    qc.setQueryData(collectionQueryOptions("humanoid-robots").queryKey, () => ({ title: "Humanoid", description: "", handle: "humanoid-robots", products: [] as ShopifyProduct[] }));
-    qc.setQueryData(productByHandleQueryOptions("humanoid-robots").queryKey, { handle: "humanoid-robots" });
-    expect(await outcome(() => loadCollection(qc, "humanoid-robots", { pathname: "/products/humanoid-robots" }))).toEqual({ kind: "render" });
+    const ensure = vi.spyOn(qc, "ensureQueryData");
+    const key = productsQueryOptions(LISTING_LIMIT, TAG_COLLECTION_QUERIES[slug]).queryKey;
+    qc.setQueryData(key, () => [] as ShopifyProduct[]);
+    qc.setQueryData(productByHandleQueryOptions(slug).queryKey, { handle: slug });
+    expect(await outcome(() => loadCollection(qc, slug, { pathname: `/products/${slug}` }))).toEqual({ kind: "render" });
+    expect(ensure).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ queryKey: key }));
+    expect(qc.getQueryCache().getAll()).toHaveLength(2);
+    expect(qc.getQueryState(key)?.status).toBe("success");
+  });
+
+  it.each([
+    ["battery", "robot-accessories", "power"],
+    ["controller", "robot-accessories", "controllers"],
+    ["foot", "robot-accessories", "protection"],
+    ["dexterous-hand", "robotic-arms-and-hands", "dexterous-hands"],
+  ])("preserves old accessory bookmarks for %s in a single hop", async (old, target, group) => {
+    const qc = client();
+    for (const pathname of ["/products/robot-accessories", "/collections/robot-accessories", "/collections/accessory"]) {
+      const slug = pathname.split("/").at(-1)!;
+      const searchStr = `?category=${old}&sort=price-asc&ref=old`;
+      const href = `/products/${target}?category=${group}&sort=price-asc&ref=old`;
+      expect(await outcome(() => loadCollection(qc, slug, { pathname, searchStr })))
+        .toEqual({ kind: "redirect", href, status: 301 });
+    }
+    expect(qc.getQueryCache().getAll()).toHaveLength(0);
+  });
+
+  it.each([
+    ...COLLECTION_HANDLES.map((slug) => [`/collections/${slug}`, `/products/${slug}`] as const),
+    ...Object.entries(LEGACY_COLLECTION_ALIASES).map(([slug, href]) => [`/collections/${slug}`, href] as const),
+    ["/collections/robotic-arms", "/products/robotic-arms-and-hands"],
+    ["/products/robotic-arms", "/products/robotic-arms-and-hands"],
+    ["/collections/toy-robots", "/products/consumer-robots"],
+    ["/products/toy-robots", "/products/consumer-robots"],
+    ["/collections/catalog-humanoid-robots", "/products/humanoid-robots"],
+    ["/collections/catalog-quadruped-robots", "/products/quadruped-robots"],
+    ["/collections/catalog-robot-accessories", "/products/robot-accessories"],
+  ] as const)("301s %s directly to %s without querying products", async (pathname, target) => {
+    const qc = client();
+    const slug = pathname.split("/").at(-1)!;
+    const result = await outcome(() => loadCollection(qc, slug, { pathname, searchStr: "?ref=old%20url&sort=price-asc" }));
+    expect(result).toEqual({ kind: "redirect", href: target + "?ref=old%20url&sort=price-asc", status: 301 });
+    expect(qc.getQueryCache().getAll()).toHaveLength(0);
   });
 
   it("301-redirects /products/<real product handle> to /product/<handle> keeping the query", async () => {
@@ -45,12 +88,6 @@ describe("collection vs legacy product routing", () => {
     qc.setQueryData(productByHandleQueryOptions("used-unitree-go2-quadruped-robot-dog").queryKey, { handle: "used-unitree-go2-quadruped-robot-dog" });
     expect(await outcome(() => loadCollection(qc, "used-unitree-go2-quadruped-robot-dog", { pathname: "/products/used-unitree-go2-quadruped-robot-dog" })))
       .toEqual({ kind: "redirect", href: "/product/unitree-go2-quadruped-robot-dog?condition=used", status: 301 });
-  });
-
-  it("never redirects the pre-owned collection", async () => {
-    const qc = client();
-    qc.setQueryData(productsQueryOptions(50, "tag:Condition_Used OR tag:Has_Used_Variant").queryKey, () => [] as ShopifyProduct[]);
-    expect(await outcome(() => loadCollection(qc, "pre-owned", { pathname: "/products/pre-owned" }))).toEqual({ kind: "render" });
   });
 });
 
