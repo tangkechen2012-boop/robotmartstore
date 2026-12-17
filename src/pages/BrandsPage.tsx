@@ -60,7 +60,7 @@ const BrandsPage = () => {
                 {(byLetter[letter] ?? []).map((brand) => (
                   <li key={brand.name}>
                     <Link
-                      to={`/products?${new URLSearchParams({ q: brand.name }).toString()}`}
+                      to={`/products?${new URLSearchParams({ brand: brand.name }).toString()}`}
                       className="block border rounded-md p-4 hover:shadow-xs hover:border-primary/40 transition"
                     >
                       <h3 className="font-semibold text-sm">{brand.name}</h3>

@@ -118,8 +118,8 @@ const categories = [
     icon: PawPrint,
   },
   {
-    label: "Robotic arms",
-    to: "/products/robotic-arms",
+    label: "Arms & hands",
+    to: "/products/robotic-arms-and-hands",
     handle: models.arm,
     file: "z1-arm.jpg",
     crop: "rm-arm",

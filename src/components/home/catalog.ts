@@ -114,7 +114,7 @@ export const homeBrandsQuery = queryOptions({
       "Booster Robotics",
       "Daimon Robotics",
       "DOBOT",
-      "Limx Dynamics",
+      names.has("LimX Dynamics") ? "LimX Dynamics" : "Limx Dynamics",
       "UBTECH Robotics",
       "WEILAN",
     ].filter((name) => names.has(name));

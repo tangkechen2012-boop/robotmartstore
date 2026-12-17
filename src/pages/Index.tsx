@@ -43,7 +43,7 @@ const brandLogos: Record<
     className: "max-w-[80%]",
   },
   DOBOT: { file: "dobot.svg", width: 88, className: "max-w-[78%]" },
-  "Limx Dynamics": {
+  "LimX Dynamics": {
     file: "limx-dynamics.svg",
     width: 96,
     className: "max-w-[86%] pb-1.5 brightness-0",
@@ -196,7 +196,7 @@ const Index = () => {
                 ))}
               {brands.map((name) => {
                 const logo =
-                  brandLogos[name === "Unitree Robotics" ? "Unitree" : name];
+                  brandLogos[name === "Unitree Robotics" ? "Unitree" : name === "Limx Dynamics" ? "LimX Dynamics" : name];
                 return (
                   <li key={name} translate="no" className="min-w-0">
                     {logo ? (
