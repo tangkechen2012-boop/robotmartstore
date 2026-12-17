@@ -367,7 +367,7 @@ const AllProductsView = () => {
 const CollectionPage = () => {
   const { slug } = useParams<{ slug: string }>();
   const handle = slug || "";
-  const isKnownCollection = COLLECTION_HANDLES.includes(handle);
+  const isKnownCollection = COLLECTION_HANDLES.some((collectionHandle) => collectionHandle === handle);
   const tagQuery = TAG_COLLECTION_QUERIES[handle];
   const isTagCollection = !!tagQuery;
   const guide = COLLECTION_GUIDES[handle];
