@@ -11,12 +11,40 @@ describe("related products View all destination", () => {
   it("uses only the explicit product type map", () => {
     expect(collectionPathForProductType("Humanoid Robot")).toBe("/products/humanoid-robots");
     expect(collectionPathForProductType("Quadruped Robot")).toBe("/products/quadruped-robots");
-    expect(collectionPathForProductType("Dexterous Hand")).toBe("/products/robot-accessories");
+    expect(collectionPathForProductType("Dexterous Hand")).toBe("/products/robotic-arms-and-hands");
     expect(collectionPathForProductType("Accessory")).toBe("/products/robot-accessories");
-    expect(collectionPathForProductType("AI Robot Dogs")).toBe("/products");
+    expect(collectionPathForProductType("AI Robot Dogs")).toBe("/products/quadruped-robots");
+    expect(collectionPathForProductType("Unknown Robot")).toBe("/products");
+    expect(collectionPathForProductType("Test Product")).toBe("/products");
     expect(collectionPathForProductType("")).toBe("/products");
     expect(collectionPathForProductType(undefined)).toBe("/products");
   });
+  it.each([
+    ["Humanoid AI Robots", "humanoid-robots"],
+    ["Humanoid Robot Platform", "humanoid-robots"],
+    ["Robotic Arm", "robotic-arms-and-hands"],
+    ["Robot Hand", "robotic-arms-and-hands"],
+    ["Robot Gripper", "robotic-arms-and-hands"],
+    ["Robot Accessory", "robot-accessories"],
+    ["Robot Sensor", "robot-accessories"],
+    ["Sensors", "robot-accessories"],
+    ["Desktop Companion Robot", "consumer-robots"],
+    ["Companion Robot", "consumer-robots"],
+    ["Camera Robot", "consumer-robots"],
+    ["Robot Vacuum", "consumer-robots"],
+    ["Automatic Litter Box", "consumer-robots"],
+  ])("links %s to %s", (type, handle) => {
+    expect(collectionPathForProductType(type)).toBe(`/products/${handle}`);
+  });
+
+  it("keeps the old Accessory type from misrouting grippers and arms", () => {
+    for (const tag of ["Category_RoboticArm", "Accessory_Gripper"]) {
+      expect(collectionPathForProductType("Accessory", ["Category_Accessories", tag])).toBe("/products/robotic-arms-and-hands");
+    }
+    expect(collectionPathForProductType("Accessory", ["cat:consumer-robots"])).toBe("/products/consumer-robots");
+    expect(collectionPathForProductType("constructor")).toBe("/products");
+  });
+
   it("never synthesizes a /collections URL from the product type in the product page", () => {
     const src = readFileSync(resolve("src/pages/ProductDetail.tsx"), "utf8");
     expect(src).not.toMatch(/\/collections\/\$\{/);
@@ -29,7 +57,7 @@ describe("legacy collection aliases", () => {
     expect(LEGACY_COLLECTION_ALIASES).toEqual({
       "humanoid-robot": "/products/humanoid-robots",
       "quadruped-robot": "/products/quadruped-robots",
-      "dexterous-hand": "/products/robot-accessories",
+      "dexterous-hand": "/products/robotic-arms-and-hands",
       accessory: "/products/robot-accessories",
     });
   });

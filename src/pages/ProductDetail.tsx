@@ -2,7 +2,8 @@ import { SHIPPING_NOTE, productContactPath } from "@/lib/company";
 import { useParams, useSearchParams } from "@/lib/router-compat";
 import { useNavigate as useRouterNavigate } from "@tanstack/react-router";
 import { getDisplaySku } from "@/lib/sku";
-import { collectionPathForProductType } from "@/lib/seoRoutes";
+import { collectionPathForProductType, productCollection } from "@/lib/seoRoutes";
+import { collectionProducts, relatedProductsQuery } from "@/lib/catalogCollections";
 import { findVariantIndexByCondition, getVariantCondition, hasConditionOption, parseConditionParam, type Condition } from "@/lib/condition";
 import { sanitizeProductHtml } from "@/lib/sanitizeHtml";
 import { useShopifyProductByHandle, useShopifyProducts } from "@/hooks/useShopifyProducts";
@@ -100,12 +101,12 @@ const ProductDetail = () => {
     return rows;
   }, [product?.vendor, product?.productType]);
 
-  // Related products: same product type, exclude self
-  const { data: relatedRaw = [] } = useShopifyProducts(8, product?.productType ? `product_type:"${product.productType}"` : undefined);
-  const relatedProducts = useMemo(
-    () => relatedRaw.filter((p) => p.node.handle !== product?.handle).slice(0, 4),
-    [relatedRaw, product?.handle],
-  );
+  const relatedHandle = productCollection(product?.productType, product?.tags);
+  const { data: relatedRaw = [] } = useShopifyProducts(8, relatedProductsQuery(product));
+  const relatedProducts = useMemo(() => {
+    const group = relatedHandle ? collectionProducts(relatedHandle, relatedRaw) : relatedRaw;
+    return group.filter((p) => p.node.handle !== product?.handle).slice(0, 4);
+  }, [relatedHandle, relatedRaw, product?.handle]);
 
   // GA4 view_item / Meta ViewContent once per product
   useEffect(() => {
@@ -606,7 +607,7 @@ const ProductDetail = () => {
         <section className="mt-12">
           <div className="flex items-end justify-between mb-4">
             <h2 className="text-xl font-bold">Related Products</h2>
-            <Link to={collectionPathForProductType(product.productType)} className="text-sm text-primary hover:underline">
+            <Link to={collectionPathForProductType(product.productType, product.tags)} className="text-sm text-primary hover:underline">
               View all →
             </Link>
           </div>
