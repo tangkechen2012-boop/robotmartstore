@@ -9,7 +9,7 @@ import type { ShopifyProduct } from "./shopify";
 
 export const COLLECTION_DESCRIPTIONS: Record<CollectionHandle, string> = {
   "humanoid-robots": "Compare humanoid robots for teaching, research and industrial work. Browse the Unitree G1, H and R1 families alongside models from other manufacturers.",
-  "quadruped-robots": "Explore four-legged robots, including the Unitree Go2 and the WEILAN BabyAlpha. Compare robot dogs for movement research and companionship.",
+  "quadruped-robots": "Explore four-legged robots, including the Unitree Go2. Compare robot dogs for movement research and companionship.",
   "robotic-arms-and-hands": "Browse robotic arms, dexterous hands and grippers for reaching, grasping and handling objects. Filter by the part you need for your project.",
   "consumer-robots": "Meet family robots and camera robots. Explore models for checking in on pets and filming at home or on the move.",
   "robot-accessories": "Find batteries, controllers, mounts, protective parts and sensors for robots. Check the platform and model named in each listing.",
