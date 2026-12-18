@@ -520,7 +520,7 @@ const ProductDetail = () => {
       <div className="border-t">
         {/* Description */}
         <ProductSection title="Description" defaultOpen>
-          <div className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed">
+          <div className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed [&_ul]:whitespace-normal [&_ol]:whitespace-normal [&_li]:my-1.5 [&_li>p]:my-0">
             {product.descriptionHtml ? (
               <div dangerouslySetInnerHTML={{ __html: sanitizeProductHtml(product.descriptionHtml) }} className="prose prose-sm max-w-none text-muted-foreground [&_table]:w-full [&_table]:border-collapse [&_td]:border [&_td]:border-muted [&_td]:px-3 [&_td]:py-2 [&_th]:border [&_th]:border-muted [&_th]:px-3 [&_th]:py-2 [&_h2]:text-foreground [&_h3]:text-foreground [&_strong]:text-foreground" />
             ) : (
