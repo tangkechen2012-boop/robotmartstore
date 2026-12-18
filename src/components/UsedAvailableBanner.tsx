@@ -18,7 +18,7 @@ export const UsedAvailableBanner = ({ usedListings, onSelectUsed }: Props) => {
       >
         <span className="flex items-center gap-2.5 min-w-0">
           <Tag className="h-4 w-4 text-accent flex-shrink-0" />
-          <span className="font-semibold text-foreground">Pre-owned unit also available — select Used above</span>
+          <span className="font-semibold text-foreground">Pre-owned unit also available — Select Used under Condition</span>
         </span>
         <ArrowRight className="h-4 w-4 text-accent flex-shrink-0 group-hover:translate-x-0.5 transition-transform" />
       </button>

@@ -1,4 +1,7 @@
 # Roadmap
+- [x] Draft UX polish: reuse the featured Go2 image in the Robot dogs category tile
+- [x] Draft UX polish: orientation-neutral pre-owned notice and legible secondary text
+- [x] Draft UX polish: desktop/mobile (1280, 390, 360px), category navigation, Condition selector, and 200 regression tests (no publication)
 - [x] Check site for Chinese text (none in code)
 - [x] Brief: 1B product-link fallback, 2 address, 3 brand wording, 4 purchase path/stock, 5 analytics
 - [ ] Remaining tracking IDs (GTM / Meta Pixel): waiting on owner; GA4 already configured

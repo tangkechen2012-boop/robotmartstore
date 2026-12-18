@@ -334,7 +334,7 @@ body:has([data-robotmart-home]) {
     left: 1rem;
     gap: 0.25rem;
     color: var(--foreground);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
   }
   .rm-full img {
     width: 62%;
@@ -384,7 +384,7 @@ body:has([data-robotmart-home]) {
     translate: -50% var(--top);
   }
   .rm-humanoid { width: 170%; left: 45%; --top: -7.5%; }
-  .rm-dog { width: 90%; left: 48%; --top: -23.5%; }
+  .rm-dog { width: 100%; height: 100%; left: 50%; --top: 0%; object-fit: cover; object-position: center 20%; }
   .rm-arm { width: 96%; left: 49%; --top: -16%; }
   .rm-gripper {
     width: 76%;
@@ -412,7 +412,7 @@ body:has([data-robotmart-home]) {
     border-radius: 9px;
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--color-slate-600);
+    color: var(--color-slate-700);
   }
   .rm-conditions [aria-pressed="true"] {
     font-weight: 700;
@@ -463,8 +463,8 @@ body:has([data-robotmart-home]) {
     flex-wrap: wrap;
     gap: 0.25rem clamp(0.3125rem, 4cqi, 0.5rem);
     min-height: 1.125rem;
-    font-size: 0.75rem;
-    line-height: 1.125rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
     font-weight: 600;
   }
   .rm-meta span + span {
@@ -561,7 +561,7 @@ body:has([data-robotmart-home]) {
     .rm-caption { bottom: 100%; }
   }
   @container (width < 23rem) {
-    .rm-link, .rm-caption { font-size: 0.8125rem; gap: 0.25rem; }
+    .rm-link, .rm-caption { font-size: 0.875rem; gap: 0.25rem; }
   }
   @container (width >= 33rem) {
     .rm-caption::after {
@@ -606,7 +606,7 @@ body:has([data-robotmart-home]) {
   }
   @container (40rem <= width < 56rem) {
     .rm-intro { padding-block: 2rem 4.5rem; }
-    .rm-caption { bottom: 2%; font-size: 0.8125rem; }
+    .rm-caption { bottom: 2%; font-size: 0.875rem; }
     .rm-buy { padding-inline: 1rem; }
   }
   @container (width >= 48rem) {
@@ -665,3 +665,10 @@ body:has([data-robotmart-home]) {
     button:active { transform: none; }
   }
 }
+
+/* Product-page-only secondary copy: readable without changing shared tokens. */
+[data-robotmart-product] {
+  --muted-foreground: hsl(215 12% 36%);
+  .text-xs { font-size: 0.875rem; line-height: 1.25rem; }
+}
+.dark [data-robotmart-product] { --muted-foreground: hsl(215 12% 72%); }

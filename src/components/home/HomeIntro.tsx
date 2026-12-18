@@ -113,7 +113,7 @@ const categories = [
     label: "Robot dogs",
     to: "/products/quadruped-robots",
     handle: models.go2,
-    file: "go2_5.jpg",
+    file: "01-go2-pro-main.png",
     crop: "rm-dog",
     icon: PawPrint,
   },
@@ -151,12 +151,14 @@ export function Categories({
       <ul className="rm-grid">
         {categories.map(({ label, to, handle, file, crop, icon: Icon }) => {
           const product = products?.find(({ node }) => node.handle === handle);
-          const url = photo(product, file);
+          const url = handle === models.go2
+            ? product?.node.images.edges[0]?.node.url
+            : photo(product, file);
           return (
             <li key={to}>
               <Link className="rm-category" to={to}>
                 <span className="rm-label">{label}</span>
-                <span className="rm-detail" aria-hidden="true">
+                <span className="rm-detail" aria-hidden={handle === models.go2 ? undefined : true}>
                   {url ? (
                     <img
                       className={crop}
@@ -174,7 +176,7 @@ export function Categories({
                             ? "auto, (min-width: 1280px) 506px, (min-width: 768px) 40vw, calc(85vw - 37px)"
                             : "auto, (min-width: 1280px) 268px, (min-width: 768px) 21.6vw, calc(45vw - 20px)"
                       }
-                      alt=""
+                      alt={handle === models.go2 ? "Unitree Go2 Pro quadruped robot dog" : ""}
                       width={400}
                       height={400}
                       loading="lazy"

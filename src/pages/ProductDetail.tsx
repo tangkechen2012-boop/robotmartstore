@@ -270,7 +270,7 @@ const ProductDetail = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-6 pb-28 md:pb-6">
+    <div data-robotmart-product="" className="max-w-7xl mx-auto px-4 py-6 pb-28 md:pb-6">
       <Seo
         title={seoTitle}
         description={seoDesc}
@@ -336,7 +336,7 @@ const ProductDetail = () => {
             <div className="flex items-center gap-2 mb-3">
               <span className="text-sm text-primary">{product.vendor}</span>
               {isAuthorizedVendor(product.vendor) && (
-                <Badge variant="secondary" className="bg-primary/10 text-primary text-[10px]">Authorized reseller</Badge>
+                <Badge variant="secondary" className="bg-primary/10 text-primary text-sm">Authorized reseller</Badge>
               )}
             </div>
           )}
@@ -623,7 +623,7 @@ const ProductDetail = () => {
       <div data-sticky-cart className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
         <div className="flex items-center gap-3 max-w-7xl mx-auto">
           <div className="flex-1 min-w-0">
-            <div className="text-[11px] text-muted-foreground uppercase tracking-wide">
+            <div className="text-sm text-muted-foreground uppercase tracking-wide">
               {isDirectSale ? "Price" : strategy.badge}
             </div>
             <div className="text-base font-bold text-foreground whitespace-nowrap">

@@ -69,7 +69,7 @@ export function BuyerResources() {
                   to={`/buying-guides/${slug}`}
                   className="rm-story relative block border-b border-slate-300 py-5 pr-8 @5xl:py-6"
                 >
-                  <p className="flex flex-wrap items-center gap-x-3 text-[13px] leading-5 font-medium text-slate-600">
+                  <p className="flex flex-wrap items-center gap-x-3 text-sm leading-5 font-medium text-slate-700">
                     <span className="font-semibold text-primary">
                       {category}
                     </span>
