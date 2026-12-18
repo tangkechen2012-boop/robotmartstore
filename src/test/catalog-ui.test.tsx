@@ -123,14 +123,14 @@ describe("catalog server markup", () => {
     expect(guide.querySelectorAll("li")).toHaveLength(3);
     expect(guide.querySelector('a[href="/contact"]')).toBeTruthy();
     expect(guide.querySelector('a[href="/procurement"]')).toBeTruthy();
-    expect(guide.nextElementSibling?.querySelectorAll("article")).toHaveLength(3);
+    expect(guide.nextElementSibling?.querySelectorAll("article")).toHaveLength(slug === "consumer-robots" ? 2 : 3);
     if (slug === "robot-accessories") {
       expect(guide.querySelector('a[href="/products/robotic-arms-and-hands"]')?.textContent).toBe("Robotic Arms & Hands");
     }
     expect(doc.querySelectorAll('[aria-labelledby="popular-unitree-models"] a')).toHaveLength(slug === "pre-owned" ? 4 : 0);
     const faq = Array.from(doc.querySelectorAll("h2")).find((h) => h.textContent === "Common buying questions")!;
     const questions = faq.closest("section")!.querySelectorAll("article");
-    expect(questions).toHaveLength(slug === "humanoid-robots" ? 3 : 2);
+    expect(questions).toHaveLength(slug === "consumer-robots" ? 1 : slug === "humanoid-robots" ? 3 : 2);
     const structured = Array.from(doc.querySelectorAll('script[type="application/ld+json"]'), (s) => JSON.parse(s.textContent!));
     expect(structured.filter((data) => data["@type"] === "FAQPage")).toEqual([{
       "@context": "https://schema.org",

@@ -228,16 +228,11 @@ const COLLECTION_GUIDES: Record<CollectionHandle, {
     description: COLLECTION_DESCRIPTIONS["consumer-robots"],
     ctaLabel: "Contact us about consumer robots",
     highlights: [
-      "Consider where the robot will sit or move, from a desktop to an outdoor path",
+      "Consider where the robot will move, from indoor rooms to an outdoor path",
       "Check which features use a mobile app and which work directly on the robot",
       "For a camera robot, match the wheel options to the surface you plan to film on",
     ],
     buyerCards: [
-      {
-        icon: Bot,
-        title: "Desktop companions",
-        text: "Energize Lab Eilik sits beside a keyboard for short games and timed breaks. It responds to touch with sounds, movements, and facial expressions.",
-      },
       {
         icon: House,
         title: "Family companions",
@@ -250,10 +245,6 @@ const COLLECTION_GUIDES: Record<CollectionHandle, {
       },
     ],
     faqs: [
-      {
-        q: "Does Eilik need Wi-Fi to respond to touch?",
-        a: "No. Eilik can react to a tap or a pat while offline.",
-      },
       {
         q: "Which Beni bundle should I choose for filming on grass or gravel?",
         a: "The Explore Combo includes off-road wheels for short grass, gravel, and packed dirt. The Standard Combo comes with wheels for smooth surfaces.",
@@ -529,7 +520,7 @@ function CategoryView({ handle }: { handle: CollectionHandle }) {
       )}
 
       {guide && (
-        <section className="mb-8 grid md:grid-cols-3 gap-4">
+        <section className={`mb-8 grid ${handle === "consumer-robots" ? "md:grid-cols-2" : "md:grid-cols-3"} gap-4`}>
           {guide.buyerCards.map((card) => (
             <article key={card.title} className="rounded-lg border bg-card p-5">
               <div className="h-10 w-10 rounded-md bg-primary/10 text-primary flex items-center justify-center mb-4">
