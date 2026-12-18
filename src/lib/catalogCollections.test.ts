@@ -44,10 +44,7 @@ describe("storefront category rollout", () => {
     (slug) => {
       const tag = slug === "pre-owned" ? "subcat:pre-owned" : `cat:${slug}`;
       expect(TAG_COLLECTION_QUERIES[slug]).toContain(`tag:'${tag}' OR `);
-      // The owner supplied a longer catalog description for Robot AI Brains;
-      // its separate meta description uses Seo's existing truncation.
-      if (slug !== "robot-ai-brains")
-        expect(COLLECTION_DESCRIPTIONS[slug].length).toBeLessThanOrEqual(160);
+      expect(COLLECTION_DESCRIPTIONS[slug].length).toBeLessThanOrEqual(160);
       expect(COLLECTION_DESCRIPTIONS[slug]).not.toMatch(
         /price|warranty|made.to.order|dut(y|ies)|quote|authorized reseller/i,
       );
@@ -61,7 +58,7 @@ describe("storefront category rollout", () => {
 
   it("classifies AI brains by tag or product type without second-level filters", () => {
     expect(COLLECTION_DESCRIPTIONS["robot-ai-brains"]).toBe(
-      "Browse AI compute modules and embodied AI controllers for robots, including the Seeed Studio reComputer Robotics J3011, J4012 and J5012, the NVIDIA Jetson AGX Thor Developer Kit and the D-Robotics RDK S100.",
+      "Browse AI compute modules and embodied AI controllers for robots, including Seeed Studio reComputer Robotics, NVIDIA Jetson AGX Thor and D-Robotics RDK S100.",
     );
     const typed = product("Robot AI Brain", []);
     const tagged = product("", ["cat:robot-ai-brains"]);

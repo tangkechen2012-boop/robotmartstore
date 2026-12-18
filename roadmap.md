@@ -1,6 +1,4 @@
 # Roadmap
-- [x] Robot AI Brains: category definitions, guide and desktop/mobile navigation (draft only)
-- [x] Robot AI Brains: 80-entry sitemap, full tests, typecheck, build and preview checks; lint run has existing failures, no added failures
 - [x] Draft UX polish: reuse the featured Go2 image in the Robot dogs category tile
 - [x] Draft UX polish: orientation-neutral pre-owned notice and legible secondary text
 - [x] Draft UX polish: desktop/mobile (1280, 390, 360px), category navigation, Condition selector, and 200 regression tests (no publication)

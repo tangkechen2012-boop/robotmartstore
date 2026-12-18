@@ -14,7 +14,7 @@ export const COLLECTION_DESCRIPTIONS: Record<CollectionHandle, string> = {
   "consumer-robots": "Meet family robots and camera robots. Explore models for checking in on pets and filming at home or on the move.",
   "robot-accessories": "Find batteries, controllers, mounts, protective parts and sensors for robots. Check the platform and model named in each listing.",
   "robot-ai-brains":
-    "Browse AI compute modules and embodied AI controllers for robots, including the Seeed Studio reComputer Robotics J3011, J4012 and J5012, the NVIDIA Jetson AGX Thor Developer Kit and the D-Robotics RDK S100.",
+    "Browse AI compute modules and embodied AI controllers for robots, including Seeed Studio reComputer Robotics, NVIDIA Jetson AGX Thor and D-Robotics RDK S100.",
   "pre-owned": "Browse robots with a used option. Each listing opens the matching product with its used configuration selected.",
 };
 
