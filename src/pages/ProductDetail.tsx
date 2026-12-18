@@ -22,6 +22,7 @@ import { Seo } from "@/components/Seo";
 import { UsedAvailableBanner } from "@/components/UsedAvailableBanner";
 import { isUsedProduct, getRelatedNewHandle, useUsedListingsForNew } from "@/hooks/useRelatedCondition";
 import { ProductCard } from "@/components/ProductCard";
+import { ProductHighlights } from "@/components/ProductHighlights";
 import { shopifyImageUrl, shopifyImageSrcSet } from "@/lib/shopifyImage";
 import { extractFaqs } from "@/lib/faqFromHtml";
 
@@ -513,6 +514,7 @@ const ProductDetail = () => {
               </Link>
             </Button>}
           </div>
+          <ProductHighlights descriptionHtml={product.descriptionHtml} />
         </div>
       </div>
 
