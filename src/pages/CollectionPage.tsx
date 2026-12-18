@@ -2,7 +2,22 @@ import { useShopifyProducts, useShopifyProductByHandle } from "@/hooks/useShopif
 import { ProductCard } from "@/components/ProductCard";
 import { useParams, Link, useSearchParams, Navigate, useLocation } from "@/lib/router-compat";
 import { useState, useMemo } from "react";
-import { BadgeCheck, Bot, Camera, ChevronRight, ClipboardCheck, Code2, GraduationCap, Hand, House, Recycle, SlidersHorizontal, Truck } from "lucide-react";
+import {
+  BadgeCheck,
+  Bot,
+  Camera,
+  ChevronRight,
+  CircuitBoard,
+  ClipboardCheck,
+  Code2,
+  Cpu,
+  GraduationCap,
+  Hand,
+  House,
+  Recycle,
+  SlidersHorizontal,
+  Truck,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Seo } from "@/components/Seo";
 import { CollectionFilterSidebar, EMPTY_FILTERS, FilterState, applyFilters } from "@/components/CollectionFilterSidebar";
@@ -142,6 +157,47 @@ const COLLECTION_GUIDES: Record<CollectionHandle, {
       {
         q: "Which accessories can be direct-sale?",
         a: "Accessories with a listed price can be purchased on the product page using Add to Cart and direct checkout.",
+      },
+    ],
+  },
+  "robot-ai-brains": {
+    eyebrow: "Robot compute hardware",
+    title: "Robot AI brains for perception, planning and embodied AI",
+    description:
+      "Compare AI compute modules and embodied AI controllers that run perception, planning and control on the robot. Browse Seeed Studio reComputer Robotics systems built on NVIDIA Jetson, the NVIDIA Jetson AGX Thor Developer Kit and the D-Robotics RDK S100 Development Kit. Each product lists its price and can be purchased on the product page.",
+    metaDescription:
+      "Shop robot AI brains: AI compute modules and embodied AI controllers such as Seeed Studio reComputer Robotics, NVIDIA Jetson AGX Thor and D-Robotics RDK S100 for robot development.",
+    ctaLabel: "Contact us about robot AI brains",
+    highlights: [
+      "Match AI performance, memory and power budget to the models your robot will run",
+      "Check camera inputs, CAN, Ethernet and USB against the sensors and actuators you plan to connect",
+      "Each unit is re-inspected before shipping. Estimated arrival is about 30 days.",
+    ],
+    buyerCards: [
+      {
+        icon: Code2,
+        title: "Edge AI development",
+        text: "Run perception and control models on the robot with Seeed Studio reComputer Robotics systems powered by NVIDIA Jetson Orin modules.",
+      },
+      {
+        icon: Cpu,
+        title: "High-performance robotics compute",
+        text: "The NVIDIA Jetson AGX Thor Developer Kit provides up to 2070 FP4 TFLOPS with 128GB of memory for humanoid robots and physical AI.",
+      },
+      {
+        icon: CircuitBoard,
+        title: "Camera-rich robots",
+        text: "The reComputer Robotics J5012 with GMSL Extension Board offers 8x GMSL2 camera inputs, and the D-Robotics RDK S100 provides MIPI CSI-2 camera inputs.",
+      },
+    ],
+    faqs: [
+      {
+        q: "What is a robot AI brain?",
+        a: "It is the onboard computer that runs a robot's AI models for perception, planning and control. These AI compute modules and embodied AI controllers connect to cameras, sensors and actuators through interfaces such as Ethernet, USB, CAN and camera inputs.",
+      },
+      {
+        q: "Can I buy these developer kits directly?",
+        a: "Yes. Each listing shows its price and Add to Cart on the product page, so you can check out directly. Each unit is re-inspected before shipping. Estimated arrival is about 30 days.",
       },
     ],
   },

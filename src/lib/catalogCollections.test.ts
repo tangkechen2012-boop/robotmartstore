@@ -3,6 +3,7 @@ import { COLLECTION_HANDLES, COLLECTION_LABELS, type CollectionHandle } from "./
 import {
   COLLECTION_DESCRIPTIONS,
   TAG_COLLECTION_QUERIES,
+  SUBCATEGORIES,
   collectionProducts,
   relatedProductsQuery,
   subcategoryFor,
@@ -38,16 +39,43 @@ function matches(handle: CollectionHandle, { node }: ShopifyProduct) {
 }
 
 describe("storefront category rollout", () => {
-  it.each(COLLECTION_HANDLES)("%s has a quoted classification tag and a fallback", (slug) => {
-    const tag = slug === "pre-owned" ? "subcat:pre-owned" : `cat:${slug}`;
-    expect(TAG_COLLECTION_QUERIES[slug]).toContain(`tag:'${tag}' OR `);
-    expect(COLLECTION_DESCRIPTIONS[slug].length).toBeLessThanOrEqual(160);
-    expect(COLLECTION_DESCRIPTIONS[slug]).not.toMatch(/price|warranty|made.to.order|dut(y|ies)|quote|authorized reseller/i);
-  });
+  it.each(COLLECTION_HANDLES)(
+    "%s has a quoted classification tag and a fallback",
+    (slug) => {
+      const tag = slug === "pre-owned" ? "subcat:pre-owned" : `cat:${slug}`;
+      expect(TAG_COLLECTION_QUERIES[slug]).toContain(`tag:'${tag}' OR `);
+      // The owner supplied a longer catalog description for Robot AI Brains;
+      // its separate meta description uses Seo's existing truncation.
+      if (slug !== "robot-ai-brains")
+        expect(COLLECTION_DESCRIPTIONS[slug].length).toBeLessThanOrEqual(160);
+      expect(COLLECTION_DESCRIPTIONS[slug]).not.toMatch(
+        /price|warranty|made.to.order|dut(y|ies)|quote|authorized reseller/i,
+      );
+    },
+  );
 
   it("has unique metadata for all category pages", () => {
     expect(new Set(Object.values(COLLECTION_LABELS)).size).toBe(COLLECTION_HANDLES.length);
     expect(new Set(Object.values(COLLECTION_DESCRIPTIONS)).size).toBe(COLLECTION_HANDLES.length);
+  });
+
+  it("classifies AI brains by tag or product type without second-level filters", () => {
+    expect(COLLECTION_DESCRIPTIONS["robot-ai-brains"]).toBe(
+      "Browse AI compute modules and embodied AI controllers for robots, including the Seeed Studio reComputer Robotics J3011, J4012 and J5012, the NVIDIA Jetson AGX Thor Developer Kit and the D-Robotics RDK S100.",
+    );
+    const typed = product("Robot AI Brain", []);
+    const tagged = product("", ["cat:robot-ai-brains"]);
+    for (const item of [typed, tagged]) {
+      expect(COLLECTION_HANDLES.filter((slug) => matches(slug, item))).toEqual([
+        "robot-ai-brains",
+      ]);
+      expect(collectionProducts("robot-ai-brains", [item])).toEqual([item]);
+      expect(relatedProductsQuery(item.node)).toBe(
+        TAG_COLLECTION_QUERIES["robot-ai-brains"],
+      );
+      expect(subcategoryFor("robot-ai-brains", item)).toBeUndefined();
+    }
+    expect(SUBCATEGORIES["robot-ai-brains"]).toEqual({});
   });
 
   it.each([

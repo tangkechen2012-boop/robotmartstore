@@ -21,6 +21,7 @@ const NAV_ITEMS = [
           { label: "Robotic Arms & Hands", link: "/products/robotic-arms-and-hands" },
           { label: "Consumer Robots", link: "/products/consumer-robots" },
           { label: "Robot Accessories & Parts", link: "/products/robot-accessories" },
+          { label: "Robot AI Brains", link: "/products/robot-ai-brains" },
         ],
       },
       {

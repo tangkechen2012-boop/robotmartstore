@@ -5,6 +5,7 @@ export const COLLECTION_LABELS = {
   "robotic-arms-and-hands": "Robotic Arms & Hands",
   "consumer-robots": "Consumer Robots",
   "robot-accessories": "Robot Accessories & Parts",
+  "robot-ai-brains": "Robot AI Brains",
   "pre-owned": "Pre-Owned Inventory",
 } as const;
 
@@ -37,6 +38,7 @@ export const COLLECTION_BY_PRODUCT_TYPE: Readonly<Record<string, CollectionHandl
   "Robot Sensor": "robot-accessories",
   Accessory: "robot-accessories",
   Sensors: "robot-accessories",
+  "Robot AI Brain": "robot-ai-brains",
 };
 
 export const LEGACY_ARM_TAGS: readonly string[] = ["Category_RoboticArm", "Accessory_Manipulator", "Accessory_Gripper"];

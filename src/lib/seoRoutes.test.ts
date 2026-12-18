@@ -1,5 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { COLLECTION_HANDLES, collectionRedirectPath, legacyProductPath } from "./seoRoutes";
+import {
+  COLLECTION_HANDLES,
+  collectionPathForProductType,
+  collectionRedirectPath,
+  legacyProductPath,
+} from "./seoRoutes";
 
 describe("legacy product URL resolution", () => {
   it.each(COLLECTION_HANDLES)("never redirects collection %s even on a product handle collision", handle => {
@@ -20,6 +25,19 @@ describe("legacy product URL resolution", () => {
 });
 
 describe("canonical catalog paths", () => {
+  it("links AI brain products to their category immediately before pre-owned", () => {
+    expect(collectionPathForProductType("Robot AI Brain")).toBe(
+      "/products/robot-ai-brains",
+    );
+    expect(collectionPathForProductType("", ["cat:robot-ai-brains"])).toBe(
+      "/products/robot-ai-brains",
+    );
+    expect(COLLECTION_HANDLES.slice(-3)).toEqual([
+      "robot-accessories",
+      "robot-ai-brains",
+      "pre-owned",
+    ]);
+  });
   it.each(COLLECTION_HANDLES)("keeps /products/%s canonical", (slug) => {
     expect(collectionRedirectPath(`/products/${slug}`)).toBeNull();
     expect(collectionRedirectPath(`/collections/${slug}`)).toBe(`/products/${slug}`);

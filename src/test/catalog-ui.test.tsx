@@ -61,7 +61,7 @@ describe("Products navigation", () => {
     checkSections(mobile);
   });
 
-  it("links the six catalog cards directly to the current collections", () => {
+  it("links all catalog cards directly to the current collections", () => {
     page.slug = "";
     page.search = "";
     page.products = [];
@@ -90,6 +90,7 @@ const headlines = {
   "pre-owned": "Pre-Owned & tested robots — inspected inventory",
   "robotic-arms-and-hands": "Robotic arms, dexterous hands, and grippers",
   "consumer-robots": "Consumer robots for companionship and photography",
+  "robot-ai-brains": "Robot AI brains for perception, planning and embodied AI",
 };
 const descriptions = {
   "humanoid-robots": "Compare humanoid platforms for embodied AI, manipulation, locomotion, HRI, and robotics lab programs. Priced products list their price and can be purchased o…",
@@ -98,6 +99,8 @@ const descriptions = {
   "pre-owned": "Source tested pre-owned humanoid and quadruped robots for education, research, and pilot deployments. Each used unit is unique. View its listed price, condit…",
   "robotic-arms-and-hands": COLLECTION_DESCRIPTIONS["robotic-arms-and-hands"],
   "consumer-robots": COLLECTION_DESCRIPTIONS["consumer-robots"],
+  "robot-ai-brains":
+    "Shop robot AI brains: AI compute modules and embodied AI controllers such as Seeed Studio reComputer Robotics, NVIDIA Jetson AGX Thor and D-Robotics RDK S100…",
 };
 
 describe("catalog server markup", () => {
@@ -141,7 +144,11 @@ describe("catalog server markup", () => {
         acceptedAnswer: { "@type": "Answer", text: entry.querySelector("p")?.textContent },
       })),
     }]);
-    if (slug === "robotic-arms-and-hands" || slug === "consumer-robots") {
+      if (
+        slug === "robotic-arms-and-hands" ||
+        slug === "consumer-robots" ||
+        slug === "robot-ai-brains"
+      ) {
       expect(doc.body.textContent).not.toMatch(/warrant|quote|inquir|authorized reseller|tariff|dut(y|ies)|made.to.order/i);
     }
   });

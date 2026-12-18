@@ -29,6 +29,7 @@ describe("category sitemap", () => {
       "/products/robotic-arms-and-hands", "/collections/toy-robots", "/products/toy-robots",
       "/collections/catalog-robot-accessories", "/collections/accessory", "/collections/humanoid-robot",
       "/collections/quadruped-robot", "/collections/pre-owned", "/products/pre-owned?sort=title-asc",
+      "/products/robot-ai-brains",
     ].map((path) => ({ path }));
     expect(canonicalEntries(entries).map((entry) => entry.path).sort())
       .toEqual(COLLECTION_HANDLES.map((slug) => `/products/${slug}`).sort());
